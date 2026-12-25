@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Координация мышц · Атлас движения</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--page:#ecf3f5;--panel:#fff;--ink:#102c3f;--soft:#4d697a;--line:#d6e3e6;--tint:#daf4f1;--active:#046863;--coral:#b84f2d;--accent:#008e85}
+:root.dark{color-scheme:dark;--page:#081821;--panel:#102734;--ink:#eefbff;--soft:#aac0cd;--line:#2c4753;--tint:#114541;--active:#7cecdc;--coral:#ffa07f;--accent:#5ce0d4}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit;accent-color:var(--accent);cursor:pointer}
+button,select{padding:7px 11px;background:var(--panel);border:1px solid var(--line);font-size:14px;font-weight:600;border-radius:10px;min-height:38px}
+button:hover,select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid #ed8840;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],button[aria-current=true]{background:var(--tint);color:var(--active);border-color:var(--accent)}
+a{color:var(--active);text-underline-offset:4px}
+.wrap{width:min(94%,1280px);margin:auto}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+nav,.row,.line,.ctrl,.brand,.legend,.badges{display:flex;align-items:center;gap:10px}
+nav{height:63px;font-size:14px}
+.brand{margin-right:auto;font-size:17px;letter-spacing:-.5px;font-weight:740}
+.brand svg{width:34px;height:34px;stroke:var(--panel);fill:none;stroke-linecap:round;stroke-width:1.6;background:var(--active);border-radius:11px;padding:5px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.05em}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.03em}
+p{font-size:15px;color:var(--soft)}
+.kicker{font-size:11px;font-weight:730;letter-spacing:.11em;text-transform:uppercase;color:var(--active)}
+.intro{padding:24px 0 18px}
+.intro .kicker{margin-bottom:6px}
+.intro p{margin-top:8px}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:16px}
+#tabs button{display:flex;justify-content:flex-start;align-items:center;padding:9px;gap:10px;text-align:left;line-height:1.27;border-radius:14px}
+#tabs small{display:block;margin-bottom:4px;font-size:11px;opacity:.85}
+#tabs img{width:clamp(48px,5vw,74px);height:49px;object-fit:cover;border-radius:8px}
+.layout{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(313px,1fr);align-items:start;gap:16px}
+.panel{border-radius:18px;border:1px solid var(--line);background:var(--panel);min-width:0;overflow:hidden}
+#stage{position:relative;background-color:#082335;background-image:linear-gradient(#7bbfda18 1px,transparent 1px),linear-gradient(90deg,#7bbfda18 1px,transparent 1px);background-size:6.25% 11.111%;aspect-ratio:16/9;overflow:hidden}
+#media{position:absolute;inset:0;transform-origin:0 0}#overlay{position:absolute;display:block;width:100%;height:100%;inset:0}
+#overlay{pointer-events:none}[hidden]{display:none!important}
+.badges{position:absolute;top:12px;left:12px;right:12px;gap:6px;flex-wrap:wrap;justify-content:space-between;pointer-events:none}
+.badges span{color:white;font-size:13px;font-weight:650;background:#04192ad9;padding:6px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
+#angle{color:#ffcc88}
+#missing{position:absolute;inset:25% 8%;color:white;text-align:center}
+.deck{padding:14px 19px 16px}
+.line{justify-content:space-between;flex-wrap:wrap;gap:6px}
+#moment{font-variant-numeric:tabular-nums;font-size:18px;font-weight:700}
+#fraction,#range,.small{font-size:13px;color:var(--soft)}
+#scrub{width:100%;margin:0;height:27px;display:block}
+#rail{position:relative;height:21px;margin:0 9px;touch-action:pan-y}
+#rail button{position:absolute;top:0;transform:translateX(-50%);padding:0;border:0;min-height:19px;width:17px;background:none}
+#rail button:before{content:"";display:block;margin:auto;width:8px;height:8px;background:var(--soft);border-radius:50%}
+#rail button[aria-current=true]:before{background:var(--accent);width:12px;height:12px}
+.ctrl{gap:6px;flex-wrap:wrap}
+#play{background:var(--active);color:var(--panel);border-color:var(--active);width:44px}
+.ctrl select{margin-right:auto}
+.ctrl button{min-width:39px}
+.legend{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;gap:7px 14px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;background:var(--dot);border:1px solid #153444;border-radius:50%}
+#quality{margin:8px 0 0;font-size:13px}
+aside{padding:19px}
+aside h2{margin:5px 0 10px}
+#events{display:grid;gap:5px;margin:12px 0 15px}
+#events button{display:grid;align-items:center;grid-template-columns:42px 1fr;text-align:left;font-size:14px;font-weight:600;line-height:1.28;padding:9px;min-height:41px}
+#events small{font-variant-numeric:tabular-nums;font-size:12px;color:var(--active)}
+#range{font-weight:650;margin-bottom:5px;color:var(--coral)}
+#focus{font-size:14px}
+#explain{min-height:5em}
+.notes{padding:20px 22px;margin-top:16px}
+.notes p{margin:8px 0}
+#plot{width:100%;height:128px;display:block;cursor:crosshair}
+#anchors{display:flex;gap:5px;flex-wrap:wrap;margin:11px 0}
+#anchors button{font-size:13px;padding:5px 8px;min-height:34px}
+.key{font-weight:700;color:var(--ink)}
+summary{font-weight:670;cursor:pointer}
+footer{margin:22px 0 30px;color:var(--soft);font-size:14px}
+@media(max-width:1080px){#tabs img{width:47px;height:44px}#tabs button{font-size:13px;padding:7px;gap:7px}.deck,aside{padding:13px}.ctrl button,.ctrl select{font-size:13px;padding:6px 8px}.layout{gap:12px}}
+@media(max-width:905px){.layout{grid-template-columns:1fr}#tabs{grid-template-columns:repeat(5,minmax(155px,1fr));overflow:auto;padding-bottom:6px}#events{grid-template-columns:1fr 1fr}#explain{min-height:auto}.intro{padding-top:16px}.notes{padding:16px}#tabs img{width:42px}}
+@media(max-width:560px){.brand{font-size:15px;gap:7px}.brand svg{height:28px;width:28px}nav a,nav button{font-size:12px}nav{gap:7px;height:55px}#tabs{margin-bottom:7px}.intro p{font-size:14px}.badges{top:6px;left:6px;right:6px}.badges span{font-size:11px;padding:4px 6px}.deck{padding:10px}#moment{font-size:15px}.ctrl{gap:5px}.ctrl button,.ctrl select{font-size:12px;padding:5px 8px}#events button{font-size:12px;grid-template-columns:34px 1fr;padding:6px}#events small{font-size:11px}.legend{gap:5px 9px}.notes h2{font-size:19px}.line{gap:3px}#fraction{font-size:12px}}
+@media(max-width:410px){#tabs{grid-template-columns:repeat(5,142px)}#tabs img{display:none}.ctrl{display:grid;grid-template-columns:repeat(3,1fr) 1.65fr}.ctrl select{width:100%}#trail{grid-column:span 2}.brand svg{display:none}}
+header nav .brand{white-space:nowrap}
+.switch{display:flex;gap:4px;margin-bottom:16px;padding:4px;border-radius:13px;background:var(--page)}
+.switch button{flex:1;background:transparent;border-color:transparent;min-height:34px;padding:4px 6px}
+.switch button[aria-pressed=true]{background:var(--panel);color:var(--active);border-color:var(--line);box-shadow:0 2px 4px #051e2a0d}
+aside #title{font-size:21px}
+aside .line{margin:10px 0}
+#linksNote,#sceneNote,#kinematics{font-size:14px;line-height:1.52}
+#linksNote{color:var(--ink)}
+#sceneNote{border-radius:12px;background:var(--tint);padding:13px;color:var(--active);margin:12px 0}
+#activeNames,.filters,.evidenceKey,.examples,#sideChoices,.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#activeNames{margin:7px 0}
+#activeNames button,.examples button{font-size:13px;padding:6px 9px;min-height:32px}
+#activeNames button{color:var(--active)}
+#armLabel{color:var(--coral);font-size:13px;font-weight:650}
+#armHelp{font-size:13px;margin-top:12px;line-height:1.47}
+#sideChoices{margin:8px 0}
+#toMatrix{display:inline-block;margin-top:11px;font-weight:650;font-size:14px}
+#muscles{scroll-margin-top:12px}
+#muscles h2{margin:5px 0 0}
+#muscles a,#evidenceInfo a{font-size:14px}
+.filters{margin-top:16px}
+.filters input{border:1px solid var(--line);border-radius:10px;min-height:39px;padding:7px 11px;min-width:180px;flex:1;background:var(--panel)}
+.filters select{max-width:100%}
+.evidenceKey{gap:9px 20px;font-size:13px;color:var(--soft);margin:16px 0 6px}
+.evidenceKey span,.badge{display:inline-flex;align-items:center;gap:5px}
+.badge{font-weight:740;min-width:22px;height:22px;justify-content:center;font-size:12px;border-radius:6px;line-height:1.1;padding:3px 5px}
+.A{background:var(--tint);color:var(--active)}
+.C{background:#ffebde;color:#99431d}
+.dark .C{background:#542f24;color:#ffc4a6}
+.catalogue{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(320px,1fr);gap:22px;margin-top:12px;align-items:start}
+.tableHead{margin:6px 0 12px;font-size:14px}
+.scrollTable{max-height:650px;overflow:auto;border-radius:13px;border:1px solid var(--line)}
+#empty{padding:16px}
+table{border-spacing:0;width:100%;font-size:13px}
+td,th{text-align:center;border-bottom:1px solid var(--line);padding:6px 3px;line-height:1.25;background:var(--panel);color:var(--soft)}
+th:first-child{position:sticky;left:0;text-align:left;min-width:144px;width:32%;z-index:1;padding:3px 7px}
+thead th{position:sticky;top:0;background:var(--page);z-index:2;font-size:12px;padding:11px 5px}
+thead th:first-child{z-index:3}
+tbody tr{cursor:pointer}
+tbody th button{display:block;color:var(--ink);text-align:left;width:100%;background:none;border:none;line-height:1.26;font-size:13px;padding:3px 5px}
+tbody th button:hover{text-decoration:underline}
+tbody tr.selected>*{background:var(--tint)}
+tbody tr.selected th{box-shadow:inset 4px 0 var(--accent)}
+tbody tr.pinned th{box-shadow:inset 4px 0 var(--coral)}
+tbody tr:hover>*{background:var(--page)}
+td:nth-child(6),th:nth-child(6){border-left:1px solid var(--line)}
+td{white-space:nowrap}
+td .badge+.badge{margin-left:2px}
+#detail{min-width:0;scroll-margin-top:12px}
+#pair:not(:empty){background:var(--tint);color:var(--active);font-size:14px;font-weight:600;padding:13px;border-radius:12px;margin-bottom:9px}
+.profile{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+.profile i{font-size:14px;color:var(--soft)}
+.profile h3{margin:6px 0 2px;font-size:20px;letter-spacing:-.03em;line-height:1.25}
+.profile p{font-size:14px}
+.profile summary{font-size:14px;color:var(--active);padding:4px 0}
+.profile .role{padding-top:10px;margin-top:10px;border-top:1px solid var(--line)}
+.role b{font-size:14px}
+.examples{margin:12px 0 4px}
+.examples button{background:var(--tint);color:var(--active);border:none}
+.profile .small{font-size:13px}
+#returnList{display:none}
+#sourceList p{font-size:14px}
+@media(max-width:1030px){.catalogue{grid-template-columns:minmax(0,1fr) minmax(285px,.8fr);gap:12px}}
+@media(max-width:905px){.catalogue{grid-template-columns:minmax(0,1fr)}.scrollTable{max-height:380px}#returnList{display:block}}
+@media(max-width:600px){header nav{gap:8px}header nav .brand{font-size:13px}header nav .brand svg{display:none}header nav button{padding:4px 6px}#muscles{padding:14px 10px}#muscles h2{font-size:21px}.filters input{width:100%;flex-basis:100%}.filters select,.filters button{flex:1 1 45%;min-width:0;font-size:13px}.profile{padding:12px}.tableHead button{font-size:12px}.tableHead b{font-size:13px}th:first-child{min-width:120px}.scrollTable{max-height:330px}}
+@media(max-width:365px){header nav .brand{font-size:0;gap:0}header nav .brand svg{display:block}.intro p{font-size:13px}}
+#legPane .small,#legPane .tags,#kicks,#kickText{margin:10px 0}
+#legPane button{font-size:13px;padding:6px 9px;min-height:32px}
+#legPane .tags button{color:var(--active)}
+#legPane #kicks button{width:50%;min-height:37px}
+#legPane a{font-size:13px}
+#legPane details>summary{font-size:14px}
+#armLabel{margin-bottom:5px}
+#sceneBody{margin-top:7px}
+#kinematics{color:inherit}
+#sceneNote{font-size:14px}
+#scrollTable{position:relative}
+#eventsPane #events{max-height:390px;overflow:auto}
+@media(max-width:500px){#tabs button{min-height:55px}.switch button{font-size:13px}}
+
+@media(max-width:630px){.model-top{display:none}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><div class="brand"><svg viewBox="0 0 24 24"><path d="M2 8q2.5-3 5 0t5 0 5 0 5 0M2 13q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0"/></svg>Атлас движения</div><a href="#muscles">Мышцы</a><a href="anatomy.html">Анатомия</a><a class="model-top" href="cycle.html">Модель 3D</a><button id="theme">Тёмная тема</button></nav></header>
+<main class="wrap">
+<div class="intro"><div class="kicker">03 &nbsp; / &nbsp; Плавание на спине</div><h1>Координация мышц</h1>
+<p>Остановите гребок и выберите мышцу для разбора. Сравните разметку с результатами ЭМГ. На схеме показаны координаты суставов без исходных фотографий.</p></div>
+<div id="tabs" aria-label="Фрагменты"></div>
+<div class="layout">
+<section class="panel">
+<div id="stage">
+<div id="media">
+<svg id="overlay" viewBox="0 0 960 540" aria-hidden="true"></svg></div>
+<div class="badges"><span id="stamp"></span><span id="angle"></span></div>
+
+</div>
+<div class="deck">
+<div class="line"><span id="moment"></span><span id="fraction"></span></div>
+<input type="range" id="scrub" step="1" aria-label="Кадр">
+<div id="rail"></div>
+<div class="ctrl">
+<button id="back" title="Назад на один кадр" aria-label="Предыдущий кадр">−1</button>
+<button id="play" aria-label="Воспроизвести">▶</button>
+<button id="forth" title="Вперёд на один кадр" aria-label="Следующий кадр">+1</button>
+<select id="speed" aria-label="Скорость относительно файла"><option value=".1">0,1×</option><option value=".25">0,25×</option><option value=".5" selected>0,5×</option><option value="1">1×</option><option value="2">2×</option></select>
+<button id="zoom" aria-pressed="true">Крупнее</button><button id="marks" aria-pressed="true">Метки</button><button id="trail" aria-pressed="true">След запястья</button>
+</div>
+<div class="legend">
+<span><i class="dot" style="--dot:#ffda72"></i>Плечо</span><span><i class="dot" style="--dot:#ff8162"></i>Локоть</span><span><i class="dot" style="--dot:#57ffe0"></i>Запястье</span><span id="feet"><i class="dot" style="--dot:#95d9ff"></i>Стопы</span>
+</div>
+<p id="quality"></p>
+<a id="swimFrame" style="display:inline-block;margin-top:9px;font-size:14px;font-weight:650" href="swim.html">Открыть этот кадр в цикле 3D →</a>
+</div>
+</section>
+<aside class="panel"><div id="type" class="kicker"></div><h2 id="title"></h2>
+<div class="switch"><button id="guideMode">Гребок</button><button id="legMode">Ноги</button><button id="eventsMode">События</button></div>
+<div id="guidePane">
+<div id="armLabel"></div><p id="linksNote"></p>
+<div id="sideChoices"></div>
+<div id="sceneNote"><strong id="kinematics"></strong><div id="sceneBody"></div></div>
+<div id="pickLabel" class="kicker">Выбрать мышцу</div>
+<div id="activeNames"></div><p id="armHelp"></p>
+<a id="toMatrix" href="#muscles">Все мышцы и сравнение ↓</a>
+</div>
+<div id="legPane" hidden>
+<div class="kicker">Работа ног · тренерский разбор</div>
+<p class="small">Выберите направление для изучения. Оно не определяется автоматически по кадру.</p>
+<div class="row" id="kicks"><button id="up">Вверх</button><button id="down">Вниз</button></div>
+<p id="kickText"></p><div id="kickPick" class="tags"></div>
+<p class="small">Для контроля положения таза рассмотрите также мышцы живота.</p>
+<div class="tags" id="corePick"></div>
+<details open><summary>Кадры с отметками обеих стоп</summary>
+<p class="small">Первый план. Сравните взаимное положение стоп и смену рук. Метки обозначают пару точек без привязки к стороне тела.</p>
+<div class="examples" id="pairFrames"></div>
+</details>
+<a href="https://www.usms.org/fitness-and-training/guides/backstroke/kick" target="_blank" rel="noopener">Руководство USMS ↗</a>
+</div>
+<div id="eventsPane" hidden><p id="focus"></p><div id="events"></div><div id="range"></div><p id="explain"></p></div>
+</aside>
+</div>
+<section id="muscles" class="panel notes">
+<div class="line">
+<div><div class="kicker">03 &nbsp; / &nbsp; Мышцы и кинематические цепи</div><h2>Карта мышечной активности</h2></div>
+<a href="analysis/activity.csv" download>Скачать таблицу CSV</a>
+</div>
+<p>Выберите мышцу или две строки для сравнения. Столбцы рук и ног описывают разные движения. Их положение в таблице не задаёт ритм ударов.</p>
+<div class="filters">
+<input id="query" type="search" placeholder="Мышца, латынь или код" aria-label="Найти мышцу">
+<select id="part" aria-label="Область тела"><option value="">Все области</option></select>
+<select id="evidence" aria-label="Данные"><option value="">Все данные</option><option value="A">Есть ЭМГ</option><option value="C">Есть тренерский разбор</option><option value="none">Только анатомия</option></select>
+<select id="movement" aria-label="Фаза движения"><option value="">Все фазы</option></select>
+<button id="clearFilters">Сбросить</button>
+</div>
+<div class="evidenceKey">
+<span><b class="badge A">I</b><b class="badge A">II</b> Вклад в группу по ЭМГ справа</span>
+<span><b class="badge C">Т</b> Тренерское объяснение</span>
+<span>· &nbsp; Нет отметки для этой фазы</span>
+</div>
+<p class="small">Вторая группа особенно заметна на проносе. Она может проявляться уже к концу подводной части. Пустая ячейка не означает расслабления.</p>
+<div class="catalogue">
+<div>
+<div class="line tableHead"><b id="count"></b><button id="compare" aria-pressed="false">Сравнить две мышцы</button></div>
+<p class="small" id="compareHint" aria-live="polite"></p>
+<div class="scrollTable" id="scrollTable" tabindex="0" aria-label="Таблица мышц и фаз">
+<table><thead><tr><th scope="col">Мышца</th><th scope="col">Вход</th><th scope="col">Начало<br>гребка</th><th scope="col">Конец<br>гребка</th><th scope="col">Пронос</th><th scope="col">Нога<br>вверх</th><th scope="col">Нога<br>вниз</th></tr></thead><tbody id="matrix"></tbody></table>
+<p id="empty" hidden>Совпадений нет. Уберите один из фильтров или измените запрос.</p>
+</div>
+</div>
+<div id="detail" tabindex="-1"><div id="pair"></div><div id="profiles"></div><button id="returnList">К списку мышц ↑</button></div>
+</div>
+</section>
+<details class="panel notes" id="evidenceInfo"><summary>Откуда взяты данные о мышцах</summary>
+<p><b>A · ЭМГ.</b> Синергия — повторяющаяся совместная активность нескольких мышц. В контрольной группе 12 пловцов национального уровня исследовали 11 каналов справа в темпе 100 м. Две части трапециевидной мышцы записаны отдельно. В группе I выделены мышцы руки и корпуса, в группе II — трицепс и мышцы, управляющие лопаткой.</p>
+<p><b>B · Кинематика.</b> По видео можно разбирать положение суставов. Указанные на кадре мышцы подобраны для изучения по наблюдаемому движению. Сигналы ЭМГ спортсменов в видео не записаны.</p>
+<p><b>C · Тренерская трактовка.</b> В таблице обозначена буквой «Т». Руководства описывают функцию групп. Для отдельных мышц группы приведены примеры, без индивидуальной оценки активности. Работа ног рассматривается отдельно от временной шкалы рук.</p>
+<p><b>Границы.</b> Средние длительности из исследования показаны в разделе «Модель 3D». Фаза не равна интервалу непрерывной активности каждой мышцы. Точные моменты включения, усилие и характер сокращения в этой версии не определены.</p>
+<div id="sourceList"></div>
+</details>
+
+<section class="panel notes">
+<div class="kicker">Измерение по изображению</div><h2>Угол в локте на плоскости кадра</h2>
+<p>Чем ближе угол к 180°, тем прямее выглядит рука с этого ракурса. Нажмите точку графика или номер кадра, чтобы проверить разметку.</p>
+<svg id="plot" viewBox="0 0 960 128" preserveAspectRatio="none" aria-label="Углы на размеченных кадрах"></svg>
+<div id="anchors"></div>
+<p class="small">Точки соответствуют ручным отметкам. Угол округлён до 5°. Поворот тела и направление камеры влияют на результат. Сравнивайте значения в пределах одного плана.</p>
+</section>
+<details class="panel notes">
+<summary>Как читать разбор</summary>
+<p><b>Время.</b> Кадры пронумерованы с нуля в порядке показа. Время указано по видеодорожке с учётом начального смещения. В первой записи 29,970 кадра/с, во второй 23,976. Скорость 1× соответствует монтажу файла, в том числе замедленным участкам.</p>
+<p><b>Проценты.</b> Первые два плана ограничены повторными появлениями одной руки впереди. Следующие три показывают часть движения и имеют свою шкалу. Планы сняты отдельно. Совпадение процентов не означает совпадение поз.</p>
+<p><b>Линии.</b> Сплошная линия соединяет точки, отмеченные вручную. Пунктир между суставами показывает примерное положение по соседним отметкам. Тонкий след соединяет положения запястья относительно экрана. Он зависит и от движения камеры. В местах перекрытия след прерван.</p>
+<p><b>Координация.</b> Под шкалой отмечены наблюдаемые события. Карточка под списком описывает ближайшее событие. Состав групп совместной активности по исследованию ЭМГ приведён в разделе «Модель 3D». По кадрам нельзя измерить ЭМГ, силу или момент передачи усилия.</p>
+<p><b>Управление.</b> Клавиши ← и → перемещают на один кадр. Пробел запускает и останавливает просмотр. Кнопки «Метки» и «След запястья» можно выключить независимо.</p>
+</details>
+<footer>Показаны результаты разметки двух записей. Во втором ролике титр «Ryan Lochte · Backstroke Arm Stroke». В первом отслеживается ближайший пловец у жёлтого разделителя.</footer>
+</main>
+<script>
+'use strict';
+const clips=[{"file": 1, "start": 254, "stop": 290, "title": "Смена рук", "subtitle": "Под водой · со стороны ног", "side": "Правая", "opening": 272, "focus": "Следите за обеими кистями. В середине цикла левая рука уже вытянута за головой, пока правая ещё движется к бедру. Для сравнения с работой ног отмечены видимые концы стоп.", "events": [[254, 254, 255, "Правая рука впереди", "После брызг видны кисть и предплечье справа. Этот повторяемый ориентир принят за начало цикла. Точное касание поверхности скрыто."], [259, 258, 261, "Подготовка к захвату", "Кисть поворачивается, рука уходит в сторону. В проекции стопы почти сходятся, затем снова расходятся."], [265, 263, 268, "Кисть у линии дорожки", "Кисть скрывают пузырьки. Виден разворот спины. Угол локтя на этих кадрах не измеряем."], [272, 271, 273, "Левая рука впереди", "Левая кисть видна над головой по ходу движения. Правая рука ещё находится в воде, ближе к бедру. Этот кадр делит отрезок пополам."], [276, 275, 278, "Завершение справа", "Правая кисть приближается к бедру и теряется на фоне брызг. На следующем участке видна работа левой руки. Момент выхода справа скрыт."], [284, 283, 286, "Работа левой руки", "Посмотрите на сгибание левой руки. Пронос правой проходит над поверхностью и с этой камеры практически не виден."], [290, 289, 290, "Следующее вытяжение", "Снова различима правая рука за головой. От первого ориентира прошло 36 межкадровых интервалов."]], "arm": {"254": [[432, 156], [493, 120], [548, 84]], "256": [[430, 162], [502, 148], [560, 123]], "259": [[433, 172], [506, 174], [570, 166]], "261": [[436, 172], [500, 188], [558, 188]], "263": [[438, 174], [493, 208], [532, 225]], "272": [[439, 170], [424, 218], [416, 276]], "274": [[434, 174], [416, 218], [404, 267]], "276": [[421, 176], [398, 218], [378, 258]]}, "feet": {"254": [[193, 250], [202, 299]], "261": [[209, 306], [251, 281]], "263": [[240, 281], [225, 295]], "265": [[244, 253], [215, 300]], "266": [[244, 262], [213, 301]], "268": [[236, 277], [218, 301]], "272": [[237, 316], [263, 285]], "274": [[240, 315], [263, 294]], "276": [[247, 292], [257, 304]], "278": [[239, 254], [278, 314]], "286": [[262, 236], [265, 291]], "290": [[252, 217], [253, 265]]}, "breaks": [272]}, {"file": 1, "start": 330, "stop": 368, "title": "Рука у бедра", "subtitle": "Под водой · проход камеры", "side": "Правая", "opening": 348, "focus": "Сравните линию плеча и предплечья в начале и в конце подводной части. Камера перемещается вместе с пловцом и меняет ракурс. След запястья на экране зависит от этого движения.", "events": [[330, 330, 331, "Вытяжение", "Кисть видна впереди. Положение пловца относительно жёлтого разделителя меняется в течение цикла."], [336, 335, 337, "Кисть опускается", "Запястье на изображении ниже плеча. По этому виду нельзя узнать глубину кисти в сантиметрах."], [341, 340, 342, "Уровень плеча", "В кадре запястье почти под плечом. Это ориентир перехода между подтягиванием и отталкиванием. Перспектива влияет на положение точек."], [348, 347, 350, "Другая рука входит", "На фоне поверхности появляется левая рука, правая кисть ещё ниже корпуса. Отметьте взаимное положение рук."], [352, 351, 354, "Разгибание", "Рука направлена к ногам, локоть разгибается. Кисть приближается к линии бедра."], [355, 354, 356, "Кисть скрывается", "Пузырьки перекрывают кисть у бедра. Точный конец отталкивания, задержку и выход здесь разделить нельзя."], [368, 367, 368, "Следующее вытяжение", "Та же рука снова различима впереди. На изображении дорожка наклонена уже под другим углом."]], "arm": {"330": [[587, 190], [672, 185], [750, 162]], "332": [[585, 207], [665, 208], [745, 195]], "334": [[587, 212], [660, 228], [730, 230]], "336": [[583, 227], [635, 248], [697, 268]], "338": [[588, 235], [627, 282], [665, 313]], "340": [[585, 243], [598, 293], [612, 337]], "341": [[582, 247], [587, 292], [588, 332]], "342": [[577, 250], [580, 293], [570, 328]], "344": [[568, 248], [555, 297], [538, 323]], "346": [[552, 245], [532, 295], [502, 322]], "348": [[542, 243], [485, 305], [443, 337]], "349": [[537, 242], [470, 303], [420, 342]], "350": [[532, 238], [463, 303], [412, 345]], "352": [[512, 240], [443, 290], [395, 323]], "354": [[495, 243], [432, 280], [380, 308]]}, "feet": {}, "breaks": []}, {"file": 2, "start": 931, "stop": 1046, "title": "Захват", "subtitle": "Под водой · сбоку", "side": "Правая", "opening": 1000, "focus": "Наблюдайте за движением кисти относительно локтя и за ударом ног. Ближе к концу предплечье уходит из плоскости кадра. Поэтому изображение сбоку нельзя использовать для измерения пространственного угла.", "events": [[931, 931, 932, "Начало плана", "Рука уже вытянута. Предшествующего входа кисти в этом плане нет. Другая рука уходит к бедру."], [964, 960, 968, "Смена положения кисти", "Сравните положение кисти и плеча с началом плана. Тело разворачивается, вытянутая рука погружается."], [990, 986, 995, "Начало сгибания", "Локоть начинает выделяться на фоне воды. Стопы на этом ракурсе частично перекрывают друг друга."], [1010, 1005, 1015, "Предплечье меняет направление", "Кисть и локоть движутся по-разному. Ноги расходятся в проекции, одна стопа идёт вверх, другая вниз."], [1026, 1023, 1030, "Ракурс сокращает предплечье", "Кисть скрывается в пузырьках, видимая длина предплечья уменьшается. Для изучения сгибания откройте вид с торца."], [1046, 1042, 1046, "Рука проходит за корпус", "Отдельные ориентиры почти совпадают в проекции. Не продолжаем траекторию через этот участок."]], "arm": {"931": [[564, 238], [630, 216], [698, 205]], "946": [[564, 239], [630, 232], [700, 220]], "964": [[564, 246], [632, 261], [698, 250]], "978": [[561, 261], [620, 279], [688, 271]], "990": [[555, 262], [618, 293], [671, 289]], "1000": [[552, 266], [607, 298], [659, 298]], "1010": [[548, 264], [604, 311], [638, 309]], "1018": [[545, 264], [593, 312], [623, 298]]}, "feet": {}, "breaks": []}, {"file": 2, "start": 4650, "stop": 4810, "title": "Сгибание локтя", "subtitle": "Под водой · с торца", "side": "Правая", "opening": 4740, "focus": "В этом плане видны изменения угла между плечом и предплечьем. Кисть сначала идёт в сторону, затем к бедру. Следите и за противоположным плечом. Значения на экране зависят от перспективы.", "events": [[4650, 4650, 4655, "Смена рук", "Одна кисть ещё у бедра, другая появляется из зоны брызг. Пловец приближается к камере."], [4678, 4675, 4680, "Кисть уходит в сторону", "Обратите внимание, как далеко в сторону от головы смещается кисть. Здесь рука направлена частично вдоль оптической оси."], [4710, 4708, 4713, "Локоть ниже кисти", "Линии плеча и предплечья образуют различимый угол. Сравните положение локтя с кадром 4740."], [4740, 4730, 4750, "Выраженный сгиб", "На этом ракурсе предплечье направлено в сторону и вверх. Сравните проекцию с видом сбоку, где кисть почти совпадает с локтем. Это разные планы."], [4770, 4765, 4775, "Переход к разгибанию", "Направление предплечья меняется. Запястье приближается к продольной оси тела."], [4790, 4787, 4796, "Рука вытягивается", "Три точки на изображении почти лежат на одной линии. Пловец стал крупнее из-за движения к камере."], [4810, 4808, 4810, "Кисть у корпуса", "Рука подходит к бедру. Сверху уже заметен разворот другого плеча. Выход из воды сверху не виден."]], "arm": {"4650": [[569, 233], [605, 209], [627, 184]], "4664": [[572, 236], [617, 223], [648, 202]], "4678": [[570, 239], [616, 256], [678, 233]], "4694": [[577, 241], [633, 278], [708, 262]], "4710": [[581, 233], [647, 297], [733, 283]], "4720": [[588, 225], [655, 305], [748, 278]], "4730": [[586, 216], [667, 306], [750, 270]], "4740": [[595, 216], [666, 306], [753, 258]], "4750": [[600, 203], [650, 302], [741, 250]], "4760": [[606, 200], [636, 294], [716, 273]], "4770": [[608, 192], [625, 288], [677, 303]], "4780": [[612, 188], [627, 280], [656, 316]], "4790": [[619, 166], [628, 236], [634, 298]], "4800": [[623, 153], [630, 220], [627, 283]], "4810": [[633, 139], [633, 205], [625, 256]]}, "feet": {}, "breaks": []}, {"file": 2, "start": 2982, "stop": 3115, "title": "Пронос над водой", "subtitle": "Над водой · сбоку", "side": "Левая", "opening": 3042, "focus": "Рассмотрите, как почти прямая рука проходит над плечом. Положение кисти меняется относительно предплечья. Проследите за её разворотом перед входом. Времена ниже относятся к замедленному ролику.", "events": [[2984, 2982, 2986, "Начало выхода", "Из воды показываются предплечье и запястье. Пальцы ещё частично скрыты водой."], [2994, 2992, 2996, "Кисть освобождается", "Пальцы выходят из водяной плёнки. Видимый изгиб у запястья не стоит переносить на локоть."], [3012, 3010, 3014, "Подъём", "Сравните линию плечо–локоть–запястье с направлением пальцев. Кисть отстаёт от подъёма предплечья."], [3044, 3042, 3046, "Рука над плечом", "Запястье проходит примерно над плечевым суставом. Это вертикаль проноса. Она не совпадает с подводной границей из исследования ЭМГ."], [3072, 3068, 3075, "Движение за голову", "Проследите изменение ориентации ладони и положение головы по отношению к поверхности."], [3108, 3107, 3109, "Касание воды", "Первые пальцы касаются воды, за ними погружается кисть. Точный контакт затрудняют блики."], [3115, 3114, 3115, "Кисть погружена", "Брызги закрывают пальцы. На этом заканчивается выбранный фрагмент проноса."]], "arm": {"2992": [[440, 342], [332, 320], [198, 296]], "3000": [[444, 346], [328, 290], [224, 244]], "3012": [[444, 342], [362, 254], [288, 166]], "3024": [[448, 336], [398, 220], [356, 122]], "3036": [[464, 332], [440, 210], [428, 104]], "3042": [[468, 328], [460, 214], [460, 102]], "3048": [[472, 326], [476, 206], [492, 100]], "3060": [[486, 326], [522, 216], [558, 104]], "3072": [[502, 326], [554, 230], [608, 142]], "3084": [[516, 328], [588, 254], [664, 192]], "3096": [[548, 332], [622, 290], [702, 258]]}, "feet": {}, "breaks": []}],timing=[{"file": "video1.mp4", "sha256": "8c30cf719c38b2996e1936822ecc3a384b6d297700af6eaf307f8a559896aaa3", "width": 1280, "height": 720, "timebase": 30000, "step": 1001, "first_pts": 1001, "frames": 1640, "keyframes": [0, 160, 299, 320, 408, 480, 620, 640, 735, 800, 912, 960, 1116, 1120, 1236, 1280, 1362, 1428, 1440, 1518, 1600]}, {"file": "video2.mp4", "sha256": "e0d380306fe0625794691a36d4adb822cb2698271e766bcd8cf35a5656b5c500", "width": 1280, "height": 720, "timebase": 24000, "step": 1001, "first_pts": 1001, "frames": 5247, "keyframes": [0, 53, 99, 120, 136, 156, 183, 240, 360, 436, 480, 600, 621, 692, 720, 757, 833, 840, 931, 960, 1054, 1080, 1125, 1200, 1320, 1440, 1485, 1560, 1680, 1682, 1800, 1813, 1920, 1980, 2040, 2100, 2160, 2245, 2280, 2400, 2520, 2579, 2640, 2725, 2760, 2807, 2880, 2901, 2971, 3000, 3120, 3162, 3240, 3360, 3368, 3480, 3531, 3600, 3701, 3720, 3802, 3840, 3932, 3960, 4080, 4200, 4211, 4320, 4361, 4440, 4463, 4560, 4646, 4680, 4800, 4837, 4920, 5009, 5040, 5111, 5160]}];
+const $=id=>document.getElementById(id);
+const svg=(tag,attrs,content='')=>'<'+tag+' '+Object.entries(attrs).map(([k,v])=>k+'="'+v+'"').join(' ')+'>'+content+'</'+tag+'>';
+
+const times=n=>{const t=timing[c.file-1];return (t.first_pts+n*t.step)/t.timebase};
+const tc=t=>{const ms=Math.round(t*1000);return String(Math.floor(ms/60000)).padStart(2,'0')+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')+','+String(ms%1000).padStart(3,'0')};
+let c,frame,keys,segments,playing=false,raf,last=0,remain=0,selected=-1,oldEvent=-1;
+const fraction=n=>(n-c.start)/(c.stop-c.start);
+const plotX=n=>52+886*fraction(n);
+const plotY=a=>8+(180-a)*.56;
+const colors=['#ffda72','#ff8162','#57ffe0','#95d9ff'];
+function angle([a,b,d]){
+ const dot=(a[0]-b[0])*(d[0]-b[0])+(a[1]-b[1])*(d[1]-b[1]);
+ const dist=p=>Math.hypot(p[0]-b[0],p[1]-b[1]);
+ return Math.round(36/Math.PI*Math.acos(Math.min(1,Math.max(-1,dot/(dist(a)*dist(d))))))*5;
+}
+function pressed(id){return $(id).getAttribute('aria-pressed')==='true'}
+function button(label,onClick,parent){
+ const b=document.createElement('button');b.textContent=label;b.onclick=onClick;$(parent).append(b);return b;
+}
+function interpolate(n){
+ if(c.arm[n])return c.arm[n];
+ const pair=segments.find(([a,b])=>a<n&&n<b);
+ if(!pair)return null;
+ const [a,b]=pair,k=(n-a)/(b-a);
+ return c.arm[a].map((p,i)=>p.map((v,j)=>v+k*(c.arm[b][i][j]-v)));
+}
+function marker(p,i,r=7){
+ return svg('circle',{cx:p[0],cy:p[1],r,fill:colors[i],stroke:'#062638','stroke-width':2.5});
+}
+function line(points,col,w,dash='none'){
+ return svg('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':dash});
+}
+function fit(){
+ const [x,y,w]=[[60,0,640],[60,0,832],[125,45,736],[140,0,784],[65,0,832]][selected];
+ $('media').style.transform=pressed('zoom')?'scale('+(960/w)+') translate('+(-100*x/960)+'%,'+(-100*y/540)+'%)':'none';
+}
+$('zoom').onclick=()=>{$('zoom').setAttribute('aria-pressed',!pressed('zoom'));fit()};
+function draw(){
+ const p=interpolate(frame),measured=!!c.arm[frame],feet=c.feet[frame];
+ let shapes='';
+ if(pressed('trail')){
+   for(const pair of segments){
+     const path=pair.map(n=>c.arm[n][2]);
+     shapes+=line(path,'#052635bd',4.6)+line(path,'#78ffe6',2.5);
+   }
+   for(const n of keys)shapes+=marker(c.arm[n][2],2,3.2);
+ }
+ if(pressed('marks')){
+   if(p){
+     const dash=measured?'none':'7 6';
+     shapes+=line(p,'#0c273bd9',6,dash)+line(p,'#fffdeb',3,dash);
+     p.forEach((v,i)=>{shapes+=marker(v,i,measured?7:5)});
+   }
+   if(feet)for(const pt of feet)shapes+=marker(pt,3,6);
+ }
+ $('overlay').innerHTML=shapes || svg('text',{x:480,y:270,'text-anchor':'middle',fill:'#dbf7ff','font-size':26},pressed('marks')?'В этой точке нет разметки':'Метки скрыты');
+ $('angle').hidden=!measured||!pressed('marks');
+ $('angle').textContent=measured?'Локоть ≈ '+angle(p)+'° · 2D':'';
+ $('quality').textContent=(!pressed('marks')?'Метки скрыты.':measured?'Сплошная линия · ручная разметка.':p?'Пунктир · оценка между ручными отметками.':'Рука на этом кадре не размечена.')+
+ (feet&&pressed('marks')?' Голубым отмечены концы стоп.':'')+(pressed('trail')?' След показан в координатах кадра.':'');
+}
+function plot(){
+ let html='';
+ for(const a of [180,135,90,45,0]){
+  const y=plotY(a);
+  html+=svg('line',{x1:52,x2:938,y1:y,y2:y,stroke:'var(--line)'});
+  html+=svg('text',{x:3,y:y+5,fill:'var(--soft)','font-size':14},a+'°');
+ }
+ for(const n of keys)html+=svg('circle',{cx:plotX(n),cy:plotY(angle(c.arm[n])),r:5,fill:'var(--accent)'});
+ html+=svg('line',{id:'needle',y1:0,y2:117,stroke:'var(--coral)','stroke-width':2});
+ $('plot').innerHTML=html;
+}
+function render(n){
+ frame=Math.round(Math.min(c.stop,Math.max(c.start,n)));
+ $('scrub').value=frame;
+ $('swimFrame').href=c.file===1?'swim.html?frame='+frame:'swim.html';
+ $('swimFrame').textContent=c.file===1?'Открыть этот кадр в цикле 3D →':'К модели полного цикла по первой записи →';
+ for(const b of $('pairFrames').children)b.setAttribute('aria-current',selected===0&&Number(b.textContent)===frame);
+ $('stamp').textContent='Видео '+c.file+'  /  '+tc(times(frame));
+ $('moment').textContent='Кадр '+frame;
+ $('fraction').textContent=Math.round(100*fraction(frame))+'% '+(selected<2?'цикла':'фрагмента')+' · '+(frame-c.start+1)+' из '+(c.stop-c.start+1);
+ $('scrub').setAttribute('aria-valuetext',$('moment').textContent+', '+$('fraction').textContent);
+ $('back').disabled=frame<=c.start;
+ $('forth').disabled=frame>=c.stop;
+ let nearest=0;
+ c.events.forEach(([f],i)=>{if(Math.abs(f-frame)<Math.abs(c.events[nearest][0]-frame))nearest=i});
+ const [f,a,b,title,text]=c.events[nearest];
+ if(oldEvent!==nearest){
+  oldEvent=nearest;
+  for(const id of ['events','rail'])Array.from($(id).children).forEach((btn,i)=>btn.setAttribute('aria-current',i===nearest));
+  $('explain').textContent=text;
+ }
+ scene(f,a,b,title,text);
+ $('range').textContent=(frame>=a&&frame<=b?'Событие':'Ближайшее событие')+' · кадры '+a+'–'+b;
+ $('needle').setAttribute('x1',plotX(frame));$('needle').setAttribute('x2',plotX(frame));
+ Array.from($('anchors').children).forEach((btn,i)=>btn.setAttribute('aria-current',keys[i]===frame));
+ draw();
+}
+function pause(){
+ playing=false;cancelAnimationFrame(raf);$('play').textContent='▶';$('play').setAttribute('aria-label','Воспроизвести');
+}
+function seek(n){pause();render(n)}
+function toggle(){
+ if(playing){pause();return}
+ if(frame===c.stop)render(c.start);
+ last=performance.now();remain=0;playing=true;
+ $('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Пауза');
+ function tick(now){
+  if(!playing)return;
+  const dt=timing[c.file-1].step/timing[c.file-1].timebase;
+  remain+=Math.max(0,now-last)*Number($('speed').value)/1000/dt;last=now;
+  const advance=Math.floor(remain);remain-=advance;
+  if(advance)render(frame+advance);
+  if(frame===c.stop){pause();return}
+  raf=requestAnimationFrame(tick);
+ }
+ raf=requestAnimationFrame(tick);
+}
+function choose(i,target=null,alternate=false){
+ otherSide=alternate;lessonKey=null;
+ selected=i;c=clips[i];oldEvent=-1;
+ keys=Object.keys(c.arm).map(Number).sort((a,b)=>a-b);
+ segments=keys.slice(1).map((k,i)=>[keys[i],k]).filter(([a,b])=>!c.breaks.includes(b));
+ $('type').textContent=c.subtitle;
+ $('title').textContent=pressed('legMode')?'Бедро, колено и стопа':c.title+' · '+c.side.toLowerCase()+' рука';
+ $('focus').textContent=c.focus;
+ $('scrub').min=c.start;$('scrub').max=c.stop;
+ $('feet').hidden=!Object.keys(c.feet).length;
+ $('events').replaceChildren();$('rail').replaceChildren();$('anchors').replaceChildren();
+ for(const [n,a,b,title] of c.events){
+  const go=()=>seek(n),entry=button('',go,'events');
+  entry.innerHTML='<small>'+n+'</small>'+title;
+  const tick=button('',go,'rail');tick.style.left=(100*fraction(n))+'%';
+  tick.title=title+' · '+n;tick.setAttribute('aria-label',tick.title);
+ }
+ for(const n of keys){
+   const anchor=button(String(n),()=>{seek(n);$('stage').scrollIntoView({block:'nearest'})},'anchors');
+   anchor.title='Кадр '+n+' · ≈ '+angle(c.arm[n])+'°';
+ }
+ Array.from($('tabs').children).forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+ fit();plot();seek(target??c.opening);
+}
+clips.forEach((clip,i)=>{
+ const tab=button('',()=>choose(i),'tabs');
+ tab.innerHTML='<span><small>0'+(i+1)+' · Видео '+clip.file+'</small>'+clip.title+'</span>';
+});
+$('scrub').oninput=e=>seek(+e.target.value);
+$('scrub').onpointerdown=pause;
+$('back').onclick=()=>seek(frame-1);
+$('forth').onclick=()=>seek(frame+1);
+$('play').onclick=toggle;
+for(const id of ['marks','trail'])$(id).onclick=()=>{$(id).setAttribute('aria-pressed',!pressed(id));draw()};
+$('plot').onclick=e=>{
+ const rect=$('plot').getBoundingClientRect(),x=(e.clientX-rect.left)*960/rect.width;
+ seek(keys.reduce((best,n)=>Math.abs(plotX(n)-x)<Math.abs(plotX(best)-x)?n:best));
+ $('stage').scrollIntoView({block:'nearest'});
+};
+$('theme').onclick=()=>{$('theme').textContent=document.documentElement.classList.toggle('dark')?'Светлая тема':'Тёмная тема'};
+document.addEventListener('keydown',e=>{
+ if(e.target.id==='query'||e.target.tagName==='SUMMARY'||e.target.tagName==='SELECT'||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(frame+(e.key==='ArrowRight'?1:-1))}
+ else if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'&&!e.repeat){e.preventDefault();toggle()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+const {db,links}={"db": {"version": 3, "sources": {"M": {"title": "Matsuura и соавт. · Sports Health, 2024", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10732115/", "part": "Таблица 1 и результаты по плаванию на спине к рисунку 2. Контрольная группа.", "method": "Синхронная поверхностная ЭМГ и подводная видеозапись. Синергии выделены по нормированным сигналам.", "side": "Правая", "scope": "12 мужчин национального уровня, 25 м в темпе 100 м, по три цикла.", "limit": "Выделен вклад в синергию. Нет индивидуальных кривых активности, точного момента включения и величины усилия."}, "P": {"title": "U.S. Masters Swimming · Гребок", "url": "https://www.usms.org/fitness-and-training/guides/backstroke/pull", "part": "The Basics of Backstroke Pull", "method": "Тренерское описание работы рук.", "side": "Обе стороны по аналогии", "scope": "Гребок на спине.", "limit": "Общее описание функции группы. Время и вклад отдельной мышцы не измерялись."}, "K": {"title": "U.S. Masters Swimming · Работа ног", "url": "https://www.usms.org/fitness-and-training/guides/backstroke/kick", "part": "The Basics of Backstroke Kick, техника удара ногами", "method": "Тренерское описание попеременной работы ног.", "side": "Обе стороны по аналогии", "scope": "Удар на спине и контроль положения таза.", "limit": "Фазы ноги не привязаны к процентам цикла руки. Нет записей ЭМГ ног."}, "G": {"title": "Gonjo и соавт. · Вращение тела, 2021", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7804020/", "part": "Методы измерения поворотов плеч и таза.", "method": "Трёхмерная кинематика, шесть камер.", "side": "Обе стороны", "scope": "10 пловцов, четыре скорости.", "limit": "Кинематика сама по себе не показывает мышечную активность."}, "T": {"title": "Функция частей трапециевидной мышцы", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6849087/", "part": "Анатомия верхних и нижних волокон."}, "U": {"title": "Texas Tech University Health Sciences Center El Paso · Верхняя конечность", "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_upperlimb.html", "part": "Анатомические ориентиры и действия мышц."}, "A": {"title": "Texas Tech University Health Sciences Center El Paso · Живот", "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_abdomen.html", "part": "Анатомические ориентиры и действия мышц."}, "B": {"title": "Texas Tech University Health Sciences Center El Paso · Спина", "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_back.html", "part": "Анатомические ориентиры и действия мышц."}, "L": {"title": "Texas Tech University Health Sciences Center El Paso · Нижняя конечность", "url": "https://anatomy.ttuhscep.edu/anatomytables/muscles_lowerlimb.html", "part": "Анатомические ориентиры и действия мышц."}}, "phases": {"entry": "Вход", "early": "Начало гребка", "late": "Завершение", "air": "Пронос", "up": "Удар вверх", "down": "Движение вниз"}, "study": {"source": "M", "phaseMeans": [29.3, 30.4, 40.3], "rightOnly": true, "groups": {"I": {"phase": "early", "name": "Рука и корпус", "timing": "Преимущественно начало подводной части, около первых 30% цикла."}, "II": {"phase": "air", "name": "Рука и лопатка", "timing": "От конца подводной части к проносу, особенно около 60–100% цикла."}}}, "muscles": {"BB": {"short": "Бицепс", "name": "Двуглавая мышца плеча", "latin": "M. biceps brachii", "region": "Рука", "anatomy": "U", "origin": "Клювовидный отросток и надсуставной бугорок лопатки", "insertion": "Бугристость лучевой кости", "action": "Сгибает локоть и поворачивает предплечье ладонью вверх.", "studyNote": "В первой группе вместе с бицепсом выделяется трицепс. Их совместный вклад показывает, почему одного угла локтя мало для оценки работы мышц."}, "TB": {"short": "Трицепс", "name": "Трёхглавая мышца плеча", "latin": "M. triceps brachii", "region": "Рука", "anatomy": "U", "origin": "Подсуставной бугорок лопатки и задняя поверхность плечевой кости", "insertion": "Локтевой отросток локтевой кости", "action": "Разгибает локоть. Длинная головка также участвует в разгибании и приведении плеча.", "studyNote": "В начале гребка трицепс работает в группе с бицепсом и мышцами туловища. При проносе он входит в другую группу вместе с мышцами, управляющими лопаткой."}, "LD": {"short": "Широчайшая", "name": "Широчайшая мышца спины", "latin": "M. latissimus dorsi", "region": "Плечевой сустав", "anatomy": "U", "origin": "Нижние грудные позвонки, грудопоясничная фасция, подвздошный гребень и нижние рёбра", "insertion": "Дно межбугорковой борозды плечевой кости", "action": "Разгибает плечо, приводит его и вращает внутрь.", "studyNote": "Связывает движение плечевой кости с туловищем. При движении руки под водой рассмотрите её вместе с большой грудной."}, "PM": {"short": "Большая грудная", "name": "Большая грудная мышца", "latin": "M. pectoralis major", "region": "Плечевой сустав", "anatomy": "U", "origin": "Медиальная часть ключицы, грудина и рёберные хрящи", "insertion": "Гребень большого бугорка плечевой кости", "action": "Приводит плечо и вращает его внутрь. Ключичная часть участвует в сгибании плеча.", "studyNote": "Участвует в движении плеча под водой. Её вклад в первую группу помогает рассмотреть гребок совместно с широчайшей мышцей."}, "IO": {"short": "Внутренняя косая", "name": "Внутренняя косая мышца живота", "latin": "M. obliquus internus abdominis", "region": "Корпус", "anatomy": "A", "origin": "Грудопоясничная фасция, подвздошный гребень и паховая связка", "insertion": "Нижние рёбра, белая линия живота и лобковая кость", "action": "Участвует в сгибании и повороте туловища в свою сторону.", "studyNote": "Вместе с наружной косой участвует в контроле разворота туловища. Запись справа не позволяет сравнить силу двух сторон."}, "EO": {"short": "Наружная косая", "name": "Наружная косая мышца живота", "latin": "M. obliquus externus abdominis", "region": "Корпус", "anatomy": "A", "origin": "Наружная поверхность нижних восьми рёбер", "insertion": "Белая линия живота, лобковая кость и подвздошный гребень", "action": "Участвует в сгибании и повороте туловища в противоположную сторону.", "studyNote": "В ранней фазе её сигнал входит в группу с мышцами руки. В виде с торца можно проследить смену наклона плеч относительно таза."}, "RA": {"short": "Прямая живота", "name": "Прямая мышца живота", "latin": "M. rectus abdominis", "region": "Корпус", "anatomy": "A", "origin": "Лобковый гребень и симфиз", "insertion": "Мечевидный отросток и хрящи V–VII рёбер", "action": "Сгибает туловище, сближая грудную клетку и таз.", "studyNote": "Помогает контролировать положение туловища. В начале гребка заметен и вклад мышц спины."}, "ES": {"short": "Выпрямитель спины", "name": "Мышца, выпрямляющая позвоночник", "latin": "M. erector spinae", "region": "Корпус", "anatomy": "B", "origin": "Крестец, подвздошный гребень и отростки позвонков", "insertion": "Рёбра, отростки вышележащих позвонков и основание черепа", "action": "Группа мышц разгибает позвоночник и участвует в боковом наклоне.", "studyNote": "Рассмотрите её вместе с мышцами живота. Их участие в одной группе согласуется с задачей удержания положения туловища."}, "SA": {"short": "Передняя зубчатая", "name": "Передняя зубчатая мышца", "latin": "M. serratus anterior", "region": "Лопатка", "anatomy": "U", "origin": "Наружная поверхность верхних восьми или девяти рёбер", "insertion": "Рёберная поверхность медиального края лопатки", "action": "Смещает лопатку вперёд вдоль грудной клетки и помогает поворачивать её суставную впадину вверх.", "studyNote": "Участвует в управлении лопаткой при подъёме руки. Сравните её вклад со вкладом обеих частей трапециевидной мышцы."}, "UT": {"short": "Трапециевидная, верх", "name": "Трапециевидная мышца, верхняя часть", "latin": "M. trapezius, pars descendens", "region": "Лопатка", "anatomy": "T", "origin": "Затылочная кость и выйная связка", "insertion": "Наружная треть ключицы", "action": "Поднимает плечевой пояс и через движение ключицы участвует в развороте лопатки.", "studyNote": "Участвует в движении лопатки. В исследовании верхнюю и нижнюю части записывали по отдельным каналам."}, "LT": {"short": "Трапециевидная, низ", "name": "Трапециевидная мышца, нижняя часть", "latin": "M. trapezius, pars ascendens", "region": "Лопатка", "anatomy": "T", "origin": "Остистые отростки средних и нижних грудных позвонков", "insertion": "Медиальный конец ости лопатки", "action": "Помогает опускать лопатку и разворачивать её суставную впадину вверх.", "studyNote": "Вместе с передней зубчатой и верхней частью трапециевидной участвует в контроле лопатки во время проноса."}, "DEL": {"short": "Дельтовидная", "name": "Дельтовидная мышца", "latin": "M. deltoideus", "region": "Плечевой сустав", "anatomy": "U", "origin": "Наружная треть ключицы, акромион и ость лопатки", "insertion": "Дельтовидная бугристость плечевой кости", "action": "Отводит плечо. Передняя часть участвует в его сгибании, задняя — в разгибании."}, "SUP": {"short": "Надостная", "name": "Надостная мышца", "latin": "M. supraspinatus", "region": "Манжета плеча", "anatomy": "U", "origin": "Надостная ямка лопатки", "insertion": "Верхняя площадка большого бугорка плечевой кости", "action": "Участвует в начале отведения плеча."}, "INF": {"short": "Подостная", "name": "Подостная мышца", "latin": "M. infraspinatus", "region": "Манжета плеча", "anatomy": "U", "origin": "Подостная ямка лопатки", "insertion": "Средняя площадка большого бугорка плечевой кости", "action": "Вращает плечо наружу."}, "TM": {"short": "Малая круглая", "name": "Малая круглая мышца", "latin": "M. teres minor", "region": "Манжета плеча", "anatomy": "U", "origin": "Латеральный край лопатки", "insertion": "Нижняя площадка большого бугорка плечевой кости", "action": "Вращает плечо наружу и помогает удерживать головку плечевой кости."}, "SSC": {"short": "Подлопаточная", "name": "Подлопаточная мышца", "latin": "M. subscapularis", "region": "Манжета плеча", "anatomy": "U", "origin": "Подлопаточная ямка", "insertion": "Малый бугорок плечевой кости", "action": "Вращает плечо внутрь."}, "FCR": {"short": "Лучевой сгибатель", "name": "Лучевой сгибатель запястья", "latin": "M. flexor carpi radialis", "region": "Предплечье", "anatomy": "U", "origin": "Медиальный надмыщелок плечевой кости", "insertion": "Основания II и III пястных костей", "action": "Сгибает кисть и отклоняет её в сторону большого пальца."}, "ECU": {"short": "Локтевой разгибатель", "name": "Локтевой разгибатель запястья", "latin": "M. extensor carpi ulnaris", "region": "Предплечье", "anatomy": "U", "origin": "Латеральный надмыщелок плечевой кости и задний край локтевой кости", "insertion": "Основание V пястной кости", "action": "Разгибает кисть и отклоняет её к мизинцу."}, "BRA": {"short": "Плечевая", "name": "Плечевая мышца", "latin": "M. brachialis", "region": "Рука", "anatomy": "U", "origin": "Нижняя половина передней поверхности плечевой кости", "insertion": "Венечный отросток и бугристость локтевой кости", "action": "Сгибает локоть независимо от поворота предплечья."}, "IL": {"short": "Подвздошная", "name": "Подвздошная мышца", "latin": "M. iliacus", "region": "Бедро", "anatomy": "L", "origin": "Подвздошная ямка", "insertion": "Малый вертел бедренной кости", "action": "Сгибает бедро вместе с большой поясничной мышцей."}, "PS": {"short": "Большая поясничная", "name": "Большая поясничная мышца", "latin": "M. psoas major", "region": "Бедро", "anatomy": "L", "origin": "Тела нижнего грудного и поясничных позвонков, поперечные отростки поясничных позвонков", "insertion": "Малый вертел бедренной кости", "action": "При фиксированном туловище сгибает бедро."}, "RF": {"short": "Прямая бедра", "name": "Прямая мышца бедра", "latin": "M. rectus femoris", "region": "Бедро", "anatomy": "L", "origin": "Передняя нижняя подвздошная ость и область над вертлужной впадиной", "insertion": "Через надколенник к бугристости большеберцовой кости", "action": "Разгибает колено и помогает сгибать бедро."}, "VL": {"short": "Латеральная широкая", "name": "Латеральная широкая мышца бедра", "latin": "M. vastus lateralis", "region": "Бедро", "anatomy": "L", "origin": "Латеральная губа шероховатой линии бедренной кости", "insertion": "Через надколенник к бугристости большеберцовой кости", "action": "Разгибает колено в составе четырёхглавой мышцы бедра."}, "VM": {"short": "Медиальная широкая", "name": "Медиальная широкая мышца бедра", "latin": "M. vastus medialis", "region": "Бедро", "anatomy": "L", "origin": "Медиальная губа шероховатой линии бедренной кости", "insertion": "Через надколенник к бугристости большеберцовой кости", "action": "Разгибает колено в составе четырёхглавой мышцы бедра."}, "VI": {"short": "Промежуточная широкая", "name": "Промежуточная широкая мышца бедра", "latin": "M. vastus intermedius", "region": "Бедро", "anatomy": "L", "origin": "Передняя и латеральная поверхности бедренной кости", "insertion": "Через надколенник к бугристости большеберцовой кости", "action": "Разгибает колено в составе четырёхглавой мышцы бедра."}, "GM": {"short": "Большая ягодичная", "name": "Большая ягодичная мышца", "latin": "M. gluteus maximus", "region": "Бедро", "anatomy": "L", "origin": "Задняя часть подвздошной кости, крестец и копчик", "insertion": "Подвздошно-большеберцовый тракт и ягодичная бугристость", "action": "Разгибает бедро и вращает его наружу."}, "BF": {"short": "Двуглавая бедра", "name": "Двуглавая мышца бедра", "latin": "M. biceps femoris", "region": "Бедро", "anatomy": "L", "origin": "Седалищный бугор и латеральная губа шероховатой линии бедра", "insertion": "Головка малоберцовой кости", "action": "Сгибает колено. Длинная головка участвует в разгибании бедра."}, "ST": {"short": "Полусухожильная", "name": "Полусухожильная мышца", "latin": "M. semitendinosus", "region": "Бедро", "anatomy": "L", "origin": "Седалищный бугор", "insertion": "Медиальная поверхность большеберцовой кости", "action": "Разгибает бедро и сгибает колено."}, "SM": {"short": "Полуперепончатая", "name": "Полуперепончатая мышца", "latin": "M. semimembranosus", "region": "Бедро", "anatomy": "L", "origin": "Седалищный бугор", "insertion": "Задняя поверхность медиального мыщелка большеберцовой кости", "action": "Разгибает бедро и сгибает колено."}, "GC": {"short": "Икроножная", "name": "Икроножная мышца", "latin": "M. gastrocnemius", "region": "Голень", "anatomy": "L", "origin": "Над мыщелками бедренной кости", "insertion": "Через ахиллово сухожилие к пяточной кости", "action": "Выполняет подошвенное сгибание стопы, участвует в сгибании колена."}, "SOL": {"short": "Камбаловидная", "name": "Камбаловидная мышца", "latin": "M. soleus", "region": "Голень", "anatomy": "L", "origin": "Задние поверхности большеберцовой и малоберцовой костей", "insertion": "Через ахиллово сухожилие к пяточной кости", "action": "Выполняет подошвенное сгибание стопы."}, "TA": {"short": "Передняя большеберцовая", "name": "Передняя большеберцовая мышца", "latin": "M. tibialis anterior", "region": "Голень", "anatomy": "L", "origin": "Латеральный мыщелок и верхняя часть большеберцовой кости", "insertion": "Медиальная клиновидная кость и основание I плюсневой кости", "action": "Участвует в тыльном сгибании и повороте подошвы внутрь."}}, "claims": [{"code": "BB", "phase": "early", "group": "I", "source": "M", "level": "A", "role": "Заметный вклад в группу I · Рука и корпус", "intensity": null, "contraction": null}, {"code": "TB", "phase": "early", "group": "I", "source": "M", "level": "A", "role": "Заметный вклад в группу I · Рука и корпус", "intensity": null, "contraction": null}, {"code": "TB", "phase": "air", "group": "II", "source": "M", "level": "A", "role": "Заметный вклад в группу II · Рука и лопатка", "intensity": null, "contraction": null}, {"code": "LD", "phase": "early", "group": "I", "source": "M", "level": "A", "role": "Заметный вклад в группу I · Рука и корпус", "intensity": null, "contraction": null}, {"code": "PM", "phase": "early", "group": "I", "source": "M", "level": "A", "role": "Заметный вклад в группу I · Рука и корпус", "intensity": null, "contraction": null}, {"code": "IO", "phase": "early", "group": "I", "source": "M", "level": "A", "role": "Заметный вклад в группу I · Рука и корпус", "intensity": null, "contraction": null}, {"code": "EO", "phase": "early", "group": "I", "source": "M", "level": "A", "role": "Заметный вклад в группу I · Рука и корпус", "intensity": null, "contraction": null}, {"code": "RA", "phase": "early", "group": "I", "source": "M", "level": "A", "role": "Заметный вклад в группу I · Рука и корпус", "intensity": null, "contraction": null}, {"code": "ES", "phase": "early", "group": "I", "source": "M", "level": "A", "role": "Заметный вклад в группу I · Рука и корпус", "intensity": null, "contraction": null}, {"code": "SA", "phase": "air", "group": "II", "source": "M", "level": "A", "role": "Заметный вклад в группу II · Рука и лопатка", "intensity": null, "contraction": null}, {"code": "UT", "phase": "air", "group": "II", "source": "M", "level": "A", "role": "Заметный вклад в группу II · Рука и лопатка", "intensity": null, "contraction": null}, {"code": "LT", "phase": "air", "group": "II", "source": "M", "level": "A", "role": "Заметный вклад в группу II · Рука и лопатка", "intensity": null, "contraction": null}, {"code": "SUP", "phase": "entry", "source": "P", "level": "C", "role": "После входа руки манжета помогает подготовить положение плеча к захвату. Работа каждого её компонента отдельно не измерялась.", "intensity": null, "contraction": null}, {"code": "INF", "phase": "entry", "source": "P", "level": "C", "role": "После входа руки манжета помогает подготовить положение плеча к захвату. Работа каждого её компонента отдельно не измерялась.", "intensity": null, "contraction": null}, {"code": "TM", "phase": "entry", "source": "P", "level": "C", "role": "После входа руки манжета помогает подготовить положение плеча к захвату. Работа каждого её компонента отдельно не измерялась.", "intensity": null, "contraction": null}, {"code": "SSC", "phase": "entry", "source": "P", "level": "C", "role": "После входа руки манжета помогает подготовить положение плеча к захвату. Работа каждого её компонента отдельно не измерялась.", "intensity": null, "contraction": null}, {"code": "LD", "phase": "early", "source": "P", "level": "C", "role": "Широчайшая и грудные мышцы участвуют в подводном движении руки к ногам. Доля каждой мышцы в создании тяги неизвестна.", "intensity": null, "contraction": null}, {"code": "PM", "phase": "early", "source": "P", "level": "C", "role": "Широчайшая и грудные мышцы участвуют в подводном движении руки к ногам. Доля каждой мышцы в создании тяги неизвестна.", "intensity": null, "contraction": null}, {"code": "LD", "phase": "late", "source": "P", "level": "C", "role": "Широчайшая и грудные мышцы участвуют в подводном движении руки к ногам. Доля каждой мышцы в создании тяги неизвестна.", "intensity": null, "contraction": null}, {"code": "PM", "phase": "late", "source": "P", "level": "C", "role": "Широчайшая и грудные мышцы участвуют в подводном движении руки к ногам. Доля каждой мышцы в создании тяги неизвестна.", "intensity": null, "contraction": null}, {"code": "FCR", "phase": "early", "source": "P", "level": "C", "role": "Сгибатели и разгибатели предплечья помогают удерживать кисть относительно предплечья. Это примеры мышц группы.", "intensity": null, "contraction": null}, {"code": "ECU", "phase": "early", "source": "P", "level": "C", "role": "Сгибатели и разгибатели предплечья помогают удерживать кисть относительно предплечья. Это примеры мышц группы.", "intensity": null, "contraction": null}, {"code": "FCR", "phase": "late", "source": "P", "level": "C", "role": "Сгибатели и разгибатели предплечья помогают удерживать кисть относительно предплечья. Это примеры мышц группы.", "intensity": null, "contraction": null}, {"code": "ECU", "phase": "late", "source": "P", "level": "C", "role": "Сгибатели и разгибатели предплечья помогают удерживать кисть относительно предплечья. Это примеры мышц группы.", "intensity": null, "contraction": null}, {"code": "TB", "phase": "late", "source": "P", "level": "C", "role": "К завершению гребка трицепс участвует в разгибании локтя. Время окончания тяги по одному положению руки определить нельзя.", "intensity": null, "contraction": null}, {"code": "DEL", "phase": "air", "source": "P", "level": "C", "role": "Дельтовидная мышца участвует в подъёме и ведении руки над водой. Отдельные пучки здесь не разделены.", "intensity": null, "contraction": null}, {"code": "UT", "phase": "air", "source": "P", "level": "C", "role": "Зубчатая и трапециевидная мышцы помогают управлять положением лопатки при возвращении руки и подготовке к гребку.", "intensity": null, "contraction": null}, {"code": "LT", "phase": "air", "source": "P", "level": "C", "role": "Зубчатая и трапециевидная мышцы помогают управлять положением лопатки при возвращении руки и подготовке к гребку.", "intensity": null, "contraction": null}, {"code": "SA", "phase": "air", "source": "P", "level": "C", "role": "Зубчатая и трапециевидная мышцы помогают управлять положением лопатки при возвращении руки и подготовке к гребку.", "intensity": null, "contraction": null}, {"code": "UT", "phase": "entry", "source": "P", "level": "C", "role": "Зубчатая и трапециевидная мышцы помогают управлять положением лопатки при возвращении руки и подготовке к гребку.", "intensity": null, "contraction": null}, {"code": "LT", "phase": "entry", "source": "P", "level": "C", "role": "Зубчатая и трапециевидная мышцы помогают управлять положением лопатки при возвращении руки и подготовке к гребку.", "intensity": null, "contraction": null}, {"code": "SA", "phase": "entry", "source": "P", "level": "C", "role": "Зубчатая и трапециевидная мышцы помогают управлять положением лопатки при возвращении руки и подготовке к гребку.", "intensity": null, "contraction": null}, {"code": "IL", "phase": "up", "source": "K", "level": "C", "role": "Сгибатели бедра участвуют в подъёме бедра к поверхности. Позже по ходу удара разгибается колено.", "intensity": null, "contraction": null}, {"code": "PS", "phase": "up", "source": "K", "level": "C", "role": "Сгибатели бедра участвуют в подъёме бедра к поверхности. Позже по ходу удара разгибается колено.", "intensity": null, "contraction": null}, {"code": "RF", "phase": "up", "source": "K", "level": "C", "role": "Четырёхглавая мышца разгибает колено во время движения стопы вверх. Вклад отдельных головок неизвестен.", "intensity": null, "contraction": null}, {"code": "VL", "phase": "up", "source": "K", "level": "C", "role": "Четырёхглавая мышца разгибает колено во время движения стопы вверх. Вклад отдельных головок неизвестен.", "intensity": null, "contraction": null}, {"code": "VM", "phase": "up", "source": "K", "level": "C", "role": "Четырёхглавая мышца разгибает колено во время движения стопы вверх. Вклад отдельных головок неизвестен.", "intensity": null, "contraction": null}, {"code": "VI", "phase": "up", "source": "K", "level": "C", "role": "Четырёхглавая мышца разгибает колено во время движения стопы вверх. Вклад отдельных головок неизвестен.", "intensity": null, "contraction": null}, {"code": "GM", "phase": "down", "source": "K", "level": "C", "role": "Ягодичные мышцы и задняя группа бедра участвуют в движении ноги вниз. У двуглавой мышцы бедра разгибание бедра обеспечивает длинная головка.", "intensity": null, "contraction": null}, {"code": "BF", "phase": "down", "source": "K", "level": "C", "role": "Ягодичные мышцы и задняя группа бедра участвуют в движении ноги вниз. У двуглавой мышцы бедра разгибание бедра обеспечивает длинная головка.", "intensity": null, "contraction": null}, {"code": "ST", "phase": "down", "source": "K", "level": "C", "role": "Ягодичные мышцы и задняя группа бедра участвуют в движении ноги вниз. У двуглавой мышцы бедра разгибание бедра обеспечивает длинная головка.", "intensity": null, "contraction": null}, {"code": "SM", "phase": "down", "source": "K", "level": "C", "role": "Ягодичные мышцы и задняя группа бедра участвуют в движении ноги вниз. У двуглавой мышцы бедра разгибание бедра обеспечивает длинная головка.", "intensity": null, "contraction": null}, {"code": "IO", "phase": "up", "source": "K", "level": "C", "role": "Мышцы живота помогают контролировать положение таза при работе ног. Отдельный пик при каждом ударе не установлен.", "intensity": null, "contraction": null}, {"code": "EO", "phase": "up", "source": "K", "level": "C", "role": "Мышцы живота помогают контролировать положение таза при работе ног. Отдельный пик при каждом ударе не установлен.", "intensity": null, "contraction": null}, {"code": "RA", "phase": "up", "source": "K", "level": "C", "role": "Мышцы живота помогают контролировать положение таза при работе ног. Отдельный пик при каждом ударе не установлен.", "intensity": null, "contraction": null}, {"code": "IO", "phase": "down", "source": "K", "level": "C", "role": "Мышцы живота помогают контролировать положение таза при работе ног. Отдельный пик при каждом ударе не установлен.", "intensity": null, "contraction": null}, {"code": "EO", "phase": "down", "source": "K", "level": "C", "role": "Мышцы живота помогают контролировать положение таза при работе ног. Отдельный пик при каждом ударе не установлен.", "intensity": null, "contraction": null}, {"code": "RA", "phase": "down", "source": "K", "level": "C", "role": "Мышцы живота помогают контролировать положение таза при работе ног. Отдельный пик при каждом ударе не установлен.", "intensity": null, "contraction": null}]}, "links": {"254": {"phase": "entry", "side": "R", "muscles": ["SUP", "INF", "TM", "SSC", "SA"], "comment": "Сопоставьте положение руки с лопаткой. Видимое вытяжение даёт ориентир для разбора входа. Первый контакт кисти с водой мог произойти раньше."}, "290": {"phase": "entry", "side": "R", "muscles": ["SUP", "INF", "TM", "SSC", "SA"], "comment": "Сопоставьте положение руки с лопаткой. Видимое вытяжение даёт ориентир для разбора входа. Первый контакт кисти с водой мог произойти раньше."}, "330": {"phase": "entry", "side": "R", "muscles": ["SUP", "INF", "TM", "SSC", "SA"], "comment": "Сопоставьте положение руки с лопаткой. Видимое вытяжение даёт ориентир для разбора входа. Первый контакт кисти с водой мог произойти раньше."}, "368": {"phase": "entry", "side": "R", "muscles": ["SUP", "INF", "TM", "SSC", "SA"], "comment": "Сопоставьте положение руки с лопаткой. Видимое вытяжение даёт ориентир для разбора входа. Первый контакт кисти с водой мог произойти раньше."}, "931": {"phase": "entry", "side": "R", "muscles": ["SUP", "INF", "TM", "SSC", "SA"], "comment": "Сопоставьте положение руки с лопаткой. Видимое вытяжение даёт ориентир для разбора входа. Первый контакт кисти с водой мог произойти раньше."}, "4650": {"phase": "entry", "side": "R", "muscles": ["SUP", "INF", "TM", "SSC", "SA"], "comment": "Сопоставьте положение руки с лопаткой. Видимое вытяжение даёт ориентир для разбора входа. Первый контакт кисти с водой мог произойти раньше."}, "259": {"phase": "early", "side": "R", "muscles": ["LD", "PM", "FCR", "ECU"], "comment": "Пока рука опускается, меняется наклон кисти. Следите за углом между предплечьем и кистью, а затем за разворотом туловища."}, "336": {"phase": "early", "side": "R", "muscles": ["LD", "PM", "FCR", "ECU"], "comment": "Пока рука опускается, меняется наклон кисти. Следите за углом между предплечьем и кистью, а затем за разворотом туловища."}, "964": {"phase": "early", "side": "R", "muscles": ["LD", "PM", "FCR", "ECU"], "comment": "Пока рука опускается, меняется наклон кисти. Следите за углом между предплечьем и кистью, а затем за разворотом туловища."}, "4678": {"phase": "early", "side": "R", "muscles": ["LD", "PM", "FCR", "ECU"], "comment": "Пока рука опускается, меняется наклон кисти. Следите за углом между предплечьем и кистью, а затем за разворотом туловища."}, "265": {"phase": "transition", "side": "R", "muscles": ["IO", "EO", "ES"], "comment": "Кисть закрыта пузырьками. Сравните поворот плечевого пояса и таза по контуру спины. На этом участке время смены групп неизвестно."}, "341": {"phase": "transition", "side": "R", "muscles": ["LD", "TB", "FCR", "ECU"], "comment": "Прохождение запястья под плечом и вертикальное положение плечевой кости имеют разные критерии. Отдельной ЭМГ для этой границы нет."}, "272": {"phase": "late", "side": "R", "muscles": ["TB", "LD", "FCR", "ECU"], "comment": "Пока правая рука завершает гребок, левая уже вытянута впереди. Сравните разгибание правого локтя с положением левого плеча.", "other": {"side": "L", "phase": "entry", "muscles": ["SUP", "INF", "TM", "SSC", "SA"], "comment": "Левая рука уже впереди. Сопоставьте положение её плеча с движением правой кисти к бедру. Точный момент входа закрыт брызгами."}}, "348": {"phase": "late", "side": "R", "muscles": ["TB", "LD", "FCR", "ECU"], "comment": "Пока правая рука завершает гребок, левая уже вытянута впереди. Сравните разгибание правого локтя с положением левого плеча.", "other": {"side": "L", "phase": "entry", "muscles": ["SUP", "INF", "TM", "SSC", "SA"], "comment": "Левая рука уже впереди. Сопоставьте положение её плеча с движением правой кисти к бедру. Точный момент входа закрыт брызгами."}}, "276": {"phase": "late", "side": "R", "muscles": ["TB", "FCR", "ECU"], "comment": "Обратите внимание, как локоть приближается к разгибанию, а кисть продолжает двигаться. Момент прекращения тяги скрыт от наблюдения."}, "352": {"phase": "late", "side": "R", "muscles": ["TB", "FCR", "ECU"], "comment": "Обратите внимание, как локоть приближается к разгибанию, а кисть продолжает двигаться. Момент прекращения тяги скрыт от наблюдения."}, "4790": {"phase": "late", "side": "R", "muscles": ["TB", "FCR", "ECU"], "comment": "Обратите внимание, как локоть приближается к разгибанию, а кисть продолжает двигаться. Момент прекращения тяги скрыт от наблюдения."}, "4810": {"phase": "late", "side": "R", "muscles": ["TB", "FCR", "ECU"], "comment": "Обратите внимание, как локоть приближается к разгибанию, а кисть продолжает двигаться. Момент прекращения тяги скрыт от наблюдения."}, "284": {"phase": "early", "side": "L", "muscles": ["LD", "PM", "FCR", "ECU"], "comment": "Сейчас удобнее наблюдать левую руку. Положение правой руки над поверхностью закрыто водой."}, "355": {"phase": "unknown", "side": "R", "muscles": [], "comment": "Кисть скрыта. По этому кадру нельзя выбрать между завершением гребка и началом выхода. Сравните соседние события."}, "990": {"phase": "early", "side": "R", "muscles": ["BB", "TB", "LD", "PM"], "comment": "Сравните положение локтя с направлением предплечья. В ранней группе представлены и бицепс, и трицепс. По сгибанию локтя нельзя определить их усилия."}, "1010": {"phase": "early", "side": "R", "muscles": ["BB", "TB", "LD", "PM"], "comment": "Сравните положение локтя с направлением предплечья. В ранней группе представлены и бицепс, и трицепс. По сгибанию локтя нельзя определить их усилия."}, "4710": {"phase": "early", "side": "R", "muscles": ["BB", "TB", "LD", "PM"], "comment": "Сравните положение локтя с направлением предплечья. В ранней группе представлены и бицепс, и трицепс. По сгибанию локтя нельзя определить их усилия."}, "4740": {"phase": "early", "side": "R", "muscles": ["BB", "TB", "LD", "PM"], "comment": "Сравните положение локтя с направлением предплечья. В ранней группе представлены и бицепс, и трицепс. По сгибанию локтя нельзя определить их усилия."}, "1026": {"phase": "transition", "side": "R", "muscles": ["LD", "PM", "FCR", "ECU"], "comment": "Предплечье уходит из плоскости кадра. Сравните с видом с торца, чтобы увидеть, как перспектива влияет на видимый угол."}, "1046": {"phase": "transition", "side": "R", "muscles": ["LD", "PM", "FCR", "ECU"], "comment": "Предплечье уходит из плоскости кадра. Сравните с видом с торца, чтобы увидеть, как перспектива влияет на видимый угол."}, "4770": {"phase": "late", "side": "R", "muscles": ["TB", "LD", "ECU"], "comment": "Предплечье меняет направление, и локоть начинает разгибаться. Оцените движение кисти относительно плеча."}, "2984": {"phase": "transition", "side": "L", "muscles": ["TB", "DEL"], "comment": "Кисть ещё у поверхности. Сопоставьте завершение разгибания и начало подъёма руки. Точный момент включения дельтовидной мышцы не определён."}, "2994": {"phase": "air", "side": "L", "muscles": ["DEL", "SA", "UT", "LT"], "comment": "Посмотрите, как рука проходит над плечом. Движение плечевой кости сопровождается движением лопатки. Прямая рука не означает полного расслабления."}, "3012": {"phase": "air", "side": "L", "muscles": ["DEL", "SA", "UT", "LT"], "comment": "Посмотрите, как рука проходит над плечом. Движение плечевой кости сопровождается движением лопатки. Прямая рука не означает полного расслабления."}, "3044": {"phase": "air", "side": "L", "muscles": ["DEL", "SA", "UT", "LT"], "comment": "Посмотрите, как рука проходит над плечом. Движение плечевой кости сопровождается движением лопатки. Прямая рука не означает полного расслабления."}, "3072": {"phase": "air", "side": "L", "muscles": ["DEL", "SA", "UT", "LT"], "comment": "Посмотрите, как рука проходит над плечом. Движение плечевой кости сопровождается движением лопатки. Прямая рука не означает полного расслабления."}, "3108": {"phase": "entry", "side": "L", "muscles": ["SUP", "INF", "TM", "SSC", "SA"], "comment": "Проследите за разворотом руки при погружении. Направление кисти само по себе не определяет работу отдельных мышц манжеты."}, "3115": {"phase": "entry", "side": "L", "muscles": ["SUP", "INF", "TM", "SSC", "SA"], "comment": "Проследите за разворотом руки при погружении. Направление кисти само по себе не определяет работу отдельных мышц манжеты."}}};
+const codes=Object.keys(db.muscles), topics={...db.phases,transition:'Переход между фазами',unknown:'Фаза не определена'};
+const records=id=>db.claims.filter(r=>r.code===id);
+const groups=id=>records(id).filter(r=>r.level==='A').map(r=>r.group);
+const channels=group=>db.claims.filter(r=>r.group===group).map(r=>r.code);
+const ref=id=>'<a href="'+db.sources[id].url+'" target="_blank" rel="noopener noreferrer">'+db.sources[id].title+' ↗</a>';
+let currentMuscle='TB',pinned=null,otherSide=false,lessonKey=null,lessonClip=null;
+const titleFor=side=>side==='R'?'Правая рука':'Левая рука';
+function showMode(guide,leg=false){
+ $('legPane').hidden=!leg;
+ $('legMode').setAttribute('aria-pressed',leg);
+ $('title').textContent=leg?'Бедро, колено и стопа':c?c.title+' · '+c.side.toLowerCase()+' рука':'';
+ $('guidePane').hidden=!guide;
+ $('eventsPane').hidden=guide||leg;
+ $('guideMode').setAttribute('aria-pressed',guide);
+ $('eventsMode').setAttribute('aria-pressed',!guide&&!leg);
+}
+$('guideMode').onclick=()=>showMode(true);
+$('eventsMode').onclick=()=>showMode(false);
+$('legMode').onclick=()=>{pause();showMode(false,true)};
+function legLesson(direction){
+ const up=direction==='up';
+ $('up').setAttribute('aria-pressed',up);$('down').setAttribute('aria-pressed',!up);
+ $('kickText').textContent=up?'Бедро начинает подниматься к поверхности. Колено слегка сгибается, затем разгибается, и стопа догоняет бедро.':'Бедро опускается, колено остаётся почти прямым. Сравните работу ягодичных мышц и задней группы бедра.';
+ for(const area of ['kickPick','corePick'])$(area).replaceChildren();
+ for(const claim of db.claims.filter(rec=>rec.phase===direction)){
+   const id=claim.code,m=db.muscles[id];
+   button(m.short,()=>inspectMuscle(id),m.region==='Корпус'?'corePick':'kickPick');
+ }
+}
+$('up').onclick=()=>legLesson('up');
+$('down').onclick=()=>legLesson('down');
+for(const n of Object.keys(clips[0].feet)){
+ button(n,()=>{
+   if(!pressed('marks'))$('marks').setAttribute('aria-pressed',true);
+   choose(0,+n);$('stage').scrollIntoView({block:'center'});
+ },'pairFrames');
+}
+legLesson('up');
+function scene(n,lo,hi,title,description){
+ const main=links[n],item=otherSide&&main.other?main.other:main;
+ const inside=lo<=frame&&frame<=hi;
+ $('armLabel').textContent=(inside?'Ориентир':'Ближайший ориентир')+' · '+n+' · '+title;
+ $('linksNote').textContent=description;
+ $('kinematics').textContent=topics[item.phase]+' · '+titleFor(item.side).toLowerCase();
+ if(lessonClip===selected&&lessonKey===n)return;
+ lessonClip=selected;lessonKey=n;
+ $('sideChoices').replaceChildren();
+ $('sideChoices').hidden=!main.other;
+ if(main.other){
+   [main,main.other].forEach((side,i)=>{
+     const b=button(titleFor(side.side),()=>{
+       pause();otherSide=!!i;lessonKey=null;render(frame);
+     },'sideChoices');
+     b.setAttribute('aria-pressed',item===side);
+   });
+ }
+ $('sceneBody').textContent=item.comment;
+ $('activeNames').replaceChildren();
+ $('pickLabel').hidden=!item.muscles.length;
+ for(const code of item.muscles){
+   const b=button(db.muscles[code].short,()=>inspectMuscle(code),'activeNames');
+   b.title=db.muscles[code].name;
+ }
+ $('armHelp').textContent=item.side==='L'?'Слева дана учебная аналогия. В исследовании ЭМГ записывали справа.':
+    item.phase==='unknown'?'Без уверенного ориентира список мышц не назначается.':
+    'Это мышцы для изучения по движению. На видео нет датчиков ЭМГ.';
+}
+function addOption(id,key,title){
+ const opt=document.createElement('option');opt.value=key;opt.textContent=title;$(id).append(opt);
+}
+for(const region of new Set(codes.map(id=>db.muscles[id].region)))addOption('part',region,region);
+for(const [phase,title] of Object.entries(db.phases))addOption('movement',phase,title);
+const norm=s=>s.toLowerCase().replaceAll('ё','е').trim();
+function filtered(){
+ const term=norm($('query').value),level=$('evidence').value,part=$('part').value,phase=$('movement').value;
+ return codes.filter(id=>{
+   const m=db.muscles[id],rs=records(id);
+   if(part&&m.region!==part)return false;
+   if(term&&!norm([id,m.short,m.name,m.latin,m.region].join(' ')).includes(term))return false;
+   if(level==='none')return !rs.length&&!phase;
+   if(!level&&!phase)return true;
+   return rs.some(r=>(!level||level===r.level)&&(!phase||phase===r.phase));
+ });
+}
+function renderMatrix(){
+ const matched=filtered();
+ $('count').textContent='Показано '+matched.length+' из '+codes.length;
+ $('empty').hidden=!!matched.length;
+ $('matrix').replaceChildren();
+ for(const id of matched){
+  const m=db.muscles[id],tr=document.createElement('tr'),header=document.createElement('th');
+  tr.dataset.code=id;
+  header.scope='row';
+  const b=document.createElement('button');b.textContent=m.short;b.title=m.name;
+  b.setAttribute('aria-pressed',id===currentMuscle||id===pinned);
+  header.append(b);tr.append(header);
+  for(const [phase,label] of Object.entries(db.phases)){
+    const td=document.createElement('td'),list=records(id).filter(r=>r.phase===phase);
+    td.innerHTML=list.map(r=>'<span class="badge '+r.level+'">'+(r.group||'Т')+'</span>').join('')||'·';
+    td.title=label+' · '+(list.map(r=>r.role).join(' / ')||'Нет отметки');
+    td.setAttribute('aria-label',td.title);
+    tr.append(td);
+  }
+  tr.onclick=()=>inspectMuscle(id,false);
+  $('matrix').append(tr);
+ }
+ highlightRows();
+}
+function highlightRows(){
+ for(const row of $('matrix').children){
+   const id=row.dataset.code;
+   row.className=(id===currentMuscle?'selected ':'')+(id===pinned?'pinned':'');
+   row.children[0].children[0].setAttribute('aria-pressed',id===currentMuscle||id===pinned);
+ }
+}
+function clearFilter(){
+ for(const el of ['part','movement','evidence','query'])$(el).value='';
+ renderMatrix();
+}
+function examples(code){
+ const items=[];
+ clips.forEach((clip,idx)=>{
+  for(const [n] of clip.events){
+   const item=links[n];
+   for(const side of item.other?[item,item.other]:[item]){
+     if(side.muscles.includes(code)&&!items.some(e=>e.idx===idx&&e.side===side.side)){
+       items.push({idx,n,side:side.side,alternate:side!==item});
+     }
+   }
+  }
+ });
+ return items;
+}
+function profile(id){
+ const muscle=db.muscles[id],card=document.createElement('article'),obs=records(id),gs=groups(id);
+ card.className='profile';
+ let html='<div class="kicker">'+id+' &nbsp; / &nbsp; '+muscle.region+'</div><h3>'+muscle.name+'</h3><i lang="la">'+muscle.latin+'</i><p>'+muscle.action+'</p>'+
+   '<details><summary>Начало и прикрепление</summary><p><b>Начало.</b> '+muscle.origin+'.</p><p><b>Прикрепление.</b> '+muscle.insertion+'.</p>'+ref(muscle.anatomy)+'</details>';
+ if(gs.length){
+   html+='<div class="role"><b class="badge A">A · ЭМГ справа</b><p>'+muscle.studyNote+'</p>';
+   for(const key of gs){
+     const group=db.study.groups[key];
+     html+='<p><b>Группа '+key+' · '+group.name+'</b><br>'+group.timing+'</p>'+
+      '<p class="small">Также в группе — '+channels(key).filter(peer=>peer!==id).map(peer=>db.muscles[peer].short.toLowerCase()).join(', ')+'.</p>';
+   }
+   html+=ref('M')+'</div>';
+ }
+ const coach=new Map();
+ for(const row of obs.filter(r=>r.level==='C')){
+   if(!coach.has(row.role))coach.set(row.role,{src:row.source,titles:[]});
+   coach.get(row.role).titles.push(db.phases[row.phase]);
+ }
+ if(coach.size){
+  html+='<div class="role"><b class="badge C">Т · тренерский разбор</b>';
+  for(const [role,group] of coach)html+='<p><b>'+group.titles.join(' · ')+'</b><br>'+role+'</p>'+ref(group.src);
+  html+='</div>';
+ }
+ if(!obs.length)html+='<p class="role">Нет надёжной привязки к фазе плавания в отобранных источниках. По функции мышцы нельзя установить момент её включения.</p>';
+ html+='<p><a href="anatomy.html?muscle='+id+'">Показать мышцу в 3D →</a></p>';
+ html+='<p><a href="swim.html?muscle='+id+'">Проследить мышцу в движении →</a></p>';
+ if(gs.length)html+='<p><a href="cycle.html?muscle='+id+'&amp;p='+(gs.includes('I')?15:78)+'#card">Открыть в хронограмме →</a></p>';
+ card.innerHTML=html;
+ const ex=examples(id);
+ if(ex.length){
+  const prompt=document.createElement('p');
+  prompt.className='small';prompt.textContent='Примеры для наблюдения движения';
+  const div=document.createElement('div');div.className='examples';
+  for(const {idx,n,side,alternate} of ex){
+   const b=document.createElement('button');b.textContent=(side==='R'?'Правая':'Левая')+' · '+n;
+   b.title=clips[idx].title;
+   b.onclick=()=>{
+     showMode(true);choose(idx,n,alternate);
+     $('stage').scrollIntoView({block:'center'});
+   };
+   div.append(b);
+  }
+  card.append(prompt,div);
+ }
+ return card;
+}
+function renderDetails(){
+ $('profiles').replaceChildren();
+ $('pair').textContent='';
+ $('compare').setAttribute('aria-pressed',!!pinned);
+ $('compare').textContent=pinned?(currentMuscle===pinned?'Отменить выбор':'Завершить сравнение'):'Сравнить две мышцы';
+ $('compareHint').textContent=pinned?'Первая мышца — '+db.muscles[pinned].short+'. Для сравнения выберите ещё одну строку.':'Выберите строку таблицы, чтобы открыть карточку мышцы.';
+ if(pinned&&currentMuscle!==pinned){
+   const same=groups(pinned).filter(g=>groups(currentMuscle).includes(g));
+   const common=Object.values(db.phases).filter((v,i)=>[pinned,currentMuscle].every(id=>records(id).some(r=>r.level==='C'&&r.phase===Object.keys(db.phases)[i])));
+   $('pair').textContent=(same.length?'Общая группа по ЭМГ справа — '+same.join(', ')+'.':'Общая группа по ЭМГ в базе не указана.')+
+    (common.length?' Общие темы тренерского разбора — '+common.join(', ').toLowerCase()+'.':'')+' Одновременность пиков неизвестна.';
+   $('profiles').append(profile(pinned));
+ }else if(pinned)$('pair').textContent='Первая мышца — '+db.muscles[pinned].short+'. Выберите вторую в таблице.';
+ $('profiles').append(profile(currentMuscle));highlightRows();
+}
+function inspectMuscle(code,reset=true){
+ pause();currentMuscle=code;
+ if(reset)clearFilter();
+ renderDetails();
+ if(reset){
+   const row=Array.from($('matrix').children).find(r=>r.dataset.code===code);
+   if(row)$('scrollTable').scrollTop=Math.max(0,row.offsetTop-$('scrollTable').offsetTop-100);
+ }
+ if(reset||window.innerWidth<=905)$('detail').scrollIntoView({block:'start'});
+}
+$('compare').onclick=()=>{
+ pinned=pinned?null:currentMuscle;
+ renderDetails();
+};
+$('query').oninput=renderMatrix;
+for(const id of ['part','movement','evidence'])$(id).onchange=renderMatrix;
+$('clearFilters').onclick=clearFilter;
+$('returnList').onclick=()=>$('muscles').scrollIntoView({block:'start'});
+$('toMatrix').onclick=pause;
+$('sourceList').innerHTML=Object.keys(db.sources).map(id=>'<p>'+ref(id)+' · '+db.sources[id].part+'</p>').join('');
+function initActivity(){
+ const query=new URLSearchParams(location.search);
+ if(codes.includes(query.get('muscle')))currentMuscle=query.get('muscle');
+ clearFilter();renderDetails();showMode(true);
+ const target=Number(query.get('frame'));
+ const idx=clips.findIndex(c=>Number.isInteger(target)&&target>=c.start&&target<=c.stop);
+ if(idx>=0)choose(idx,target);else choose(0);
+ if(query.has('muscle'))inspectMuscle(currentMuscle);
+}
+
+initActivity();
+</script>
+</body>
+</html>

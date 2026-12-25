@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Плавание на спине · Атлас движения</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--page:#eff4f6;--paper:#fff;--ink:#132f41;--soft:#4d6676;--line:#dbe5e9;--detail:#edf5f6;--accent:#076f73;--tint:#d9f5f1;--warm:#b34127;--tint2:#ffede6;--main:#0e918b;--mid:#869ca7;--alt:#d55f43;--r:20px}
+:root.dark{color-scheme:dark;--page:#06131c;--paper:#10222f;--ink:#f1f8fc;--soft:#a3bac8;--line:#27404f;--detail:#182f3d;--accent:#62e0d0;--tint:#13423f;--warm:#ffab8e;--tint2:#482c27;--main:#42c7b9;--alt:#fb9876}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select{background:transparent;border:0;padding:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;border-radius:10px}
+button:hover,summary:hover,a:hover{filter:brightness(1.15);text-decoration:underline}
+:focus-visible{outline:3px solid #e99622;outline-offset:2px}
+svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+[hidden]{display:none!important}
+.wrap{width:min(1270px,94%);margin:auto}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+nav,nav a,.row,.brand,.tools,.sectiontop,.tags,.camera,.key{display:flex;align-items:center;gap:12px}
+nav{min-height:68px;font-size:14px}
+.brand{font-size:17px;font-weight:750;letter-spacing:-.5px;margin-right:auto}
+.brand svg{height:34px;width:34px;background:var(--accent);color:var(--paper);padding:5px;border-radius:11px}
+nav a{color:var(--soft);font-weight:600;text-decoration:none;margin-right:12px}
+#theme{width:40px;height:40px;border:1px solid var(--line);border-radius:50%}
+#moon,.dark #sun{display:none}.dark #moon{display:block}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(31px,3.6vw,49px);letter-spacing:-.045em;line-height:1.12}
+h2{font-size:25px;letter-spacing:-.035em;line-height:1.22}
+h3{font-size:17px;line-height:1.3;letter-spacing:-.02em}
+p{color:var(--soft);font-size:15px}
+.lead{margin:30px 0 23px;display:flex;align-items:end;justify-content:space-between;gap:15px}
+.lead p{margin-top:9px;font-size:16px}
+.eyebrow,.mini{font-weight:700;letter-spacing:.105em;font-size:11px;text-transform:uppercase;color:var(--accent)}
+.eyebrow{margin-bottom:8px}
+.mini{color:var(--soft)}
+.layout{display:grid;grid-template-columns:minmax(0,2.17fr) minmax(320px,1fr);gap:20px;align-items:stretch}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.player{overflow:hidden;display:flex;flex-direction:column}
+.pool{background:radial-gradient(ellipse at 51% 32%,#194158 0,#0c293e 53%,#071c2d 100%);color:#eefbff;position:relative;display:flex;flex-direction:column;flex:1;isolation:isolate}
+#view{display:block;width:100%;height:100%;position:absolute;inset:0;z-index:-1;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+.tools,.camera{justify-content:space-between;padding:16px 19px;flex-wrap:wrap;gap:6px;pointer-events:none}
+.tools button,.camera button,.camera select,.tabs{pointer-events:auto}
+.tools{font-size:13px}
+.tools span{display:flex;align-items:center;gap:8px;color:#daf2fa;font-weight:600}
+.tools span:before{content:"";background:var(--group,#ff9869);width:8px;height:8px;border-radius:50%}
+.tools button,.camera select,.tabs{background:#051724b0;border:1px solid #ffffff24;color:#e2f4fc;border-radius:10px}
+.tools button{min-width:38px;min-height:36px;padding:6px 10px;font-size:12px}
+.tools button[aria-pressed=true]{background:#ccf6f3;color:#0c333d}
+.spacer{flex:1;min-height:clamp(232px,22vw,320px);pointer-events:none}
+@media(min-width:831px){.player{align-self:start}.pool{height:clamp(395px,33vw,452px);flex:none}}
+.camera{font-size:12px}
+.tabs{padding:3px;display:flex}
+.tabs button{padding:7px 10px;border-radius:7px;color:#c3dbe7}
+.tabs button[aria-pressed=true]{background:#23495f;color:white}
+.camera select{padding:8px 4px 8px 8px;color-scheme:dark;max-width:50%;background-color:#0b2233;font-weight:600}
+.deck{padding:17px 22px 18px}
+.controls{display:flex;align-items:center;gap:8px}
+.controls button{width:36px;height:42px;flex-shrink:0}
+#play{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--paper)}
+#play svg{fill:currentColor;stroke:none}
+#t{appearance:none;flex:1;min-width:0;height:34px;background:transparent;margin:0 9px}
+#t::-webkit-slider-runnable-track{height:6px;border-radius:5px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line) var(--p))}
+#t::-moz-range-track{height:6px;border-radius:5px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line) var(--p))}
+#t::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;margin-top:-6px;background:var(--accent);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--accent)}
+#t::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--accent)}
+#pct{font-size:20px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:73px;text-align:right}
+#speed{padding:8px 5px;margin-left:6px;border:1px solid var(--line);background:var(--paper);border-radius:9px;font-size:14px;font-weight:600}
+.steps{display:grid;grid-template-columns:29.3fr 30.4fr 40.3fr;gap:4px;margin-top:12px}
+.steps button{display:block;position:relative;text-align:left;font-size:14px;letter-spacing:-.02em;line-height:1.25;color:var(--soft);border-radius:0;padding:12px 0 0}
+.steps button:before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:var(--line);border-radius:8px}
+.steps button[aria-pressed=true]{color:var(--accent)}
+.steps button[aria-pressed=true]:before{background:var(--accent)}
+.steps small{display:block;font-size:12px;letter-spacing:0;font-weight:500;margin-top:4px}
+.phase{display:flex;flex-direction:column;gap:15px;padding:23px}
+.phase .eyebrow{margin-bottom:0;color:var(--warm)}
+.phase h2{margin:5px 0 9px}
+.phase h3{margin:0 0 6px}
+.callout{background:var(--tint);border-radius:14px;padding:16px;margin-top:auto}
+.callout p,.callout h3{color:var(--accent)}
+.tags{gap:6px;flex-wrap:wrap;margin-top:10px}
+.tags button{background:var(--detail);color:var(--ink);font-size:13px;padding:6px 9px}
+.tags button[aria-pressed=true]{color:var(--warm);background:var(--tint2)}
+.note{font-size:13px;line-height:1.55;margin:11px 2px 26px}
+.chart,.study{padding:24px}
+.chart{--name:clamp(173px,19vw,239px);--gap:10px}
+.chart>p,.study p{margin-top:8px}
+.key{flex-wrap:wrap;font-size:13px;color:var(--soft);margin:17px 0;gap:6px 15px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.swatch{display:inline-block;width:18px;height:10px;border-radius:3px}
+.one{background:var(--main)}.two{background:var(--alt)}
+.gap{background:repeating-linear-gradient(120deg,transparent,transparent 3px,var(--mid) 3px,var(--mid) 4px);opacity:.55}
+#rows{position:relative}
+#cursor{position:absolute;left:calc(var(--name) + var(--gap));right:0;top:0;bottom:0;pointer-events:none;z-index:1}
+#cursor:before{content:"";position:absolute;left:var(--p);height:100%;width:2px;transform:translateX(-1px);background:var(--ink)}
+#cursor:after{content:"";position:absolute;left:var(--p);top:-2px;transform:translateX(-50%);border:5px solid transparent;border-top:7px solid var(--ink)}
+.axis{position:relative;height:25px;margin-left:calc(var(--name) + var(--gap));font-size:12px;color:var(--soft)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:last-child{right:0;transform:none}
+.axis span:first-child{left:0;transform:none}
+.entry{display:grid;width:100%;grid-template-columns:var(--name) minmax(0,1fr);gap:var(--gap);text-align:left;font-size:14px;line-height:1.23;min-height:37px;color:var(--soft);font-weight:500}
+.entry>span:first-child{padding:6px 0 6px 7px}
+.entry:hover,.entry[aria-pressed=true]{background:var(--tint);color:var(--accent);text-decoration:none}
+.entry[aria-pressed=true]{font-weight:700}
+.band{display:grid;grid-template-columns:29.3fr 30.4fr 40.3fr;border-radius:4px;overflow:hidden;height:14px;background:var(--detail);gap:1px;cursor:crosshair}
+.card{padding:22px;align-self:start;position:sticky;top:12px}
+.card h2{font-size:22px;margin-bottom:4px}
+.card h3{margin-top:20px;font-size:16px}
+.card p{margin-top:7px}
+.card i{font-size:14px;color:var(--soft)}
+.card button{margin-top:12px;min-height:38px;padding:7px 11px;background:var(--tint);color:var(--accent);font-size:14px}
+#readout{margin-top:18px;padding:14px;border-radius:12px;background:var(--detail);font-size:14px}
+.study{margin-top:20px}
+.study summary{cursor:pointer;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.study ol{padding-left:23px;line-height:1.6;font-size:15px}
+.study li{padding:5px}
+footer{font-size:13px;color:var(--soft);padding:24px 2px 37px}
+@media(max-width:1020px){
+ .layout{grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr);gap:12px}
+ .phase,.chart,.card,.study{padding:17px}
+ .controls{gap:4px}.deck{padding:14px}.tools,.camera{padding:12px}
+ .steps button{font-size:13px}
+ .tabs button{padding:8px 7px}
+}
+@media(max-width:830px){
+ .layout{grid-template-columns:1fr}
+ .card{position:static}
+ .phase{gap:16px}
+ .spacer{min-height:35vw}
+ .lead{margin:20px 0 16px}
+ .note{margin-bottom:20px}
+ .chart .entry{min-height:42px}
+}
+@media(max-width:540px){
+ .wrap{width:94%}nav{min-height:57px;gap:8px}
+ .brand{font-size:15px;gap:8px}
+ nav a{font-size:13px;margin-right:2px}
+ .lead p{font-size:14px}
+ .spacer{min-height:48vw}
+ .tools{font-size:12px}
+ .camera{font-size:11px;gap:6px}
+ .camera select{max-width:44%}
+ .camera,.tools{padding:9px}
+ .deck{padding:10px 11px 14px}
+ .controls{gap:1px}
+ .controls button{width:30px}
+ #play{width:39px;height:39px}
+ #pct{font-size:16px;min-width:58px}
+ #speed{font-size:12px;padding:8px 2px}
+ #t{margin:0 6px}
+ .steps button{font-size:12px}
+ .steps small{font-size:11px}
+ .chart{--name:37%;--gap:5px;padding:16px 12px}
+ .entry{font-size:13px}
+ .entry>span:first-child{padding-left:2px}
+ .axis{font-size:11px}
+ h2{font-size:22px}
+}
+@media(max-width:385px){.camera select{max-width:36%}.tabs button{padding:7px 5px}.brand{font-size:14px}.brand svg{width:29px;height:29px}.steps button{font-size:11px}}
+@media print{body{background:white}.wrap{width:100%}.pool,.band{print-color-adjust:exact}.controls,.tools,.camera,nav button{display:none}.panel{break-inside:avoid}.card{position:static}.layout{display:block}.pool{min-height:320px}.chart{break-before:page}}
+@media(max-width:600px){.source-nav{display:none} nav a{margin-right:0}}
+</style>
+<header>
+<nav class="wrap" aria-label="Страница">
+<div class="brand"><svg viewBox="0 0 24 24"><path d="M2 8q2.5-3 5 0t5 0 5 0 5 0M2 13q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0"/></svg>Атлас движения</div>
+<a href="analysis.html">Разметка</a><a href="swim.html">Гребок 3D</a><a class="source-nav" href="#study">Источники</a>
+<button id="theme" aria-label="Сменить тему" title="Сменить тему">
+<svg id="sun" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg>
+<svg id="moon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M3 12H1m20 0h2M12 3V1m0 20v2M5 5 4 4m15 15 1 1M5 19l-1 1M19 5l1-1"/></svg></button>
+</nav></header>
+<main class="wrap">
+<div class="lead"><div>
+<div class="eyebrow">01 &nbsp; / &nbsp; Координация мышц</div>
+<h1>Плавание на спине</h1>
+<p>Один цикл от входа правой кисти в воду до её следующего входа.</p>
+</div></div>
+<noscript>Для интерактивного разбора включите JavaScript. <a href="docs/research.md">Текст исследования</a></noscript>
+<div class="layout">
+<section class="panel player" aria-label="Схема движения">
+<div class="pool">
+<canvas id="view" aria-label="Обобщённая модель пловца. Потяните, чтобы повернуть. Для выбора ракурса доступны кнопки."></canvas>
+<div class="tools">
+<span>Учебная 3D-схема</span>
+<div class="row">
+<button id="water" aria-pressed="true" title="Плоскость воды"><svg viewBox="0 0 24 24"><path d="M2 9q2.5-3 5 0t5 0 5 0 5 0M2 15q2.5-3 5 0t5 0 5 0 5 0"/></svg>Вода</button>
+<button id="reset" title="Сбросить ракурс" aria-label="Сбросить ракурс"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+</div></div>
+<div class="spacer"></div>
+<div class="camera">
+<div class="tabs" id="cameras">
+<button data-view="side">Сбоку</button><button data-view="top">Сверху</button><button data-view="end">С торца</button>
+</div>
+<select id="trace" aria-label="Траектория точки правой стороны относительно корпуса">
+<option value="">Без траектории</option>
+<option value="hand" selected>Путь кисти</option>
+<option value="elbow">Путь локтя</option>
+<option value="shoulder">Путь плеча</option>
+<option value="hip">Путь таза</option>
+<option value="toe">Путь стопы</option>
+</select>
+</div>
+</div>
+<div class="deck">
+<div class="controls">
+<button id="prev" title="Предыдущая фаза" aria-label="Предыдущая фаза"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5 9 12l9 7Z"/></svg></button>
+<button id="play" aria-label="Воспроизвести"><svg viewBox="0 0 24 24"><path id="glyph" d="M7 4 20 12 7 20Z"/></svg></button>
+<button id="next" title="Следующая фаза" aria-label="Следующая фаза"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button>
+<input id="t" type="range" min="0" max="100" step="0.1" value="76" aria-label="Положение в цикле, проценты">
+<output id="pct" for="t">76%</output>
+<select id="speed" aria-label="Скорость просмотра"><option value=".1">0,1×</option><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+</div>
+<div class="steps" id="steps" aria-label="Переход к началу фазы">
+<button>Начало гребка<small>0–29,3%</small></button>
+<button>Конец гребка<small>29,3–59,7%</small></button>
+<button>Пронос<small>59,7–100%</small></button>
+</div>
+</div>
+</section>
+<aside class="phase panel">
+<div>
+<div class="eyebrow" id="phaseNo"></div>
+<h2 id="phaseTitle"></h2>
+<p id="motion"></p>
+</div>
+<div><h3 id="chain"></h3><p id="action"></p><div class="tags" id="tags"></div></div>
+<div class="callout"><h3>Куда смотреть</h3><p id="cue"></p></div>
+</aside>
+</div>
+<p class="note">Поверните схему мышью или пальцем. Пунктир показывает путь точки справа относительно пловца. Бирюзовым отмечены области группы I, оранжевым — группы II. Цвет не показывает силу. Позы и ритм ног условны. При 1× учебный цикл длится 6 секунд.</p>
+<div class="layout">
+<section class="panel chart" aria-labelledby="chartTitle">
+<h2 id="chartTitle">Какие мышцы работают вместе</h2>
+<p>Выберите строку, чтобы разобрать вклад мышцы. Полосы отмечают фазы, в которых особенно заметна совместная активность группы. Это не график силы или индивидуальной ЭМГ.</p>
+<div class="key">
+<span><i class="swatch one"></i>I · Начало гребка</span>
+<span><i class="swatch gap"></i>Переход</span>
+<span><i class="swatch two"></i>II · Пронос</span>
+</div>
+<div class="axis"><span>0%</span><span style="left:29.3%">29,3</span><span style="left:59.7%">59,7</span><span>100%</span></div>
+<div id="rows"><div id="cursor"></div></div>
+<p class="note">Штриховка обозначает участок без точной разметки переключения мышц. Пустая ячейка означает, что вклад мышцы в эту группу не был выделен среди основных. Мышца может продолжать работать.</p>
+</section>
+<aside class="panel card" id="card">
+<div class="eyebrow">Выбранная мышца · <span id="code"></span></div>
+<h2 id="name"></h2>
+<i id="latin" lang="la"></i>
+<p id="function"></p>
+<div id="readout"></div>
+<p><a id="catalogLink" href="analysis.html#muscles">Карточка мышцы и разметка ↗</a> · <a id="anatomyLink" href="anatomy.html">Анатомия 3D ↗</a></p>
+<div id="jumps" class="row"></div>
+<h3>Кого исследовали</h3>
+<p>В контрольной группе 12 пловцов национального уровня. Исследователи записывали ЭМГ справа по 11 каналам при плавании в темпе 100 м. Две группы совместной активности называют синергиями. <a href="#study">Методика и границы выводов</a></p>
+</aside>
+</div>
+<details class="panel study" open>
+<summary>Как связаны руки, корпус и ноги</summary>
+<p><b>Плечи и таз.</b> Включите вид с торца. Через плечи и таз проходят две линии. Проследите, в какой момент каждая из них становится горизонтальной. Развороты плеч и таза измеряют отдельно. Их разность описывает скручивание корпуса.</p>
+<p><b>Рука и противоположная нога.</b> Выберите путь стопы. Проследите за правой стопой от входа левой руки до её следующего входа. Здесь показан шестиударный ритм по три удара каждой ногой. Сдвиг рук на полцикла и ритм ударов заданы для иллюстрации.</p>
+<p><b>От бедра к стопе.</b> При движении вверх обратите внимание на подъём бедра и последующее разгибание колена. Тренеры выделяют сгибатели бедра и четырёхглавую мышцу, при движении вниз — ягодичные и заднюю группу бедра. Это описание техники из руководства USMS. Силу и направление передачи усилий по очередности движений определить нельзя.</p>
+</details>
+<section class="panel study" id="study">
+<h2>Методика и источники</h2>
+<p>Средние длительности фаз для правой руки составили 29,3%, 30,4% и 40,3%. По этим долям разделена шкала. На границе фазы меняется объяснение, мышечная активность может меняться постепенно. Вторая синергия проявляется к концу подводной части и особенно выражена на проносе. Значения для отдельного спортсмена могут отличаться.</p>
+<p>Для подводного гребка здесь приняты две крупные фазы. В подробной видеоразметке различают вход и захват, подтягивание, отталкивание, задержку у бедра, подъём к выходу и пронос. События этих двух классификаций не всегда совпадают.</p>
+<ol>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10732115/">Matsuura и соавт. · ЭМГ при плавании на спине</a> — таблица 1 и раздел Backstroke к рисунку 2. Отсюда взяты средние доли цикла и состав групп.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/18409098/">Chollet, Seifert, Carter · Координация рук</a> — интервал между движущими фазами двух рук.</li>
+<li><a href="https://www.jssm.org/hf.php?id=jssm-11-526.xml">Cortesi, Fantozzi, Gatta · Кинематика на разных дистанциях</a> — шесть фаз для видеоанализа.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7804020/">Gonjo и соавт. · Вращение тела</a> — измерения плечевого пояса и таза.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/25556010/">Martens и соавт. · Обзор ЭМГ в плавании</a> — вариативность активности между пловцами.</li>
+<li>U.S. Masters Swimming · <a href="https://www.usms.org/fitness-and-training/guides/backstroke/pull">Гребок</a> и <a href="https://www.usms.org/fitness-and-training/guides/backstroke/kick">удар ногами</a> — тренерские ориентиры.</li>
+</ol>
+</section>
+<footer>Атлас движения &nbsp; / &nbsp; Исследовательская версия · 01 &nbsp; / &nbsp; На схеме обобщённая техника. Кадры конкретных заплывов не использовались.</footer>
+</main>
+<script id="model">
+'use strict';
+// x направлен к стопам, y вверх, z вправо от пловца. Размеры, углы и сдвиги иллюстративны.
+const {sin,cos,PI,hypot,abs,min,max,floor,ceil}=Math, tau=2*PI;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const sub=(a,b)=>add(a,mul(b,-1));
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const unit=a=>mul(a,1/(hypot(...a)||1));
+const mix=(a,b,k)=>add(mul(a,1-k),mul(b,k));
+const phaseAt=p=>p===100||p<29.3?0:p<59.7?1:2;
+const across=a=>[0,sin(a),cos(a)], up=a=>[0,cos(a),-sin(a)];
+const along=[1,0,0], vertical=[0,1,0], lateral=[0,0,1];
+// Интерполяция направлений по опорным позам с замыканием цикла.
+function smooth(t,keys){
+  const n=keys.length-1;
+  let i=0;
+  while(i<n-1 && t>keys[i+1][0])i++;
+  const a=keys[i],b=keys[i+1],u=(t-a[0])/(b[0]-a[0]);
+  const prev=keys[i?i-1:n-1],next=keys[i+2>n?1:i+2];
+  return a.slice(1).map((x,j)=>{
+    const y=b[j+1],d=(b[0]-a[0]),m0=d*(y-prev[j+1])/(b[0]-prev[0]+(i===0?1:0));
+    const m1=d*(next[j+1]-x)/(next[0]-a[0]+(i===n-1?1:0));
+    return x+(y-x)*u*u*(3-2*u)+u*(1-u)*(m0*(1-u)-m1*u);
+  });
+}
+// Векторы плеча и предплечья задаются отдельно. Нормирование сохраняет длину звеньев.
+const armKeys=[
+ [0,-1,.165,.15, -1,.16,.06],
+ [.08,-.95,-.27,.33,-.94,-.29,.18],
+ [.18,-.59,-.48,.66,-.37,-.56,.78],
+ [.235,-.37,-.55,.72,.64,-.43,.63],
+ [.293,0,-.76,.66,.97,-.18,.15],
+ [.365,.53,-.58,.5,.96,-.17,.08],
+ [.45,.91,-.37,.29,.91,-.36,-.11],
+ [.5,.99,-.22,.21,.98,-.26,-.05],
+ [.555,1,-.14,.19,.99,-.20,-.07],
+ [.597,1,-.03,.16,1,-.03,-.04],
+ [.68,.82,.6,.14,.86,.55,.08],
+ [.79,.06,1,.15,.10,1,.11],
+ [.9,-.73,.68,.13,-.72,.69,.1],
+ [1,-1,.165,.15,-1,.16,.06]
+];
+function pose(t){
+  const roll=-.62*cos(tau*(t-.18)),twist=-.39*cos(tau*(t-.21));
+  function side(s){
+    const q=(t+(s<0?.5:0))%1;
+    const shoulder=add([-.385,-.072,0],mul(across(roll),.185*s));
+    const hip=add([.13,-.096,0],mul(across(twist),.089*s));
+    const [a,b,c,d,e,f]=smooth(q,armKeys);
+    const arm=unit([a,b,c*s]),fore=unit([d,e,f*s]);
+    const elbow=add(shoulder,mul(arm,.315)),wrist=add(elbow,mul(fore,.268));
+    const hand=add(wrist,mul(fore,.177));
+    const k=3*tau*q,thigh=.126*sin(k)+.022;
+    const shin=thigh-.365*(.5+.5*cos(k-.16));
+    const bend=angle=>add(mul(along,cos(angle)),mul(up(twist),sin(angle)));
+    const knee=add(hip,mul(bend(thigh),.433)),ankle=add(knee,mul(bend(shin),.428));
+    const toe=add(ankle,mul(bend(shin+.28),.185));
+    return {shoulder,elbow,wrist,hand,hip,knee,ankle,toe};
+  }
+  return {roll,twist,right:side(1),left:side(-1)};
+}
+</script>
+<script id="geometry">
+'use strict';
+// Ортографическая камера. Растрируем с буфером глубины, чтобы руки и туловище
+// корректно перекрывались с любого ракурса без зависимости от стороннего движка.
+const pathSamples=Array.from({length:120},(_,i)=>pose(i/120).right);
+const bounds=pathSamples.flatMap(p=>[p.hand,p.elbow,p.toe,p.knee,...[p.hand,p.elbow,p.toe,p.knee].map(([x,y,z])=>[x,y,-z])]);
+function camera(w,h,yaw,pitch){
+  const xx=[cos(yaw),0,-sin(yaw)],zz=[sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch)];
+  const yy=cross(zz,xx);
+  const dot=(v,p)=>v[0]*p[0]+v[1]*p[1]+v[2]*p[2];
+  const xs=bounds.map(p=>dot(p,xx)),ys=bounds.map(p=>dot(p,yy));
+  const x0=min(...xs),x1=max(...xs),y0=min(...ys),y1=max(...ys);
+  const scale=min(w/(x1-x0+.24),h/(y1-y0+.22));
+  function project(v){
+    return [w*.5+scale*(dot(v,xx)-(x0+x1)/2),h*.5-scale*(dot(v,yy)-(y0+y1)/2),dot(v,zz)];
+  }
+  return {project,xx,yy,zz,dot,scale};
+}
+function paintBody(pixels,depth,w,h,cam,body,phase,water){
+  const {project,xx,yy,zz,dot}=cam;
+  depth.fill(-100);
+  const ceramic=[194,226,236],shadow=[118,171,196],orange=phase===0?[25,199,183]:[255,131,73],light=phase===0?[84,234,209]:[255,176,105];
+  const suit=[40,83,112],cap=[32,85,110],stripe=[88,231,216],rim=[11,34,55];
+  function triangle(a,b,c){
+    const x0=max(0,ceil(min(a[0],b[0],c[0]))), x1=min(w-1,floor(max(a[0],b[0],c[0])));
+    const y0=max(0,ceil(min(a[1],b[1],c[1]))), y1=min(h-1,floor(max(a[1],b[1],c[1])));
+    const bx=b[0]-a[0],by=b[1]-a[1],cx=c[0]-a[0],cy=c[1]-a[1],det=bx*cy-cx*by;
+    if(abs(det)<.001)return;
+    for(let y=y0;y<=y1;y++){
+      let u=((x0-a[0])*cy-(y-a[1])*cx)/det, v=((y-a[1])*bx-(x0-a[0])*by)/det;
+      for(let x=x0;x<=x1;x++,u+=cy/det,v-=by/det){
+        if(u<-.0001||v<-.0001||u+v>1.0001)continue;
+        const i=y*w+x,r=1-u-v,z=a[2]*r+b[2]*u+c[2]*v;
+        if(z<=depth[i])continue;
+        depth[i]=z;
+        for(let j=0;j<3;j++)pixels[i*4+j]=a[j+3]*r+b[j+3]*u+c[j+3]*v;
+        pixels[i*4+3]=255;
+      }
+    }
+  }
+  const lamp=unit(add(mul(yy,.73),add(mul(zz,.65),mul(xx,-.42))));
+  // Сечения вдоль сегмента. Угол сечения туловища интерполируется между плечами и тазом.
+  function loft(a,b,ref,profile,color,turn=0,count=16){
+    const axis=unit(sub(b,a)),len=hypot(...sub(b,a));
+    if(abs(dot(ref,axis))>.985)ref=abs(axis[2])<.9?lateral:vertical;
+    const e2=unit(cross(axis,ref)),e1=cross(e2,axis);
+    let prior;
+    for(let i=0;i<profile.length;i++){
+      const [t,ry,rz=ry]=profile[i],o=mix(a,b,t),ring=[];
+      const l=profile[max(i-1,0)],r=profile[min(i+1,profile.length-1)];
+      const slope=(r[1]-l[1])/((r[0]-l[0])*len);
+      const phi=turn*t, ey=add(mul(e1,cos(phi)),mul(e2,-sin(phi))),ez=cross(axis,ey);
+      for(let j=0;j<count;j++){
+        const a=tau*j/count,v=cos(a),s=sin(a);
+        const p=add(o,add(mul(ey,ry*v),mul(ez,rz*s)));
+        const n=unit(add(add(mul(ey,v),mul(ez,s*ry/rz)),mul(axis,-slope)));
+        const rgb=typeof color==='function'?color(t,v,s):color;
+        const edge=(1-abs(dot(n,zz)))**3;
+        const shine=.55+max(-.3,dot(n,lamp))*.55+edge*.16;
+        const cool=water&&p[1]<0?.86:1;
+        ring.push([...project(p),rgb[0]*shine*cool+edge*21,rgb[1]*shine+edge*29,rgb[2]*shine+(1-cool)*88+edge*32]);
+      }
+      if(prior)for(let j=0;j<count;j++){
+        const k=(j+1)%count;
+        triangle(prior[j],prior[k],ring[j]);
+        triangle(prior[k],ring[k],ring[j]);
+      }
+      prior=ring;
+    }
+  }
+  function oval(o,rx,ry,rz,col,n=14){
+    const sections=[];
+    for(let i=0;i<=10;i++){
+      const v=i*PI/10,r=max(.002,sin(v));
+      sections.push([.5-.5*cos(v),ry*r,rz*r]);
+    }
+    loft(add(o,[-rx,0,0]),add(o,[rx,0,0]),vertical,sections,col,0,n);
+  }
+  const {roll,twist}=body;
+  loft([-.477,-.073,0],[.204,-.098,0],up(roll),
+    [[0,.058,.06],[.05,.078,.105],[.11,.098,.178],[.2,.117,.19],[.28,.12,.18],[.4,.11,.158],
+     [.55,.095,.131],[.64,.089,.123],[.7,.092,.13],[.73,.094,.134],[.74,.094,.135],
+     [.8,.1,.15],[.89,.108,.162],[.96,.084,.137],[1,.042,.089]],
+    (t,v,s)=>{
+      if(t>=.74)return suit;
+      if(t>=.73)return stripe;
+      if(s<0)return shadow;
+      if(phase===0&&t>.13&&t<.73)return v>.47?light:orange;
+      if(phase===2&&((t<.35&&v<-.25)||(t>.24&&t<.5&&s>.81)))return orange;
+      return ceramic;
+    },twist-roll,34);
+  // Шея, шапочка и очки
+  loft([-.597,-.061,0],[-.4,-.073,0],vertical,[[0,.06],[.47,.052],[1,.08]],ceramic);
+  oval([-.604,-.042,0],.119,.097,.082,(t,v)=>t<.23||v<-.12?cap:ceramic,26);
+  oval([-.521,-.005,0],.041,.046,.054,ceramic);
+  oval([-.588,.05,0],.024,.023,.015,ceramic);
+  oval([-.621,.044,0],.014,.011,.043,rim);
+  for(const sign of [-1,1]){
+    const right=sign===1,base=right?ceramic:shadow;
+    oval([-.608,-.036,sign*.081],.026,.016,.008,base);
+    oval([-.619,.037,sign*.04],.022,.017,.032,rim);
+    oval([-.619,.049,sign*.04],.017,.009,.025,stripe);
+    loft([-.619,.037,sign*.058],[-.655,-.065,sign*.076],along,[[0,.006],[.5,.007],[1,.005]],rim);
+    const {hip,knee,ankle,toe,shoulder,elbow,wrist,hand}=right?body.right:body.left;
+    loft(hip,knee,up(twist),[[0,.081],[.16,.09],[.29,.085],[.38,.08],[.39,.08],[.5,.078],[.68,.068],[.89,.051],[.98,.047],[1.06,.038],[1.086,.005]],t=>t<.38?suit:t<.39?stripe:base);
+    loft(knee,ankle,up(twist),[[-.07,.024],[0,.045],[.12,.046],[.26,.058],[.38,.056],[.52,.046],[.81,.029],[.93,.027],[1,.03],[1.058,.018]],base);
+    loft(ankle,toe,up(twist),[[-.18,.018,.021],[-.07,.035,.029],[.07,.037,.033],[.35,.03,.033],[.69,.024,.045],[.86,.019,.041],[1,.009,.033],[1.03,.001,.004]],base);
+    const warm=right&&phase!==1;
+    oval(shoulder,.079,.075,.073,right&&phase===2?light:base);
+    loft(shoulder,elbow,lateral,[[0,.066],[.19,.065],[.3,.057],[.47,.059],[.58,.055],[.73,.045],[.92,.036],[1,.036],[1.08,.023],[1.105,.003]],
+      (t,v)=>warm&&t>.19&&t<.92?(v>0?orange:light):base);
+    loft(elbow,wrist,lateral,[[-.095,.008],[-.045,.029],[0,.035],[.18,.046],[.33,.045],[.48,.04],[.76,.03],[.95,.022],[1,.022],[1.035,.017]],base);
+    loft(wrist,hand,lateral,[[-.04,.018,.016],[0,.024,.017],[.32,.042,.018],[.54,.04,.014],[.85,.034,.011],[.96,.023,.009],[1,.004,.003]],base);
+  }
+}
+</script>
+<script id="scene">
+'use strict';
+const $=id=>document.getElementById(id);
+const canvas=$('view'),ctx=canvas.getContext('2d');
+const layer=document.createElement('canvas'),buffer=layer.getContext('2d');
+const views={home:[0,.31],side:[0,0],top:[0,PI/2],end:[-PI/2,0]};
+let [yaw,pitch]=views.home, surface=true, drag=null;
+let imageData,depthBuffer,ratio=1;
+function resize(){
+  const box=canvas.getBoundingClientRect();
+  if(!box.width||!box.height)return;
+  ratio=min(window.devicePixelRatio||1.5,2,1500/box.width);
+  const width=Math.round(box.width*ratio),height=Math.round(box.height*ratio);
+  if(canvas.width!==width||canvas.height!==height||!imageData){
+    layer.width=canvas.width=width;
+    layer.height=canvas.height=height;
+    imageData=buffer.createImageData(width,height);
+    depthBuffer=new Float32Array(width*height);
+  }
+  draw();
+}
+function draw(){
+  if(!imageData)return;
+  const w=canvas.width,h=canvas.height,cam=camera(w,h,yaw,pitch),pr=cam.project;
+  const body=pose(position/100),trace=$('trace').value;
+  ctx.clearRect(0,0,w,h);
+  function line(points,style,size=1,dash=[]){
+    ctx.beginPath();
+    points.forEach((v,i)=>{const [x,y]=pr(v);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});
+    ctx.lineWidth=size*ratio;
+    ctx.strokeStyle=style;
+    ctx.setLineDash(dash.map(x=>x*ratio));
+    ctx.stroke();
+  }
+  function marker(point,style,r=4){
+    const [x,y]=pr(point);
+    ctx.beginPath();ctx.arc(x,y,r*ratio,0,tau);
+    ctx.fillStyle=style;ctx.fill();ctx.lineWidth=ratio*1.5;
+    ctx.setLineDash([]);ctx.strokeStyle='#10283e';ctx.stroke();
+  }
+  if(surface){
+    const stride=.26;
+    if(abs(sin(pitch))>.035){
+      for(let i=-20;i<=20;i++){
+        const v=i*stride;
+        line([[v,0,-5],[v,0,5]],'#7adfe62b',.8);
+        line([[-5,0,v],[5,0,v]],'#7adfe62b',.8);
+      }
+      ctx.beginPath();
+      for(const [i,p] of [[-2.5,0,-1.25],[2.5,0,-1.25],[2.5,0,1.25],[-2.5,0,1.25]].entries()){
+        const [x,y]=pr(p);
+        if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+      }
+      ctx.fillStyle='#45c5df13';ctx.fill();
+    }else{
+      const level=pr([0,0,0])[1];
+      const water=ctx.createLinearGradient(0,level,0,h);
+      water.addColorStop(0,'#1dacc548');water.addColorStop(1,'#1885a00d');
+      ctx.fillStyle=water;ctx.fillRect(0,level,w,h);
+      ctx.fillStyle='#92fff393';ctx.fillRect(0,level,w,ratio);
+    }
+  }
+  if(trace){
+    const path=pathSamples.map(p=>p[trace]);
+    line([...path,path[0]],'#b3edf299',1.35,[3,5]);
+  }
+  imageData.data.fill(0);
+  paintBody(imageData.data,depthBuffer,w,h,cam,body,phaseAt(position),surface);
+  buffer.putImageData(imageData,0,0);
+  ctx.drawImage(layer,0,0);
+  if(abs(sin(yaw))>.91 && abs(pitch)<.46){
+    for(const [joint,color] of [['shoulder','#ffad77'],['hip','#65f4dc']]){
+      const ends=[body.right[joint],body.left[joint]];
+      line(ends,'#071a2a',5);line(ends,color,2.5);
+      ends.forEach(v=>marker(v,color,3));
+    }
+  }
+  if(trace)marker(body.right[trace],'#78ffe7',4.7);
+}
+function setView(key){
+  if(views[key])[yaw,pitch]=views[key];
+  for(const b of $('cameras').children)b.setAttribute('aria-pressed',b.dataset.view===key);
+  draw();
+}
+for(const btn of $('cameras').children)btn.onclick=()=>setView(btn.dataset.view);
+$('reset').onclick=()=>setView('home');
+$('water').onclick=()=>{
+  surface=!surface;
+  $('water').setAttribute('aria-pressed',surface);
+  draw();
+};
+$('trace').onchange=draw;
+canvas.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  canvas.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch};
+};
+canvas.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  yaw=drag.yaw-(e.clientX-drag.x)*.009;
+  pitch=min(PI/2,max(-PI/2,drag.pitch+(e.clientY-drag.y)*.009));
+  setView('free');
+};
+canvas.onlostpointercapture=()=>{drag=null};
+</script>
+<script id="guide">
+'use strict';
+const phases=[
+ {start:0,title:'Начало гребка',motion:'Правая кисть входит в воду. Рука погружается, локоть начинает сгибаться. Граница этой фазы на виде сбоку — вертикальное положение плечевой кости.',
+  chain:'Рука и корпус · группа I',
+  action:'Вместе с мышцами руки выделяются широчайшая, большая грудная, мышцы живота и спины. Выберите одну из них для разбора.',
+  cue:'Следите за плечом и кистью. Отметьте, как меняется положение корпуса, пока рука уходит под воду.',tags:['BB','TB','LD','PM']},
+ {start:29.3,title:'Конец гребка',motion:'Кисть движется к бедру, затем поднимается к поверхности. Интервал включает и отталкивание, и подготовку к выходу.',
+  chain:'От тяги к проносу',
+  action:'К концу подводной части появляется вторая группа совместной активности. Точный момент для каждой мышцы неизвестен, поэтому цветовая подсветка здесь снята.',
+  cue:'Найдите момент, когда кисть начинает подниматься к поверхности. Сравните его с выходом из воды. Это два разных события.',tags:['TB','SA']},
+ {start:59.7,title:'Пронос руки',motion:'Кисть выходит из воды у бедра. Правая рука проходит над плечом и возвращается за голову до следующего входа в воду.',
+  chain:'Рука и лопатка · группа II',
+  action:'Вместе с трицепсом выделяются передняя зубчатая и две части трапециевидной мышцы. Зубчатая и трапециевидная управляют лопаткой.',
+  cue:'Выберите вид с торца. Сравните наклон линии плеч и линии таза, пока правая рука проходит над водой.',tags:['TB','SA','UT','LT']}
+];
+const muscles=[["BB", "Бицепс", "Двуглавая мышца плеча", "M. biceps brachii", 1, "В первой группе вместе с бицепсом выделяется трицепс. Их совместный вклад показывает, почему одного угла локтя мало для оценки работы мышц."], ["TB", "Трицепс", "Трёхглавая мышца плеча", "M. triceps brachii", 3, "В начале гребка трицепс работает в группе с бицепсом и мышцами туловища. При проносе он входит в другую группу вместе с мышцами, управляющими лопаткой."], ["LD", "Широчайшая", "Широчайшая мышца спины", "M. latissimus dorsi", 1, "Связывает движение плечевой кости с туловищем. При движении руки под водой рассмотрите её вместе с большой грудной."], ["PM", "Большая грудная", "Большая грудная мышца", "M. pectoralis major", 1, "Участвует в движении плеча под водой. Её вклад в первую группу помогает рассмотреть гребок совместно с широчайшей мышцей."], ["IO", "Внутренняя косая", "Внутренняя косая мышца живота", "M. obliquus internus abdominis", 1, "Вместе с наружной косой участвует в контроле разворота туловища. Запись справа не позволяет сравнить силу двух сторон."], ["EO", "Наружная косая", "Наружная косая мышца живота", "M. obliquus externus abdominis", 1, "В ранней фазе её сигнал входит в группу с мышцами руки. В виде с торца можно проследить смену наклона плеч относительно таза."], ["RA", "Прямая живота", "Прямая мышца живота", "M. rectus abdominis", 1, "Помогает контролировать положение туловища. В начале гребка заметен и вклад мышц спины."], ["ES", "Выпрямитель спины", "Мышца, выпрямляющая позвоночник", "M. erector spinae", 1, "Рассмотрите её вместе с мышцами живота. Их участие в одной группе согласуется с задачей удержания положения туловища."], ["SA", "Передняя зубчатая", "Передняя зубчатая мышца", "M. serratus anterior", 2, "Участвует в управлении лопаткой при подъёме руки. Сравните её вклад со вкладом обеих частей трапециевидной мышцы."], ["UT", "Трапециевидная, верх", "Трапециевидная мышца, верхняя часть", "M. trapezius, pars descendens", 2, "Участвует в движении лопатки. В исследовании верхнюю и нижнюю части записывали по отдельным каналам."], ["LT", "Трапециевидная, низ", "Трапециевидная мышца, нижняя часть", "M. trapezius, pars ascendens", 2, "Вместе с передней зубчатой и верхней частью трапециевидной участвует в контроле лопатки во время проноса."]];
+</script>
+<script id="controller">
+'use strict';
+let position=Number($('t').value),current=-1,chosen='TB',playing=false,frame=0,last=0;
+const buttons=new Map();
+const getMuscle=code=>muscles.find(m=>m[0]===code);
+function button(label,cb){
+  const b=document.createElement('button');
+  b.textContent=label;b.onclick=cb;return b;
+}
+function choose(code){
+  chosen=code;
+  $('anatomyLink').href='anatomy.html?muscle='+code;
+  $('catalogLink').href='analysis.html?muscle='+code+'#muscles';
+  const [,short,name,latin,groups,description]=getMuscle(code);
+  for(const [id,v] of Object.entries({name,latin,code,function:description}))$(id).textContent=v;
+  $('jumps').replaceChildren();
+  for(const [mask,label,p] of [[1,'Начало гребка',15],[2,'Пронос',78]]){
+    if(groups&mask)$('jumps').append(button(label,()=>{seek(p);$('steps').scrollIntoView({block:'center'})}));
+  }
+  for(const [id,b] of buttons)b.setAttribute('aria-pressed',id===code);
+  for(const b of $('tags').children)b.setAttribute('aria-pressed',b.dataset.code===code);
+  $('readout').textContent=current===1?'Переход между группами. Индивидуальное время включения не установлено.':
+    (groups&(current===0?1:2))?'Сейчас показана группа, в которую эта мышца внесла заметный вклад.':
+    'Сейчас вклад этой мышцы не выделен среди основных. Делать вывод о её расслаблении нельзя.';
+}
+function reveal(code){
+  choose(code);
+  const box=$('card').getBoundingClientRect();
+  if(box.top<0||box.bottom>window.innerHeight)$('card').scrollIntoView({block:'nearest'});
+}
+for(const [id,short,full,latin,groups] of muscles){
+  const b=document.createElement('button');
+  b.className='entry';
+  b.setAttribute('aria-label',full+'. '+(groups===3?'Обе группы':groups===1?'Группа один':'Группа два'));
+  const label=document.createElement('span');label.textContent=short;
+  const band=document.createElement('span');band.className='band';
+  for(const c of [groups&1?'one':'','gap',groups&2?'two':'']){
+    const part=document.createElement('i');part.className=c;band.append(part);
+  }
+  b.append(label,band);
+  b.onclick=e=>{
+    if(e.detail&&band.contains(e.target)){
+      const r=band.getBoundingClientRect();
+      seek((e.clientX-r.left)/r.width*100);
+    }
+    reveal(id);
+  };
+  $('rows').append(b);buttons.set(id,b);
+}
+function updatePhase(index){
+  current=index;
+  document.documentElement.style.setProperty('--group',['#4debd2','#aec4cd','#ff9869'][index]);
+  const phase=phases[index];
+  $('phaseTitle').textContent=phase.title;
+  for(const k of ['motion','chain','action','cue'])$(k).textContent=phase[k];
+  $('tags').replaceChildren();
+  for(const id of phase.tags){
+    const b=button(getMuscle(id)[1],()=>reveal(id));
+    b.dataset.code=id;
+    $('tags').append(b);
+  }
+  Array.from($('steps').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+  choose(chosen);
+}
+function render(p){
+  position=max(0,min(100,Math.round(p*10)/10));
+  $('t').value=position;
+  const phase=phaseAt(position);
+  if(phase!==current)updatePhase(phase);
+  $('phaseNo').textContent=position===100?'Новый вход правой кисти':'Правая рука   /   0'+(current+1)+' из 03';
+  const value=String(position).replace('.',',')+'%';
+  $('pct').textContent=value;
+  $('t').setAttribute('aria-valuetext',value+', '+phases[phase].title);
+  document.documentElement.style.setProperty('--p',position+'%');
+  draw();
+}
+function togglePlay(run){
+  playing=run;last=0;
+  $('glyph').setAttribute('d',run?'M6 5h4v14H6ZM14 5h4v14h-4Z':'M7 4 20 12 7 20Z');
+  $('play').setAttribute('aria-label',run?'Пауза':'Воспроизвести');
+  if(frame)cancelAnimationFrame(frame);
+  if(run){
+    let p=position;
+    const tick=now=>{
+      if(!playing)return;
+      if(last)p=(p+min(150,now-last)*Number($('speed').value)/60)%100;
+      last=now;render(p);
+      frame=requestAnimationFrame(tick);
+    };
+    frame=requestAnimationFrame(tick);
+  }
+}
+function seek(p){togglePlay(false);render(p)}
+$('play').onclick=()=>togglePlay(!playing);
+$('prev').onclick=()=>seek(phases[(current+2)%3].start);
+$('next').onclick=()=>seek(phases[(current+1)%3].start);
+$('t').oninput=e=>seek(Number(e.target.value));
+$('t').onpointerdown=()=>togglePlay(false);
+Array.from($('steps').children).forEach((b,i)=>b.onclick=()=>seek(phases[i].start));
+$('theme').onclick=()=>document.documentElement.classList.toggle('dark');
+document.addEventListener('visibilitychange',()=>{if(document.hidden)togglePlay(false)});
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&!e.repeat&&e.target===document.body){
+    e.preventDefault();togglePlay(!playing);
+  }
+});
+const initial=new URLSearchParams(location.search);
+if(getMuscle(initial.get('muscle')))chosen=initial.get('muscle');
+if(initial.has('p')&&Number.isFinite(+initial.get('p')))position=+initial.get('p');
+render(position);
+setView('home');
+resize();
+if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(canvas);
+else window.addEventListener('resize',resize);
+</script>
+</html>

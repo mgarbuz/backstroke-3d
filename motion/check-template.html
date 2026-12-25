@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка движения</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="wrap"><div class="intro"><a href="../swim.html">← К движению</a><h1>Проверка двух циклов</h1></div>
+<p>Сценарий проверяет геометрию, события, смену направления стоп, стороны диагоналей и совпадение отметок мышц с фазами модели.</p>
+<p><a href="../swim.html?check=1">Проверить управление в этом браузере →</a></p>
+<p>Страница пройдёт по обоим фрагментам, переключит ракурсы и вкладки, затем сравнит изображение до и после возврата к закладке. Проверка занимает несколько секунд.</p>
+<h2 id="state">Идёт расчёт…</h2><pre id="results" style="white-space:pre-wrap"></pre></main>
+<script>const {db,clips}=__DATA__;const poseClips=clips;</script>
+<script src="../atlas/shape.js"></script><script src="kinematics.js"></script><script src="rig.js"></script>
+<script src="coordination.js"></script><script src="playback.js"></script><script src="check.js"></script>
+<script src="../atlas/pose-model.js"></script><script src="../atlas/pose-check.js"></script>
+<script>
+try{
+ const tests=verifyStroke(),c=verifyCoordination(),p=verifyPlayback(),editor=verifyPoseEditor();
+ document.getElementById('results').textContent=
+  'Проверено поз в редакторе — '+editor.poses+'\n'+
+  'Проверок на границах ползунков суставов — '+editor.ends+'\n'+
+  'Максимальная ошибка соединений и длин — '+editor.error.toExponential(2)+' см\n'+
+  'Смещение на стыке после правок — '+editor.seam+' см\n\n'+
+  'Точных положений ползунка — '+p.anchors+'\n'+
+  'Возвратов после шагов по 1% — '+p.returns+'\n'+
+  'Проверок прямого и обратного хода — '+p.replays+'\n\n'+
+  'Мышц и частей мышц — '+Object.keys(db.muscles).length+'\n'+
+  'Сопоставлений с хронограммой — '+c.contexts+' в '+c.poses+' позах\n'+
+  'Разворотов стопы — '+c.turns+'\n'+
+  'Проверок звеньев — '+c.links+' на '+c.frames+' кадрах\n\n'+tests.map(r=>
+  'Кадры '+r.a+'–'+r.b+'  ·  '+r.positions+' поз\n'+
+  'Проверок длины звена — '+r.count+'\n'+
+  'Максимальная ошибка длины — '+r.err.toExponential(2)+' см\n'+
+  'Максимальная ошибка угла в локте — '+r.angleError.toExponential(2)+'°\n'+
+  'Смещение в конце цикла — '+r.seam+' см\n'+
+  'Верхние точки стоп — '+r.extrema.R+' справа, '+r.extrema.L+' слева').join('\n\n');
+ document.getElementById('state').textContent='Проверки пройдены';
+}catch(error){
+ document.getElementById('state').textContent='Нужна проверка';
+ document.getElementById('results').textContent=error.message;
+}
+</script></body></html>

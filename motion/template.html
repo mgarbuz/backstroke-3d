@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Гребок на спине · Атлас движения</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header>
+<nav class="wrap">
+<a href="swim.html" class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="18" cy="7.5" r="2" fill="currentColor"/><path d="M3 9l7-5 5 4-6 6M3 15q3-3 6 0t6 0 6 0 5 0M3 21q3-3 6 0t6 0 6 0 5 0"/></svg>Атлас движения</a>
+<a id="editPose" href="pose.html" target="_blank" rel="noopener">Поза</a><a href="anatomy.html">Анатомия</a><a href="analysis.html">Разметка</a>
+<button id="theme" class="icon" title="Сменить тему" aria-label="Сменить тему"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg></button>
+</nav>
+</header>
+<main class="wrap">
+<div class="intro row">
+<div><div class="kicker">07 &nbsp; / &nbsp; Покадровый разбор</div><h1>Гребок на спине</h1></div>
+<label class="choose">Цикл из видео 1<select id="clip"><option value="1">Кадры 330–368</option><option value="0">Кадры 254–290</option></select></label>
+</div>
+<p id="testStatus" hidden role="status"></p>
+<div class="layout">
+<section id="player" class="panel">
+<div class="stage">
+<div class="toolbar row">
+<div id="layers" class="set"><button data-layer="muscle">Мышцы</button><button data-layer="skin">Контур</button><button data-layer="bone">Скелет</button></div>
+<div class="tools">
+<button id="water" title="Условная поверхность воды" aria-pressed="true">Вода</button><button id="joints" title="Линии между суставами" aria-pressed="false">Суставы</button>
+<button id="inset" class="icon" title="Показать кадр рядом с моделью" aria-label="Кадр рядом с моделью" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><rect x="11" y="10" width="8" height="7" rx="1"/></svg></button>
+<button id="hideTools" class="icon" title="Скрыть панели" aria-label="Скрыть панели" hidden><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 15h20M6 8h4"/></svg></button>
+<button id="full" class="icon" title="На весь экран" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+</div>
+<div class="space" id="space">
+<canvas id="pool" aria-hidden="true"></canvas>
+<canvas id="athlete" tabindex="0" aria-label="Объёмная модель гребка. Вращайте мышью или пальцем."></canvas>
+<button id="showTools" hidden>Показать панели</button>
+<div id="insetDock" hidden></div>
+<span id="viewInfo"></span>
+<div class="zoom"><button id="plus" aria-label="Приблизить" title="Приблизить">+</button><button id="minus" aria-label="Отдалить" title="Отдалить">−</button>
+<button id="pan" class="icon" title="Перемещать модель" aria-label="Перемещать модель" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3m-6 12 3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg></button>
+<button class="icon" id="resetCam" title="Исходный ракурс" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button></div>
+<div class="float" id="caption"></div>
+</div>
+<div class="bottom row">
+<div class="set" id="views"><button data-view="oblique">3/4</button><button data-view="side">Сбоку</button><button data-view="top">Сверху</button><button data-view="below">Снизу</button><button data-view="end">С торца</button></div>
+<div class="tools">
+<select id="focus" aria-label="Область просмотра"><option value="full">Всё тело</option><option value="arms">Руки</option><option value="legs">Ноги</option><option value="shoulders">Плечевой пояс</option><option value="hips">Таз</option><option value="target">За выбором</option></select>
+<select id="trace" aria-label="Траектория точки"><option value="">Без следа</option><option value="wrist">Запястье</option><option value="elbow">Локоть</option><option value="hand">Пальцы</option><option value="toe">Стопа</option></select>
+</div>
+</div>
+</div>
+<div class="deck">
+<div class="row controls">
+<div class="tools">
+<button id="reverse" class="icon" aria-pressed="false" aria-label="Обратный ход"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L3 9l5 5M3 9h12a6 6 0 0 1 0 12H9"/></svg></button>
+<button id="prev" aria-label="Назад на один процентный пункт" title="Шаг модели −1%">−1%</button>
+<button id="play" aria-label="Воспроизвести"></button>
+<button id="next" aria-label="Вперёд на один процентный пункт" title="Шаг модели +1%">+1%</button>
+<select id="speed" aria-label="Скорость"><option value=".1">0,1×</option><option value=".25" selected>0,25×</option><option value=".5">0,5×</option><option value="1">1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+<button id="loop" class="icon" aria-label="Повтор цикла" title="Повтор цикла" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 12v-2a4 4 0 0 1 4-4h11l-3-3m3 3-3 3M20 12v2a4 4 0 0 1-4 4H5l3 3m-3-3 3-3"/></svg></button>
+</div>
+<div id="frameControls" role="group" aria-label="Исходные кадры">
+<button id="framePrev" title="Предыдущий кадр · Shift + ←" aria-label="Назад на кадр">−</button>
+<label><span id="clockFrame"></span><select id="frameChoice" aria-label="Перейти к номеру исходного кадра"></select></label>
+<button id="frameNext" title="Следующий кадр · Shift + →" aria-label="Вперёд на кадр">+</button>
+</div>
+<div class="clock"><strong id="percent"></strong><span id="time"></span></div>
+</div>
+<div id="timeline">
+<div class="rangeRail"><div id="spanRange" hidden></div></div>
+<input type="range" id="scrub" min="0" max="100" step="0.01" aria-label="Доля цикла в процентах">
+<div id="landmarks" aria-label="Опорные кадры"></div>
+</div>
+<div id="strip" hidden>
+<div class="row"><button id="stripMuscle" class="link"></button><span id="stripStatus"></span><a href="#chart">Шкала ↓</a></div>
+<div id="stripBands"></div>
+</div>
+<div id="steps" aria-label="Переход к событию"></div>
+<div class="row meta"><span id="stepLabel"></span><button id="rangeToggle" aria-expanded="false" aria-controls="rangeOptions">Участок А–Б</button>
+<button id="saveView" title="Запомнить кадр, ракурс и настройки до закрытия страницы">Запомнить вид</button>
+<button id="restoreView" hidden></button></div>
+<div id="rangeOptions" hidden>
+<button id="setA" aria-pressed="false">А · начало</button>
+<button id="setB" aria-pressed="false">Б · конец</button>
+<span id="rangeHint" role="status">Весь цикл</span>
+<button id="rangeReset" hidden>Сбросить</button>
+</div>
+</div>
+</section>
+<aside class="panel" id="inspector">
+<div class="tabs set" id="tabs"><button data-tab="chains">Цепи</button><button data-tab="muscles">Мышцы</button><button data-tab="tech">Техника</button><button data-tab="video">Кадр</button></div>
+<div class="set" id="sides"><button data-side="R"><i class="r"></i>Правая рука</button><button data-side="L"><i class="l"></i>Левая рука</button></div>
+<section id="chains" hidden>
+<div class="row"><label class="kicker" for="chain">Звенья движения</label><button class="link follow" id="followChain" aria-pressed="false">Приблизить</button></div>
+<select id="chain"></select>
+<div class="options row chainOptions">
+<label id="dualLabel"><input type="checkbox" id="dual"> Обе стороны</label>
+<label><input type="checkbox" id="dim"> Сквозь слои</label>
+<label><input type="checkbox" id="vectors" checked> Стрелки</label>
+</div>
+<div id="chainRows" aria-label="Выбрать звено для разбора"></div>
+<div id="linkDetail">
+<div class="kicker" id="linkTitle"></div><p id="linkNote"></p>
+<div id="linkMuscles"></div>
+<button class="link" id="example"></button>
+</div>
+<p id="chainLegend" class="small"></p>
+</section>
+<section id="tech" hidden>
+<div class="phase"><div class="kicker" id="focusName"></div><h2 id="phaseTitle"></h2>
+<p id="lesson"></p><div id="other"></div></div>
+<div class="row"><b>Положение локтя</b><span class="small">Угол в 3D</span></div>
+<div id="elbows" class="readings"></div>
+<div class="row"><b>Поворот корпуса</b><button class="link" id="end">С торца ↗</button></div>
+<div id="angles" class="readings"></div>
+<p class="small">Углы рассчитаны для модели. Знак «+» означает, что правая сторона выше левой.</p>
+<button class="cta" id="openMuscles">Какие мышцы участвуют <span>→</span></button>
+</section>
+<section id="muscles" hidden>
+<div class="row"><label for="pick" class="kicker">Подсветка</label><button id="clear" class="link">По фазе</button></div>
+<select id="pick"><option value="">По фазе руки</option><option value="leg">По движению ноги</option></select>
+<div class="options row">
+<label><input type="checkbox" id="xray"> Сквозь слои</label>
+<label><input type="checkbox" id="light" checked> Цвет</label>
+<button id="followMuscle" class="link follow" aria-pressed="false">К мышце</button>
+</div>
+<div id="groupTitle" class="kicker"></div>
+<h2 id="muscleName"></h2>
+<div id="latin" lang="la"></div>
+<p id="muscleRole"></p>
+<div id="basis" class="small"></div>
+<div id="pinMeaning" class="small" hidden></div>
+<div id="choices"></div>
+<details id="attachments" hidden><summary>Начало и прикрепление</summary>
+<p id="origin"></p><p id="insertion"></p><a id="sourceAnatomy" target="_blank" rel="noreferrer">Источник по анатомии ↗</a>
+</details>
+<button class="link" id="backChain">К цепи</button>
+<div class="jump"><a id="more" href="analysis.html#muscles">Карта активности ↗</a><a id="anatomy" href="anatomy.html">Анатомия ↗</a></div>
+</section>
+<section id="video" hidden>
+<div id="filmDock"><div class="ref" id="referenceFrame">
+
+<svg id="mark" viewBox="0 0 960 540" aria-hidden="true"></svg>
+<div id="missing" hidden>На этом кадре нет отметок суставов</div>
+<button id="closeInset" hidden aria-label="Снять закрепление кадра"></button>
+</div></div>
+<button id="pinVideo" class="link" aria-pressed="false">Закрепить кадр на модели</button>
+<div class="row film"><button id="before" aria-label="Предыдущий кадр видео">−1</button><b id="frameNumber"></b><button id="after" aria-label="Следующий кадр видео">+1</button></div>
+<p class="small" id="marked"></p>
+<label for="event" class="kicker">Ориентир на видео</label><select id="event"></select>
+<p id="observation"></p>
+<p class="small">Схема показывает ручную разметку без фотографии. Время совпадает по доле отрезка. Проекция и поза на видео зависят от ракурса. Угол в кадре может отличаться от угла 3D-модели.</p>
+<a id="openVideo" class="cta" href="analysis.html">Траектория и разметка <span>→</span></a>
+</section>
+</aside>
+</div>
+<section class="panel compare" id="chart">
+<div class="row">
+<h2>Хронограмма</h2>
+<div class="choose"><label for="chartPick" id="chartLabel">Мышца на шкале</label><select id="chartPick"></select>
+<button id="pinChart" class="link">На модели ↗</button></div>
+</div>
+<div class="row small chartMeta"><span>Нажмите на полосу для перемотки. Время отсчитывается от вытяжения правой руки.</span><span id="timing"></span></div>
+<div class="diagram">
+<div class="ruler" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+<div id="movementTracks"></div><div id="muscleTracks"></div>
+<div id="needle"></div>
+</div>
+<div class="legend" id="key"></div>
+<div class="legend evidenceKey">
+<span><i class="bandI"></i>I · начало гребка</span><span><i class="bandII"></i>II · пронос</span>
+<span><i class="coach"></i>Т · тренерское объяснение</span><span><i class="unknown"></i>· Нет данных по фазе</span>
+</div>
+<p class="small" id="chartNote"></p><a class="link" href="#player">К модели ↑</a>
+</section>
+<div class="notes">
+<details class="panel"><summary>Как управлять моделью</summary>
+<p>Во вкладке «Цепи» нажмите на звено, чтобы разобрать его на текущем кадре. Выберите мышцу под пояснением. Кнопка «К цепи» вернёт тот же ракурс и время.</p>
+<p>Пробел запускает и останавливает просмотр. Стрелки ← и → меняют время на 1% цикла. С Shift они переходят по исходным кадрам. Home и End открывают границы цикла. Номер со знаком ≈ указывает ближайший кадр. Нажмите на номер для точного перехода.</p>
+<p>Цифры под ползунком открывают опорные кадры. В разделе «Участок А–Б» укажите начало и конец на паузе. Кнопка с двумя стрелками отвечает за повтор. Изогнутая стрелка слева от −1% меняет направление. Стрелки на теле всегда показывают движение при прямом ходе.</p>
+<p>Вращайте модель мышью или пальцем. Для сдвига удерживайте Shift или включите кнопку с четырьмя стрелками. Колесо и два пальца меняют масштаб у выбранной точки. Клавиши 1–5 меняют ракурс, 0 сбрасывает камеру. «За выбором» удерживает мышцу или звено в центре.</p>
+<p>«Запомнить вид» сохраняет одну позицию с настройками до перезагрузки страницы. Кнопка с двумя прямоугольниками закрепляет схему суставов на модели. На полном экране клавиша H (Р) скрывает и возвращает панели.</p>
+<p>Выберите «Мышцы» над моделью и нажмите на мышцу, чтобы следить за ней. Кнопка «По фазе» вернёт автоматическую подсветку. Траектории показаны относительно неподвижной системы модели без продвижения по бассейну.</p>
+<a href="motion/check.html" target="_blank" rel="noopener">Открыть проверки модели и управления ↗</a>
+</details>
+<details class="panel"><summary>Что известно по видео</summary>
+<p>Ориентиры взяты из двух отдельных отрезков первой записи. Первое видимое вытяжение руки заменяет скрытое брызгами касание. Участки под водой и над ней построены по опорным позам. Выход кисти около 65% и ритм ног заданы для демонстрации.</p>
+<p>Наблюдения по второй записи использованы для разбора сгибания локтя и проноса. Синхронизация разных пловцов не проводилась. Условная поверхность воды помогает ориентироваться по высоте.</p>
+</details>
+<details class="panel"><summary>Как читать подсветку</summary>
+<p>В «Цепях» строки показывают положение звеньев в один момент. Нажмите на строку, чтобы разобрать её подробнее. Бирюзовый цвет соответствует правой стороне пловца, янтарный — левой. Лиловый показывает положение закреплённой мышцы, когда для неё нет отметки.</p>
+<p>Цвет указывает мышцы для разбора выбранной стороны. Численная интенсивность, индивидуальный момент включения и усилие неизвестны. Группы I и II выделены по ЭМГ справа в <a target="_blank" rel="noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10732115/">работе Matsuura и соавт.</a> Здесь выбраны примеры фаз, левую сторону рассматриваем по аналогии.</p>
+<p>Тренерские объяснения основаны на руководствах USMS о <a href="https://www.usms.org/fitness-and-training/guides/backstroke/pull" target="_blank" rel="noreferrer">гребке</a> и <a href="https://www.usms.org/fitness-and-training/guides/backstroke/kick" target="_blank" rel="noreferrer">движении ног</a>. <a href="index.html">Открыть исходную хронограмму ↗</a></p>
+</details>
+</div>
+<footer>Атлас движения &nbsp; / &nbsp; 07 &nbsp; · &nbsp; Учебная модель плавания на спине</footer>
+</main>
+<script>
+'use strict';
+const {db,clips}=__DATA__;
+__SCRIPT__
+</script>
+</body>
+</html>

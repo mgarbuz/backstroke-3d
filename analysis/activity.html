@@ -1,0 +1,38 @@
+<section id="muscles" class="panel notes">
+<div class="line">
+<div><div class="kicker">03 &nbsp; / &nbsp; Мышцы и кинематические цепи</div><h2>Карта мышечной активности</h2></div>
+<a href="analysis/activity.csv" download>Скачать таблицу CSV</a>
+</div>
+<p>Выберите мышцу или две строки для сравнения. Столбцы рук и ног описывают разные движения. Их положение в таблице не задаёт ритм ударов.</p>
+<div class="filters">
+<input id="query" type="search" placeholder="Мышца, латынь или код" aria-label="Найти мышцу">
+<select id="part" aria-label="Область тела"><option value="">Все области</option></select>
+<select id="evidence" aria-label="Данные"><option value="">Все данные</option><option value="A">Есть ЭМГ</option><option value="C">Есть тренерский разбор</option><option value="none">Только анатомия</option></select>
+<select id="movement" aria-label="Фаза движения"><option value="">Все фазы</option></select>
+<button id="clearFilters">Сбросить</button>
+</div>
+<div class="evidenceKey">
+<span><b class="badge A">I</b><b class="badge A">II</b> Вклад в группу по ЭМГ справа</span>
+<span><b class="badge C">Т</b> Тренерское объяснение</span>
+<span>· &nbsp; Нет отметки для этой фазы</span>
+</div>
+<p class="small">Вторая группа особенно заметна на проносе. Она может проявляться уже к концу подводной части. Пустая ячейка не означает расслабления.</p>
+<div class="catalogue">
+<div>
+<div class="line tableHead"><b id="count"></b><button id="compare" aria-pressed="false">Сравнить две мышцы</button></div>
+<p class="small" id="compareHint" aria-live="polite"></p>
+<div class="scrollTable" id="scrollTable" tabindex="0" aria-label="Таблица мышц и фаз">
+<table><thead><tr><th scope="col">Мышца</th><th scope="col">Вход</th><th scope="col">Начало<br>гребка</th><th scope="col">Конец<br>гребка</th><th scope="col">Пронос</th><th scope="col">Нога<br>вверх</th><th scope="col">Нога<br>вниз</th></tr></thead><tbody id="matrix"></tbody></table>
+<p id="empty" hidden>Совпадений нет. Уберите один из фильтров или измените запрос.</p>
+</div>
+</div>
+<div id="detail" tabindex="-1"><div id="pair"></div><div id="profiles"></div><button id="returnList">К списку мышц ↑</button></div>
+</div>
+</section>
+<details class="panel notes" id="evidenceInfo"><summary>Откуда взяты данные о мышцах</summary>
+<p><b>A · ЭМГ.</b> Синергия — повторяющаяся совместная активность нескольких мышц. В контрольной группе 12 пловцов национального уровня исследовали 11 каналов справа в темпе 100 м. Две части трапециевидной мышцы записаны отдельно. В группе I выделены мышцы руки и корпуса, в группе II — трицепс и мышцы, управляющие лопаткой.</p>
+<p><b>B · Кинематика.</b> По видео можно разбирать положение суставов. Указанные на кадре мышцы подобраны для изучения по наблюдаемому движению. Сигналы ЭМГ спортсменов в видео не записаны.</p>
+<p><b>C · Тренерская трактовка.</b> В таблице обозначена буквой «Т». Руководства описывают функцию групп. Для отдельных мышц группы приведены примеры, без индивидуальной оценки активности. Работа ног рассматривается отдельно от временной шкалы рук.</p>
+<p><b>Границы.</b> Средние длительности из исследования показаны в разделе «Модель 3D». Фаза не равна интервалу непрерывной активности каждой мышцы. Точные моменты включения, усилие и характер сокращения в этой версии не определены.</p>
+<div id="sourceList"></div>
+</details>

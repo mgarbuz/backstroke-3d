@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Анатомия пловца · Атлас движения</title>
+<style>__CSS__</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="anatomy.html"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="18.5" cy="7.3" r="2" fill="currentColor"/><path d="M3 9l7-5 5 4-6 6M3 15q3-3 6 0t6 0 6 0 5 0M3 21q3-3 6 0t6 0 6 0 5 0"/></svg>Атлас движения</a>
+<a href="analysis.html">Разбор гребка</a><a href="swim.html">Гребок 3D</a>
+<button id="theme" class="icon" title="Сменить тему" aria-label="Сменить тему"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg></button>
+</nav></header>
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow">Атлас &nbsp; / &nbsp; Плавание на спине</div><h1>Анатомия пловца</h1></div>
+<div class="source"><span class="status"></span><span id="source">Учебная модель</span></div></div>
+<div class="shell">
+<section id="viewer" aria-label="Область 3D-модели">
+<div class="tools">
+<div class="strip" id="views"><button data-view="back">Сзади</button><button data-view="front">Спереди</button><button data-view="side">Сбоку</button><button data-view="swim">На спине</button></div>
+<button id="full" class="icon" title="На весь экран" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+<div class="picture">
+<canvas id="canvas" tabindex="0" role="img" aria-label="Модель в трёх измерениях. Вращайте стрелками. Клавиши плюс и минус меняют масштаб."></canvas>
+<div class="zoom">
+<button id="plus" aria-label="Приблизить" title="Приблизить">+</button>
+<button id="minus" aria-label="Отдалить" title="Отдалить">−</button>
+<button id="move" class="icon" aria-label="Перемещение камеры" title="Перемещение камеры" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3m-6 12 3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg></button>
+<button id="reset" class="icon" aria-label="Вернуть общий ракурс" title="Вернуть общий ракурс"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+</div>
+<div id="warning" role="status" hidden></div>
+<div id="tip" hidden></div>
+<div id="orient"><svg viewBox="0 0 60 60" id="compass"></svg></div>
+</div>
+<div class="scope strip" id="regions"><button data-region="body">Всё тело</button><button data-region="torso">Корпус</button><button data-region="legs">Ноги</button><button data-region="focus">К мышце</button></div>
+<div id="cycleDeck" hidden>
+<div class="line">
+<div class="poseTransport">
+<button id="posePrev" title="Назад на 1%">−1%</button>
+<button id="strokePlay">Пуск</button>
+<button id="poseNext" title="Вперёд на 1%">+1%</button>
+<select id="strokeSpeed" aria-label="Скорость цикла"><option value=".1">0,1×</option><option value=".25" selected>0,25×</option><option value=".5">0,5×</option><option value="1">1×</option><option value="2">2×</option></select>
+</div>
+<output id="posePercent" for="strokeScrub"></output>
+</div>
+<div id="poseRail"><input id="strokeScrub" type="range" min="0" max="100" step=".01" aria-label="Доля полного цикла"><div id="poseMarks"></div></div>
+<div class="line" id="armPhases"><span id="phaseR"></span><span id="phaseL"></span></div>
+<div id="phaseJumps"></div>
+</div>
+<div class="hints"><span>Тяни для поворота · Нажми на мышцу</span><span id="factor"></span></div>
+</section>
+<aside class="panel">
+<div class="tabs" id="pages"><button data-tab="muscles">Мышца</button><button data-tab="layers">Слои</button><button data-tab="pose">Поза</button></div>
+<section id="muscles" class="page">
+<div class="line"><label class="cap" for="pick">Выбрать мышцу</label><span class="small" id="nCodes"></span></div>
+<select id="pick"></select>
+<div class="switch" id="sides"><button data-side="R"><i class="dot r"></i>Правая</button><button data-side="L"><i class="dot l"></i>Левая</button><button data-side="both">Обе</button></div>
+<div class="card">
+<div class="eyebrow" id="region"></div>
+<h2 id="name"></h2><i id="latin" lang="la"></i>
+<p id="action"></p>
+<details id="attachment"><summary>Начало и прикрепление</summary><div class="small"><b>Начало</b><p id="origin"></p><b>Прикрепление</b><p id="insertion"></p><a id="anatomyRef" target="_blank" rel="noreferrer">Анатомическая таблица ↗</a></div></details>
+</div>
+<div class="cap">Выделение</div>
+<div class="switch" id="modes"><button data-mode="all">Вместе</button><button data-mode="through">Сквозь слои</button><button data-mode="only">Изолировать</button></div>
+<div class="role" id="roles"></div>
+<a id="toMotion" style="display:block;font-size:14px;margin:9px 0" href="swim.html">Показать в движении ↗</a>
+<a id="toPhases" class="cta">Работа по фазам гребка <span>→</span></a>
+</section>
+<section id="layers" class="page" hidden>
+<div class="line"><h2>Видимость</h2><button class="plain" id="restoreLayers">Сбросить</button></div>
+<p class="small">Меняйте непрозрачность слоя. Нажмите на цветную метку, чтобы скрыть его целиком.</p>
+<div class="switch" id="presets"><button data-layer="outside">Контур</button><button data-layer="deep">Глубокие</button><button data-layer="bones">Кости</button></div>
+<div id="ranges"></div>
+<div class="line" id="axeControls"><label for="axis">Суставы и оси</label><input type="checkbox" id="axis"></div>
+<p id="axesHint" class="small">Оси показаны поверх модели. Красная идёт поперёк тела, зелёная направлена к голове, голубая — вперёд в исходной позе.</p>
+<p class="small">Группировка слоёв условна. В модели показана часть связок и сухожилий. Полная непрозрачность контура скрывает внутренние структуры.</p>
+</section>
+<section id="pose" class="page" hidden>
+<div id="poseControls">
+<div class="switch" id="poseMode"><button data-mode="manual">Свободная поза</button><button data-mode="cycle">Цикл гребка</button></div>
+<div class="line poseTool"><button id="bladeClose" aria-pressed="false">К лопаткам</button><label for="joints">Оси суставов <input id="joints" type="checkbox"></label></div>
+<div class="switch" id="poseSides"><button data-arm="R"><i class="dot r"></i>Правая</button><button data-arm="L"><i class="dot l"></i>Левая</button><button data-arm="both">Обе</button></div>
+<div class="switch" id="poseGroups"><button data-part="scapula">Лопатка</button><button data-part="arm">Рука</button><button data-part="body">Тело и ноги</button></div>
+<div id="angles"></div>
+<p id="poseHelp" class="small"></p>
+<div id="cycleEdits" hidden>
+<div class="line"><label for="poseClip" class="cap">Образец</label><select id="poseClip" aria-label="Отрезок цикла"></select></div>
+<div class="line"><b id="poseCount"></b><button id="eraseKey" class="plain">Убрать точку</button></div>
+<div id="poseKeys"></div>
+<p class="small">Ползунок сустава ставит точку правки на текущем времени. Перемотайте цикл, чтобы увидеть результат. В другой точке можно задать новое значение.</p>
+</div>
+<div class="line poseActions"><button id="undoEdit">Отменить</button><button class="plain" id="restorePose">Сбросить</button></div>
+<button id="copyPose" class="plain"></button>
+<div class="line poseFiles"><button id="savePose">Сохранить JSON</button><label class="file">Загрузить<input id="loadPose" type="file" accept=".json,application/json"></label></div>
+<a id="originalStroke" target="_blank" rel="noopener" href="swim.html">Исходный гребок в этой фазе ↗</a>
+<p id="poseStatus" class="small" role="status"></p>
+<p class="small">Диапазоны служат для настройки модели. По ним нельзя оценивать нормальную подвижность сустава.</p>
+</div>
+<p id="staticNote" hidden>Объекты BodyParts3D показаны в исходной позе. Для проверки движений выберите учебную модель в разделе «Источник геометрии».</p>
+</section>
+</aside>
+</div>
+<div class="extras">
+<details class="panel" id="importPanel"><summary>Источник геометрии</summary>
+<p>Встроенная модель построена вручную по анатомическим ориентирам. Пропорции, форма мышц, костей и их прикрепления упрощены. Поверхности могут пересекаться при изменении позы.</p>
+<p>Для сравнения можно открыть фрагменты атласа <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noreferrer">BodyParts3D 4.0</a>. Загрузите архив <a href="https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip" target="_blank" rel="noreferrer">IS-A Tree · OBJ 99% · 136 МБ ↗</a> и выберите его ниже без распаковки.</p>
+<label class="file">Открыть архив атласа<input id="zip" type="file" accept=".zip"></label>
+<div id="importStatus" class="small" role="status"></div>
+<div class="switch" id="models" hidden><button data-model="local">Учебная модель</button><button data-model="bp">BodyParts3D</button></div>
+<p class="small">Файл читается локально до закрытия страницы. Загружаются сопоставленные кости и части мышц. Названия переведены, оси и масштаб приведены к системе просмотра, цвета назначены в приложении.</p>
+<p class="small"><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer">BodyParts3D, © The Database Center for Life Science</a> licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC Attribution 4.0 International</a>.</p>
+</details>
+<details class="panel"><summary>Управление и ограничения</summary>
+<p>Вращайте мышью или одним пальцем. Для масштаба используйте колесо, кнопки или два пальца. Переместить изображение можно с зажатой клавишей Shift или кнопкой со стрелками.</p>
+<p>«Поза» позволяет разобрать гребок и изменить движение. В режиме «Цикл гребка» выберите сторону, фазу под ползунком и нужный сустав. В режиме «Обе» сначала показано значение правой стороны, затем левой. Изменение ползунка задаёт одно значение сразу с двух сторон.</p>
+<p>«К лопаткам» показывает кости через мышцы. Бирюзовый соответствует правой стороне, янтарный — левой. Для каждой лопатки задаются три поворота и два перемещения плечевого пояса. <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0141028" target="_blank" rel="noreferrer">О моделировании движения лопатки ↗</a></p>
+<p>Закрытие страницы сбрасывает правки. Для продолжения работы сохраните файл JSON. Изменения относятся к редактору позы. В <a href="swim.html">проигрывателе гребка</a> остаётся исходный цикл.</p>
+<p>Цвет обозначает выбранную сторону. Сведения об активности и их источники собраны в <a href="analysis.html#muscles">карте мышц</a>. Геометрия демонстрационная, точность не проверена для клинических измерений.</p>
+</details>
+</div>
+<footer><span id="stats"></span><span id="budget"></span></footer>
+</main>
+<script>
+'use strict';
+const db=__DB__;
+const poseClips=__POSE_CLIPS__;
+__SHAPE__
+__RENDER__
+__IMPORT__
+__KINEMATICS__
+__RIG__
+__COORDINATION__
+__PLAYBACK__
+__POSE_MODEL__
+__POSE_EDITOR__
+__APP__
+</script>
+</body>
+</html>
