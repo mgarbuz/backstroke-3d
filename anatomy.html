@@ -189,7 +189,7 @@ button:disabled{opacity:.46;cursor:default}
 <body>
 <header><nav class="wrap">
 <a class="brand" href="anatomy.html"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="18.5" cy="7.3" r="2" fill="currentColor"/><path d="M3 9l7-5 5 4-6 6M3 15q3-3 6 0t6 0 6 0 5 0M3 21q3-3 6 0t6 0 6 0 5 0"/></svg>Атлас движения</a>
-<a href="analysis.html">Разбор гребка</a><a href="swim.html">Гребок 3D</a>
+<a href="analysis.html">Разбор гребка</a><a href="swim.html?mode=analysis">Гребок 3D</a>
 <button id="theme" class="icon" title="Сменить тему" aria-label="Сменить тему"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg></button>
 </nav></header>
 <main class="wrap">
@@ -214,24 +214,10 @@ button:disabled{opacity:.46;cursor:default}
 <div id="orient"><svg viewBox="0 0 60 60" id="compass"></svg></div>
 </div>
 <div class="scope strip" id="regions"><button data-region="body">Всё тело</button><button data-region="torso">Корпус</button><button data-region="legs">Ноги</button><button data-region="focus">К мышце</button></div>
-<div id="cycleDeck" hidden>
-<div class="line">
-<div class="poseTransport">
-<button id="posePrev" title="Назад на 1%">−1%</button>
-<button id="strokePlay">Пуск</button>
-<button id="poseNext" title="Вперёд на 1%">+1%</button>
-<select id="strokeSpeed" aria-label="Скорость цикла"><option value=".1">0,1×</option><option value=".25" selected>0,25×</option><option value=".5">0,5×</option><option value="1">1×</option><option value="2">2×</option></select>
-</div>
-<output id="posePercent" for="strokeScrub"></output>
-</div>
-<div id="poseRail"><input id="strokeScrub" type="range" min="0" max="100" step=".01" aria-label="Доля полного цикла"><div id="poseMarks"></div></div>
-<div class="line" id="armPhases"><span id="phaseR"></span><span id="phaseL"></span></div>
-<div id="phaseJumps"></div>
-</div>
 <div class="hints"><span>Тяни для поворота · Нажми на мышцу</span><span id="factor"></span></div>
 </section>
 <aside class="panel">
-<div class="tabs" id="pages"><button data-tab="muscles">Мышца</button><button data-tab="layers">Слои</button><button data-tab="pose">Поза</button></div>
+<div class="tabs" id="pages"><button data-tab="muscles">Мышца</button><button data-tab="layers">Слои</button><button data-tab="pose">Поза ↗</button></div>
 <section id="muscles" class="page">
 <div class="line"><label class="cap" for="pick">Выбрать мышцу</label><span class="small" id="nCodes"></span></div>
 <select id="pick"></select>
@@ -258,26 +244,6 @@ button:disabled{opacity:.46;cursor:default}
 <p class="small">Группировка слоёв условна. В модели показана часть связок и сухожилий. Полная непрозрачность контура скрывает внутренние структуры.</p>
 </section>
 <section id="pose" class="page" hidden>
-<div id="poseControls">
-<div class="switch" id="poseMode"><button data-mode="manual">Свободная поза</button><button data-mode="cycle">Цикл гребка</button></div>
-<div class="line poseTool"><button id="bladeClose" aria-pressed="false">К лопаткам</button><label for="joints">Оси суставов <input id="joints" type="checkbox"></label></div>
-<div class="switch" id="poseSides"><button data-arm="R"><i class="dot r"></i>Правая</button><button data-arm="L"><i class="dot l"></i>Левая</button><button data-arm="both">Обе</button></div>
-<div class="switch" id="poseGroups"><button data-part="scapula">Лопатка</button><button data-part="arm">Рука</button><button data-part="body">Тело и ноги</button></div>
-<div id="angles"></div>
-<p id="poseHelp" class="small"></p>
-<div id="cycleEdits" hidden>
-<div class="line"><label for="poseClip" class="cap">Образец</label><select id="poseClip" aria-label="Отрезок цикла"></select></div>
-<div class="line"><b id="poseCount"></b><button id="eraseKey" class="plain">Убрать точку</button></div>
-<div id="poseKeys"></div>
-<p class="small">Ползунок сустава ставит точку правки на текущем времени. Перемотайте цикл, чтобы увидеть результат. В другой точке можно задать новое значение.</p>
-</div>
-<div class="line poseActions"><button id="undoEdit">Отменить</button><button class="plain" id="restorePose">Сбросить</button></div>
-<button id="copyPose" class="plain"></button>
-<div class="line poseFiles"><button id="savePose">Сохранить JSON</button><label class="file">Загрузить<input id="loadPose" type="file" accept=".json,application/json"></label></div>
-<a id="originalStroke" target="_blank" rel="noopener" href="swim.html">Исходный гребок в этой фазе ↗</a>
-<p id="poseStatus" class="small" role="status"></p>
-<p class="small">Диапазоны служат для настройки модели. По ним нельзя оценивать нормальную подвижность сустава.</p>
-</div>
 <p id="staticNote" hidden>Объекты BodyParts3D показаны в исходной позе. Для проверки движений выберите учебную модель в разделе «Источник геометрии».</p>
 </section>
 </aside>
@@ -294,9 +260,9 @@ button:disabled{opacity:.46;cursor:default}
 </details>
 <details class="panel"><summary>Управление и ограничения</summary>
 <p>Вращайте мышью или одним пальцем. Для масштаба используйте колесо, кнопки или два пальца. Переместить изображение можно с зажатой клавишей Shift или кнопкой со стрелками.</p>
-<p>«Поза» позволяет разобрать гребок и изменить движение. В режиме «Цикл гребка» выберите сторону, фазу под ползунком и нужный сустав. В режиме «Обе» сначала показано значение правой стороны, затем левой. Изменение ползунка задаёт одно значение сразу с двух сторон.</p>
-<p>«К лопаткам» показывает кости через мышцы. Бирюзовый соответствует правой стороне, янтарный — левой. Для каждой лопатки задаются три поворота и два перемещения плечевого пояса. <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0141028" target="_blank" rel="noreferrer">О моделировании движения лопатки ↗</a></p>
-<p>Закрытие страницы сбрасывает правки. Для продолжения работы сохраните файл JSON. Изменения относятся к редактору позы. В <a href="swim.html">проигрывателе гребка</a> остаётся исходный цикл.</p>
+<p>«Поза» открывает редактор гребка. Выберите сторону и время. На вкладке «Углы» можно изменять положение каждого сустава, на вкладке «Кисть в 3D» — перемещать ладонь.</p>
+<p>«К лопаткам» открывает крупный план скелета сзади. Бирюзовый соответствует правой стороне, янтарный — левой. Для каждой лопатки задаются три поворота и два перемещения плечевого пояса. <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0141028" target="_blank" rel="noreferrer">О моделировании движения лопатки ↗</a></p>
+<p>В <a href="swim.html">редакторе гребка</a> можно изменять позы, сравнивать их с исходным движением и сохранять проекты в JSON.</p>
 <p>Цвет обозначает выбранную сторону. Сведения об активности и их источники собраны в <a href="analysis.html#muscles">карте мышц</a>. Геометрия демонстрационная, точность не проверена для клинических измерений.</p>
 </details>
 </div>
@@ -932,10 +898,10 @@ function scapularFrame({blade,tilt,spin,elevation,reach}){
  };
  return {clavicle,scapula};
 }
-function solveStroke(params){
+function solveStroke(params,pointsOnly=false){
  const {p,chest,pelvis,incline,height}=params;
  const body=(v,twist)=>add(rx(ry(v,twist*deg),incline*deg),[0,0,height]);
- const core={c:transform(v=>body(v,chest)),p:transform(v=>body(v,pelvis)),h:transform(v=>body(v,0))};
+ const core=pointsOnly?null:{c:transform(v=>body(v,chest)),p:transform(v=>body(v,pelvis)),h:transform(v=>body(v,0))};
  function limb(side){
   const s=side==='R'?-1:1,settings=params[side];
   const {arc,away,bend,plane,turn,flex,lift,kneeBend,point}=settings,angle=arc-7;
@@ -951,18 +917,21 @@ function solveStroke(params){
   const radial=unit(cross(front,fore)),palm=add(scale(front,cos(turn*deg)),scale(radial,sin(turn*deg)));
   const hand=add(scale(fore,cos(flex*deg)),scale(palm,sin(flex*deg)));
   const e=add(root,scale(u,length3(sub(elbow,shoulder)))),w=add(e,scale(fore,length3(sub(wrist,elbow))));
+  // При поиске цели и построении кривых нужны только координаты. Для них
+  // не строим по десять матриц на каждую сторону и не обновляем сетки.
+  const leg=v=>body(mirror(add(hip,rx(sub(v,hip),-lift*deg)),s),pelvis);
+  const shin=v=>leg(add(knee,rx(sub(v,knee),kneeBend*deg)));
+  const foot=v=>shin(add(ankle,rx(sub(v,ankle),point*deg)));
+  const pts={shoulder:start,elbow:mirror(e,s),wrist:mirror(w,s),
+   hand:mirror(add(w,scale(hand,length3(sub(palmRef,wrist)))),s),
+   blade:scap(mirror([9.2,39,-9],s)),hip:leg(hip),knee:shin(knee),ankle:foot(ankle),toe:foot(toeRef)};
+  if(pointsOnly)return {...settings,pts,angle};
   const upper=attach(shoulder,root,sub(elbow,shoulder),Z,u,v);
   const lower=attach(elbow,e,sub(wrist,elbow),Z,fore,palm);
   const brush=attach(wrist,w,sub(palmRef,wrist),Z,hand,palm);
   const paired=fn=>transform(x=>mirror(fn(mirror(x,s)),s));
-  // Вращения ноги наследуют поворот таза. Левый и правый удары чередуются.
-  const leg=v=>applyMat(core.p,mirror(add(hip,rx(sub(v,hip),-lift*deg)),s));
-  const shin=v=>leg(add(knee,rx(sub(v,knee),kneeBend*deg)));
-  const foot=v=>shin(add(ankle,rx(sub(v,ankle),point*deg)));
   const matrices={...core,cl:transform(toChest(clavicle)),b:transform(scap),u:paired(upper),f:paired(lower),w:paired(brush),
     q:transform(x=>leg(mirror(x,s))),d:transform(x=>shin(mirror(x,s))),g:transform(x=>foot(mirror(x,s)))};
-  const pts={shoulder:start,elbow:mirror(e,s),wrist:mirror(w,s),hand:mirror(brush(palmRef),s),
-   blade:scap(mirror([9.2,39,-9],s)),hip:leg(hip),knee:shin(knee),ankle:foot(ankle),toe:foot(toeRef)};
   return {...settings,matrices,pts,angle};
  }
  return {p,chest,pelvis,R:limb('R'),L:limb('L')};
@@ -1071,7 +1040,7 @@ function legHeight(k){
  const shin=add(sub(ankle,knee),rx(sub(toeRef,ankle),c*deg));
  return rx(add(sub(knee,hip),rx(shin,b*deg)),-a*deg)[2];
 }
-const legGroup=limb=>legHeight(limb.k+.0001)>legHeight(limb.k-.0001)?'up':'down';
+const legGroup=limb=>limb.dynamicLeg??(legHeight(limb.k+.0001)>legHeight(limb.k-.0001)?'up':'down');
 const sides=['R','L'];
 const opposite=s=>s==='R'?'L':'R';
 const parts={
@@ -1139,8 +1108,7 @@ function describeFrame(sample,settings){
  return {sample,times,group,links,pinOnly};
 }
 // Время разворотов стопы находим из той же функции высоты, что и в текущей позе.
-function kickIntervals(side){
- const direction=t=>legGroup({k:kickPhase(t,side)});
+function kickIntervals(side,direction=t=>legGroup({k:kickPhase(t,side)})){
  const runs=[];
  let first=0,phase=direction(0);
  for(let i=1;i<=180;i++){
@@ -1220,7 +1188,7 @@ function advancePlayback(t,delta,{reverse,loop},{a,b}){
  return {t:reverse?b-carry:a+carry,stop:false};
 }
 
-// Механические пределы интерфейса. Углы в градусах, перемещения в сантиметрах модели.
+// Словарь и диапазоны чтения файлов v1. Рабочие пределы определяет jointBounds в motion/sequence.js.
 const poseFields={
  blade:['scapula','Вращение вверх',-20,65,'Вниз','Вверх'],
  spin:['scapula','Разворот лопатки',-25,25,'Наружу','Внутрь'],
@@ -1245,7 +1213,6 @@ const fieldKey=(side,k)=>side+'.'+k;
 const poseRoot=(p,side)=>side==='body'?p:p[side];
 const poseOffset=clip=>(clip.left-clip.start)/(clip.stop-clip.start);
 const turnDelta=value=>360*wrap((value+180)/360)-180;
-const turnField=key=>key==='arc'||key==='plane';
 const stampOf=t=>round(wrap(t)*10000)%10000;
 function restPose(){
  const a={q:0,k:0,arc:187,away:12,plane:90,bend:6,turn:0,flex:0,
@@ -1261,42 +1228,6 @@ function makePoseClock(src){
  return cycleClock(src,runs);
 }
 const poseClocks=poseClips.map(makePoseClock);
-// Правки хранятся отдельно для каждого параметра. Нет правки — остаётся исходная кривая.
-// Через границу 100/0 интерполируются отклонения от образца, включая круговые координаты.
-function compileEdits(keys,index){
- const channels=new Map();
- for(const tick of Object.keys(keys).map(Number).sort((a,b)=>a-b)){
-  const t=poseClocks[index].scrub(tick/100),base=strokePose(t,poseOffset(poseClips[index]));
-  for(const [field,value] of Object.entries(keys[tick])){
-   const [side,key]=field.split('.');
-   if(!channels.has(field))channels.set(field,{side,key,knots:[]});
-   const d=value-poseRoot(base,side)[key];
-   channels.get(field).knots.push({t,value,d:turnField(key)?turnDelta(d):d});
-  }
- }
- return [...channels.values()];
-}
-function editedStroke(t,index,channels){
- const pose=strokePose(t,poseOffset(poseClips[index])),p=pose.p;
- for(const {side,key,knots} of channels){
-  const target=poseRoot(pose,side);
-  const i=knots.findIndex(a=>a.t>=p);
-  const right=knots[i<0?0:i],left=knots[i>0?i-1:knots.length-1];
-  if(abs(right.t-p)<1e-10){target[key]=right.value;continue}
-  const from=wrap(p-left.t),to=wrap(right.t-p),length=from+to;
-  let correction;
-  if(length<=.25+1e-9){
-   const delta=right.d-left.d;
-   correction=left.d+smooth01(from/length)*(turnField(key)?turnDelta(delta):delta);
-  }else{
-   correction=left.d*smooth01(1-from/.125)+right.d*smooth01(1-to/.125);
-  }
-  if(!correction)continue;
-  const [, ,low,high]=poseFields[key],raw=target[key]+correction;
-  target[key]=turnField(key)?low+360*wrap((raw-low)/360):clamp(raw,low,high);
- }
- return pose;
-}
 function serializePose(project){
  const free={};
  for(const name of Object.keys(poseFields))for(const side of destinations(name,'both')){
@@ -1337,17 +1268,10 @@ function decodePose(json){
  return {index:obj.index,t:obj.t,mode:obj.mode,edit:obj.edit,group:obj.group,keys:obj.keys,free};
 }
 
-const poseProject={mode:'manual',index:1,t:.78,edit:'R',group:'scapula',free:restPose(),keys:poseClips.map(()=>({}))};
+// В анатомическом атласе оставляем исходную стойку и оси. Движение редактируется в общей сцене.
 const poseRig=swimmerRig();
-let poseChannels=[],poseUndo=null,poseRunning=false,poseTime=null,poseRaf=0;
-let bladeFocus=false,poseScene=null,poseBounds=null,previousView=null;
-const cycleOn=()=>poseProject.mode==='cycle';
-const currentKeys=()=>poseProject.keys[poseProject.index];
-const poseClock=()=>poseClocks[poseProject.index];
-const poseNumber=(v,places=1)=>Number(v.toFixed(places)).toString().replace('.',',');
-const currentPose=()=>cycleOn()?editedStroke(poseProject.t,poseProject.index,poseChannels):poseProject.free;
 function updatePoseScene(fast){
- poseScene=solveStroke(currentPose());
+ const poseScene=solveStroke(restPose());
  scene=poseRig.update(poseScene,fast);
  // Для выбора мышцы, отсечения и центрирования требуется текущая граница сетки.
  for(const m of scene.list){
@@ -1366,269 +1290,6 @@ function updatePoseScene(fast){
   }
  }
 }
-function fitCycle(){
- // Одна рамка для всего оборота без изменения масштаба при каждом движении руки.
- if(!poseBounds){
-  poseBounds=[[0,87,-5],[0,-7,-9]];
-  const points=new Set(Array.from({length:72},(_,i)=>i/72));
-  for(const tick of Object.keys(currentKeys()))points.add(poseClock().scrub(Number(tick)/100));
-  for(const t of points){
-   const sample=solveStroke(editedStroke(t,poseProject.index,poseChannels));
-   for(const s of sides)poseBounds.push(...Object.values(sample[s].pts));
-  }
- }
- const {right,up}=camera(1,1,view);
- let a=Infinity,b=-Infinity,c=Infinity,d=-Infinity;
- for(const p of poseBounds){
-  const x=dot(right,p),y=dot(up,p);
-  a=min(a,x);b=max(b,x);c=min(c,y);d=max(d,y);
- }
- view.center=add(scale(right,(a+b)/2),scale(up,(c+d)/2));
- view.span=[b-a+27,d-c+29];
-}
-function bladeCamera(on){
- if(on===bladeFocus)return;
- bladeFocus=on;
- $('bladeClose').setAttribute('aria-pressed',on);
- $('bladeClose').textContent=on?'Вернуть вид':'К лопаткам';
- if(on){
-  previousView={...view,span:view.span.slice(),center:view.center.slice()};
-  view={center:[0,48,cycleOn()?-9:0],yaw:180,pitch:0,roll:0,span:[72,50],zoom:1,follow:'blades'};
-  press('regions','region','');press('views','view','');
- }else if(previousView){
-  view=previousView;previousView=null;
-  press('regions','region',view.follow||'');
-  press('views','view',view.preset||'');
- }
- queue();
-}
-function drawBlades(ctx,project,ratio){
- if(!bladeFocus||!poseScene)return;
- for(const s of sides){
-  const limb=poseScene[s],color=s==='R'?'#72fff5':'#ffd494';
-  const xy=p=>project(p).slice(0,2).map(v=>v/ratio);
-  const base=v=>applyMat(limb.matrices.b,mirror(v,s==='R'?-1:1));
-  const pts=[base(clavicleEnd),base([6,50,-10]),limb.pts.blade];
-  ctx.globalAlpha=poseProject.edit==='both'||poseProject.edit===s?1:.56;
-  ctx.strokeStyle=color;ctx.lineWidth=1.7;
-  ctx.beginPath();ctx.moveTo(...xy(pts[0]));
-  for(const pt of pts.slice(1))ctx.lineTo(...xy(pt));
-  ctx.closePath();ctx.stroke();
-  for(const pt of pts){
-   ctx.beginPath();ctx.arc(...xy(pt),3.4,0,cycleAngle);ctx.fillStyle='#142839';ctx.fill();ctx.stroke();
-  }
-  ctx.fillStyle=color;ctx.beginPath();ctx.arc(...xy(limb.pts.shoulder),4,0,cycleAngle);ctx.fill();
- }
- ctx.globalAlpha=1;
-}
-function stopPose(refresh=true){
- poseRunning=false;poseTime=null;cancelAnimationFrame(poseRaf);
- $('strokePlay').textContent='Пуск';$('strokePlay').setAttribute('aria-pressed',false);
- if(refresh)queue();
-}
-function poseTick(now){
- if(!poseRunning)return;
- if(poseTime!==null){
-  const duration=poseClips[poseProject.index].duration;
-  poseProject.t=wrap(poseProject.t+max(0,now-poseTime)*Number($('strokeSpeed').value)/(duration*1000));
- }
- poseTime=now;dirtyPose=true;syncPose();render(true);
- poseRaf=requestAnimationFrame(poseTick);
-}
-function playPose(){
- if(poseRunning){stopPose();return}
- cancelAnimationFrame(raf);clearTimeout(timer);
- poseRunning=true;poseTime=null;
- $('strokePlay').textContent='Пауза';$('strokePlay').setAttribute('aria-pressed',true);
- poseRaf=requestAnimationFrame(poseTick);
-}
-function seekPose(t,fast=false){
- stopPose(false);poseProject.t=poseClock().exact(t);
- dirtyPose=true;syncPose();queue(fast);
-}
-function poseHistory(){
- $('poseStatus').textContent='';poseUndo=JSON.stringify(serializePose(poseProject));$('undoEdit').disabled=false;
-}
-function refreshKeys(){
- poseChannels=compileEdits(currentKeys(),poseProject.index);poseBounds=null;
- const keys=Object.keys(currentKeys()).map(Number).sort((a,b)=>a-b);
- $('poseKeys').replaceChildren();$('poseMarks').replaceChildren();
- $('poseCount').textContent='Точек правки · '+keys.length;
- for(const tick of keys){
-  const mark=document.createElement('i'),btn=document.createElement('button');
-  mark.style.left=tick/100+'%';$('poseMarks').append(mark);
-  btn.dataset.tick=String(tick);btn.textContent=poseNumber(tick/100,2)+'%';
-  btn.title=Object.keys(currentKeys()[tick]).map(field=>{
-   const [s,k]=field.split('.');
-   return (s==='body'?'':labelSide[s]+' · ')+poseFields[k][1];
-  }).join(', ');
-  btn.onclick=()=>seekPose(poseClock().scrub(tick/100));$('poseKeys').append(btn);
- }
-}
-function syncPose(){
- const c=cycleOn(),current=currentPose(),side=poseProject.edit;
- const edits=c?currentKeys()[stampOf(poseProject.t)]:null;
- for(const [k,ctrl] of Object.entries(sliders)){
-  const [section,,,,,,unit='°']=poseFields[k],shown=section===poseProject.group;
-  ctrl.box.hidden=!shown;
-  if(!shown)continue;
-  const targets=destinations(k,side),values=targets.map(s=>poseRoot(current,s)[k]);
-  if(c&&k==='arc'&&poseProject.t===1&&values[0]===0)values[0]=360;
-  const changed=targets.some(s=>edits&&Object.hasOwn(edits,fieldKey(s,k)));
-  ctrl.box.classList.toggle('changed',changed);
-  ctrl.slider.value=values[0];ctrl.out.textContent=values.map(n=>poseNumber(n)+(unit==='см'?' см':'°')).join(' / ');
-  ctrl.slider.setAttribute('aria-valuetext',ctrl.out.textContent);
- }
- if(!c)return;
- $('originalStroke').href='swim.html?clip='+poseProject.index+'&t='+poseProject.t+'&side='+(poseProject.edit==='L'?'L':'R');
- $('strokeScrub').value=100*poseProject.t;
- $('posePercent').textContent=poseNumber(100*poseProject.t)+'%';
- $('posePrev').disabled=poseProject.t===0;$('poseNext').disabled=poseProject.t===1;
- const active=phaseOf(current[side==='L'?'L':'R'].q);
- for(const s of sides)$('phase'+s).textContent=labelSide[s]+' · '+stages[phaseOf(current[s].q)][1];
- for(const [i,b] of Array.from($('phaseJumps').children).entries())b.setAttribute('aria-current',i===active);
- $('eraseKey').disabled=!edits;
- for(const b of $('poseKeys').children)b.setAttribute('aria-current',Number(b.dataset.tick)===stampOf(poseProject.t));
-}
-function syncPosePanel(){
- const c=cycleOn();
- $('cycleDeck').hidden=!c||source!=='local';
- $('cycleEdits').hidden=$('originalStroke').hidden=!c;
- $('poseClip').value=String(poseProject.index);
- $('restorePose').textContent=c?'Сбросить цикл':'Сбросить позу';
- $('copyPose').textContent=c?'Вставить всю свободную позу сюда':'Взять все углы из текущей точки цикла';
- press('poseMode','mode',poseProject.mode);
- press('poseGroups','part',poseProject.group);press('poseSides','arm',poseProject.edit);
- $('poseHelp').textContent={
-  scapula:'Три поворота лопатки и два перемещения конца ключицы. Углы отсчитываются от исходной позы. На крупном плане точка у плеча показывает центр сустава.',
-  arm:'Дуга 0–360° описывает полный гребок. Направление руки задаётся относительно осей модели. Вращение плеча задаёт плоскость сгибания локтя.',
-  body:'Развороты груди и таза общие для всего тела. Бедро, колено и стопа настраиваются раздельно для каждой ноги.'
- }[poseProject.group]+(poseProject.edit==='both'?' Значения идут в порядке «правая / левая».':'');
- syncPose();
-}
-function setPoseMode(which,orient=true){
- stopPose(false);bladeCamera(false);
- poseProject.mode=which;dirtyPose=true;poseBounds=null;
- syncPosePanel();
- if(orient){
-  if(cycleOn())setView('swim');
-  else{setView('back');setRegion('body')}
- }
- queue();
-}
-function editAngle(k,value){
- stopPose(false);
- const targets=destinations(k,poseProject.edit);
- if(cycleOn()){
-  const tick=stampOf(poseProject.t);
-  if(poseProject.t!==1)poseProject.t=poseClock().scrub(tick/100);
-  const values=currentKeys()[tick]||(currentKeys()[tick]={});
-  for(const s of targets)values[fieldKey(s,k)]=value;
-  refreshKeys();
- }else for(const s of targets)poseRoot(poseProject.free,s)[k]=value;
- dirtyPose=true;syncPose();queue(true);
-}
-function loadProject(obj){
- stopPose(false);Object.assign(poseProject,obj);
- refreshKeys();setEditSide(obj.edit);setPoseMode(obj.mode);
-}
-function setEditSide(s){
- poseProject.edit=state.side=s;describe();syncPosePanel();
- if(view.follow==='focus')locateMuscle();
- queue();
-}
-function initializePose(){
- $('undoEdit').disabled=true;
- for(const [k,[part,title,a,b,negative,positive,unit]] of Object.entries(poseFields)){
-  const ctrl=range('angles','angle-'+k,title,a,b,n=>editAngle(k,n));
-  ctrl.slider.step=unit==='см'?.1:.5;
-  ctrl.slider.onpointerdown=()=>{stopPose();poseHistory()};
-  ctrl.slider.onkeydown=e=>{if(!e.repeat&&/^(Arrow|Page|End|Home)/.test(e.key))poseHistory()};
-  ctrl.slider.onchange=()=>queue();
-  const ticks=document.createElement('div');ticks.className='poseTicks';
-  for(const [value,label] of [[a,negative],[b,positive]]){
-   const el=document.createElement('span');
-   el.textContent=value+(unit?' '+unit:'°')+(label?' · '+label:'');
-   ticks.append(el);
-  }
-  ctrl.box.append(ticks);sliders[k]=ctrl;
- }
- for(const [index,clip] of poseClips.entries()){
-  const o=document.createElement('option');o.textContent='Кадры '+clip.start+'–'+clip.stop;o.value=index;$('poseClip').append(o);
- }
- $('poseClip').onchange=()=>{
-  stopPose(false);poseProject.index=Number($('poseClip').value);refreshKeys();seekPose(poseProject.t);
- };
- group('poseMode','mode',which=>{if(which!==poseProject.mode)setPoseMode(which)});
- group('poseSides','arm',setEditSide);
- group('poseGroups','part',p=>{poseProject.group=p;syncPosePanel()});
- $('bladeClose').onclick=()=>{poseProject.group='scapula';syncPosePanel();bladeCamera(!bladeFocus)};
- $('strokeScrub').oninput=e=>seekPose(poseClock().scrub(Number(e.target.value)),true);
- $('strokeScrub').onpointerdown=()=>stopPose();
- $('strokeScrub').onchange=()=>queue();
- $('strokePlay').onclick=playPose;
- $('posePrev').onclick=()=>seekPose(poseClock().step(poseProject.t,-1));
- $('poseNext').onclick=()=>seekPose(poseClock().step(poseProject.t,1));
- for(const [t,label] of stages){
-  const b=document.createElement('button');b.textContent=label;
-  b.onclick=()=>seekPose(wrap(t+(poseProject.edit==='L'?poseOffset(poseClips[poseProject.index]):0)));
-  $('phaseJumps').append(b);
- }
- $('eraseKey').onclick=()=>{
-  poseHistory();delete currentKeys()[stampOf(poseProject.t)];
-  refreshKeys();seekPose(poseProject.t);
- };
- $('copyPose').onclick=()=>{
-  stopPose(false);poseHistory();
-  if(cycleOn()){
-   const tick=stampOf(poseProject.t);
-   currentKeys()[tick]=serializePose(poseProject).free;
-   refreshKeys();seekPose(poseProject.t===1?1:poseClock().scrub(tick/100));
-   $('poseStatus').textContent='Записаны углы корпуса и обеих сторон. Для возврата нажмите «Отменить».';
-  }else{
-   const sample=editedStroke(poseProject.t,poseProject.index,poseChannels);
-   for(const k of Object.keys(poseFields))for(const s of destinations(k,'both')){
-    poseRoot(poseProject.free,s)[k]=poseRoot(sample,s)[k];
-   }
-   dirtyPose=true;syncPose();queue();
-   $('poseStatus').textContent='Взяты углы обеих сторон на '+poseNumber(100*poseProject.t)+'% цикла.';
-  }
- };
- $('restorePose').onclick=()=>{
-  poseHistory();stopPose(false);
-  if(cycleOn()){poseProject.keys[poseProject.index]={};refreshKeys()}
-  else poseProject.free=restPose();
-  dirtyPose=true;syncPose();queue();
- };
- $('undoEdit').onclick=()=>{
-  if(!poseUndo)return;
-  $('poseStatus').textContent='';
-  const prev=decodePose(poseUndo),changed=prev.mode!==poseProject.mode;
-  poseUndo=null;$('undoEdit').disabled=true;
-  stopPose(false);Object.assign(poseProject,prev);refreshKeys();setEditSide(prev.edit);dirtyPose=true;
-  if(changed)setPoseMode(prev.mode);else{syncPosePanel();queue()}
- };
- $('savePose').onclick=()=>{
-  stopPose();
-  const json=JSON.stringify(serializePose(poseProject),null,2);
-  const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
-  const a=document.createElement('a');a.href=url;a.download='backstroke-pose.json';a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),5000);
-  $('poseStatus').textContent='Для продолжения откройте сохранённый файл кнопкой «Загрузить».';
- };
- $('loadPose').onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  stopPose();
-  try{
-   if(file.size>12000000)throw Error('Слишком большой файл позы.');
-   const parsed=decodePose(await file.text());poseHistory();loadProject(parsed);
-   $('poseStatus').textContent='Поза и правки цикла загружены.';
-  }catch(error){$('poseStatus').textContent='Загрузить позу не удалось. Проверьте файл редактора.'}
-  e.target.value='';
- };
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&poseRunning)stopPose()});
- refreshKeys();syncPosePanel();
-}
 
 const $=id=>document.getElementById(id), canvas=$('canvas'), context=canvas.getContext('2d');
 const paint=rasterizer(), names=Object.keys(db.muscles);
@@ -1641,7 +1302,7 @@ const direction={BB:-24,TB:151,LD:157,PM:-17,IO:-32,EO:-45,RA:0,ES:172,SA:-72,UT
 const layerLabels={skin:'Контур тела',muscle:'Поверхностные мышцы',deep:'Глубокие мышцы',cord:'Сухожилия и связки',bone:'Скелет'};
 const labelSide={R:'Правая',L:'Левая',both:'Обе стороны'};
 const human=n=>n.toLocaleString('ru-RU'),mib=n=>(n/1048576).toFixed(2).replace('.',',');
-const controls={},sliders={},sizes={body:[0,108,190],torso:[32,85,114],legs:[-38,77,115]};
+const controls={},sizes={body:[0,108,190],torso:[32,85,114],legs:[-38,77,115]};
 function press(id,field,value){
  for(let btn of $(id).children)btn.setAttribute('aria-pressed',btn.dataset[field]===value);
 }
@@ -1649,10 +1310,9 @@ function group(id,field,handler){
  for(let btn of $(id).children)btn.onclick=()=>handler(btn.dataset[field]);
 }
 function tab(name){
- if(name!=='pose'&&bladeFocus)bladeCamera(false);
  if(name==='pose'&&source==='local'){
-  poseProject.edit=state.side;syncPosePanel();
-  if(!cycleOn()&&view.follow==='torso'){setRegion('body');queue()}
+  location.href='swim.html?mode=edit&tool=joint&side='+(state.side==='L'?'L':'R');
+  return;
  }
  for(let id of ['muscles','layers','pose'])$(id).hidden=name!==id;
  press('pages','tab',name);
@@ -1720,7 +1380,6 @@ function locateMuscle(){
   view.span=[size,size];
 }
 function fitWhole(){
- if(source==='local'&&cycleOn()){fitCycle();return}
  const {right,up}=camera(1,1,view);
  let w=0,h=0;
  for(const m of scene.list){
@@ -1731,7 +1390,7 @@ function fitWhole(){
  view.span=[2.12*w,2.12*h];
 }
 function setRegion(which){
- if(bladeFocus)bladeCamera(false);
+
  computeScene();view.zoom=1;view.follow=which;
  if(which==='focus'){
   locateMuscle();
@@ -1746,7 +1405,7 @@ function setRegion(which){
  press('regions','region',which);
 }
 function setView(which){
- if(bladeFocus)bladeCamera(false);
+
  view.preset=which;
  const [yaw,pitch,roll]={front:[0,0,0],back:[180,0,0],side:[state.side==='L'?90:-90,0,0],swim:[-73,9,-90]}[which];
  if(!!view.roll!==!!roll)view.span.reverse();
@@ -1755,7 +1414,7 @@ function setView(which){
  press('views','view',which);queue();
 }
 function reset(){
- if(bladeFocus)bladeCamera(false);view.preset='';
+view.preset='';
  view.yaw=158;view.pitch=7;view.roll=0;setRegion('torso');press('views','view','');queue();
 }
 group('views','view',setView);
@@ -1765,7 +1424,7 @@ group('regions','region',which=>{
 });
 function selectCode(id,side,adjust){
  if(!Object.hasOwn(db.muscles,id))return;
- if(poseRunning)stopPose();
+
  $('tip').hidden=true;
  state.code=id;state.side=side;
  if(!activeParts().length||side==='both'&&!['R','L'].every(s=>scene.list.some(m=>m.key===id&&m.side===s)))state.side=scene.list.find(m=>m.key===id).side;
@@ -1818,8 +1477,8 @@ group('presets','layer',which=>{
  layerChange();press('presets','layer',which);
 });
 $('restoreLayers').onclick=()=>{state.layers=initialLayers();axes(false);layerChange()};
-function axes(value){dirtyPose=true;state.axes=value;$('axis').checked=$('joints').checked=value;queue()}
-for(const name of ['axis','joints'])$(name).onchange=()=>axes($(name).checked);
+function axes(value){dirtyPose=true;state.axes=value;$('axis').checked=value;queue()}
+$('axis').onchange=()=>axes($('axis').checked);
 function compass(){
  const {right,up}=camera(60,60,view);
  const names=['Л','Г','П'],colors=['#ff8b77','#7de3a1','#6dc5ff'];
@@ -1844,8 +1503,8 @@ function overlays(w,h,ratio,fast){
    ctx.fillStyle='#0d2735';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.4;ctx.stroke();
   }
  }
- drawBlades(ctx,p,ratio);
- if(!bladeFocus&&!fast&&w/ratio>475){
+
+ if(!fast&&w/ratio>475){
   const visible=frame.styles.map(style=>style.active);
   let sx=0,sy=0,n=0;
   for(let i=0;i<frame.id.length;i+=7)if(visible[frame.id[i]-1]){sx+=i%w;sy+=floor(i/w);n++}
@@ -1876,9 +1535,7 @@ function render(fast=false){
  if(canvas.width!==w||canvas.height!==h||!surface){
   canvas.width=w;canvas.height=h;surface=context.createImageData(w,h);
  }
- const appearance=bladeFocus?{...state,code:'Лопатка',side:'both',mode:'through',
-  layers:{skin:0,muscle:0,deep:0,cord:0,bone:1}}:state;
- frame=paint(surface.data,w,h,scene,view,appearance,fast);
+ frame=paint(surface.data,w,h,scene,view,state,fast);
  context.putImageData(surface,0,0);overlays(w,h,ratio,fast);
  $('factor').textContent=view.zoom.toFixed(1).replace('.',',')+'×';
  let message='';
@@ -1898,7 +1555,7 @@ function render(fast=false){
  $('budget').textContent='Сетки '+mib(mem)+' МиБ · буферы кадра '+mib(frame.bytes)+' МиБ';
 }
 function queue(fast=false){
- if(poseRunning)return;
+
  clearTimeout(timer);cancelAnimationFrame(raf);
  raf=requestAnimationFrame(()=>render(fast));
  if(fast)timer=setTimeout(()=>queue(false),145);
@@ -1964,8 +1621,7 @@ function finish(e){
  if(!pointers.delete(e.pointerId))return;
  if(!dragging&&e.type==='pointerup'){
   const m=hit(e.clientX,e.clientY);
-  if(bladeFocus&&m&&m.key==='Лопатка'){setEditSide(m.side)}
-  else if(m&&db.muscles[m.key]&&!bladeFocus)selectCode(m.key,m.side,false);
+  if(m&&db.muscles[m.key])selectCode(m.key,m.side,false);
   else showTip(e,m);
  }
  if(!pointers.size){dragging=false;queue()}
@@ -1998,11 +1654,11 @@ document.addEventListener('fullscreenchange',syncFull);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('wide')){viewer.classList.remove('wide');syncFull()}});
 function chooseSource(s){
  if(s==='bp'&&!external)return;
- stopPose(false);bladeCamera(false);
+
  source=s;dirtyPose=true;scene=s==='bp'?external:poseRig.scene;
- if(s==='local')computeScene();syncPosePanel();
+ if(s==='local')computeScene();
  state.layers=initialLayers();state.mode='all';axes(false);
- $('poseControls').hidden=s==='bp';$('staticNote').hidden=s==='local';
+$('staticNote').hidden=s==='local';
  $('source').textContent=s==='bp'?'BodyParts3D 4.0':'Учебная модель';
  press('models','model',source);syncLayers();fillChoices();describe();tab('muscles');reset();
  if(s==='bp'){view.yaw=direction[state.code];setRegion('body')}
@@ -2026,18 +1682,14 @@ $('zip').onchange=async e=>{
 };
 window.addEventListener('resize',()=>queue(true));
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>queue()).observe(canvas);
-initializePose();
+
 dirtyPose=true;computeScene();
 fillChoices();tab('muscles');syncLayers();reset();describe();
 const query=new URLSearchParams(location.search);
 if(names.includes(query.get('muscle')))selectCode(query.get('muscle'),query.get('side')==='L'?'L':'R',true);
 if(query.has('pose')){
- const index=Number(query.get('clip'));
- if(query.has('clip')&&Number.isInteger(index)&&poseClips[index])poseProject.index=index;
- const t=Number(query.get('t'));
- if(query.has('t')&&Number.isFinite(t))poseProject.t=clamp(t);
- setEditSide(query.get('side')==='L'?'L':'R');
- refreshKeys();tab('pose');setPoseMode(query.get('pose')==='manual'?'manual':'cycle');
+ query.set('mode','edit');query.set('tool','joint');query.delete('pose');
+ location.replace('swim.html?'+query);
 }
 
 </script>
