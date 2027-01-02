@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Плавание на спине · Атлас движения</title>
+<title>Координация · Атлас движения</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--page:#eff4f6;--paper:#fff;--ink:#132f41;--soft:#4d6676;--line:#dbe5e9;--detail:#edf5f6;--accent:#076f73;--tint:#d9f5f1;--warm:#b34127;--tint2:#ffede6;--main:#0e918b;--mid:#869ca7;--alt:#d55f43;--r:20px}
@@ -162,22 +162,98 @@ footer{font-size:13px;color:var(--soft);padding:24px 2px 37px}
 @media(max-width:385px){.camera select{max-width:36%}.tabs button{padding:7px 5px}.brand{font-size:14px}.brand svg{width:29px;height:29px}.steps button{font-size:11px}}
 @media print{body{background:white}.wrap{width:100%}.pool,.band{print-color-adjust:exact}.controls,.tools,.camera,nav button{display:none}.panel{break-inside:avoid}.card{position:static}.layout{display:block}.pool{min-height:320px}.chart{break-before:page}}
 @media(max-width:600px){.source-nav{display:none} nav a{margin-right:0}}
+
+/* Одно меню во всех автономных страницах. */
+.atlasBar{--navbg:#fff;--navink:#153342;--navaccent:#066d6b;--navline:#d7e5e8;--navhover:#e4f6f3;
+ background:var(--navbg);border-bottom:1px solid var(--navline);position:relative;z-index:6}
+.dark .atlasBar{--navbg:#102835;--navink:#e8f6fb;--navaccent:#6ce0d4;--navline:#264451;--navhover:#1b4248}
+.atlasNav,.atlasNav a,.atlasMenu summary,.atlasNav #atlasTheme{display:flex;align-items:center}
+.atlasNav{gap:clamp(16px,2.5vw,32px);margin:auto;width:min(94%,1376px);height:66px;min-height:0;
+ font:600 14px/1.25 system-ui,sans-serif;color:var(--navink);white-space:nowrap}
+.atlasNav a,.atlasMenu summary{color:inherit;text-decoration:none;font:inherit;min-height:42px;margin:0;letter-spacing:normal;gap:6px}
+.atlasNav a:hover,.atlasMenu summary:hover,.atlasNav a[aria-current=page]:not(.atlasHome){color:var(--navaccent);text-decoration:underline;text-underline-offset:6px}
+.atlasNav a.atlasHome{gap:10px;font-size:17px;font-weight:750;letter-spacing:-.035em;margin-right:auto}
+.atlasNav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.atlasNav .atlasHome svg{width:36px;height:36px}
+.atlasBack,.atlasBar:not([data-section=index]) .atlasName{display:none}
+.atlasBar:not([data-section=index]) .atlasBack{display:inline}
+.atlasMenu{position:relative;margin:0;padding:0;border:0;background:transparent;overflow:visible}
+.atlasMenu summary{list-style:none;cursor:pointer;user-select:none}
+.atlasMenu summary::-webkit-details-marker{display:none}
+.atlasMenu[open] summary svg{transform:rotate(180deg)}
+.atlasMenu>div{position:absolute;top:100%;right:0;padding:7px;width:244px;max-width:82vw;border:1px solid var(--navline);
+ background:var(--navbg);border-radius:16px;box-shadow:0 12px 40px #041e3433}
+.atlasMenu>div a{padding:0 12px;border-radius:10px;font-size:14px;min-height:44px}
+.atlasMenu>div a:hover,.atlasNav #atlasTheme:hover,.atlasNav #atlasTheme[aria-pressed=true]{background:var(--navhover)}
+.atlasNav #atlasTheme{justify-content:center;padding:0;background:transparent;border:1px solid var(--navline);color:inherit;
+ min-height:38px;height:38px;width:38px;cursor:pointer;border-radius:50%}
+.atlasBar[data-section=index] .atlasNav{max-width:1176px}
+.atlasBar[data-section=start]{border-radius:16px;border:1px solid var(--navline);margin-bottom:20px}
+@media(max-width:640px){
+ .atlasNav{height:56px;font-size:13px;gap:14px}
+ .atlasNav a.atlasHome{font-size:14px;gap:6px}
+ .atlasNav .atlasHome svg{width:30px;height:30px}
+ .atlasMenu summary{font-size:0;gap:0;width:32px;justify-content:center}
+ .atlasMenu summary svg{display:none}
+ .atlasMenu summary:before{content:"";width:19px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 -6px,0 6px}
+ .atlasNav #atlasTheme{width:34px;height:34px;min-height:34px}
+ .atlasBar[data-section=start]{margin-bottom:12px}
+ .atlasBar[data-section=index] .atlasNav>a:not(.atlasHome){display:none}
+}
+@media(max-width:365px){
+ .atlasNav{gap:9px;font-size:12px}
+ .atlasBar:not([data-section=index]) .atlasHome svg{display:none}
+}
+@media print{.atlasBar{display:none}}
 </style>
-<header>
-<nav class="wrap" aria-label="Страница">
-<div class="brand"><svg viewBox="0 0 24 24"><path d="M2 8q2.5-3 5 0t5 0 5 0 5 0M2 13q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0"/></svg>Атлас движения</div>
-<a href="analysis.html">Видео</a><a href="swim.html">Гребок 3D</a><a class="source-nav" href="#study">Источники</a>
-<button id="theme" aria-label="Сменить тему" title="Сменить тему">
-<svg id="sun" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg>
-<svg id="moon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M3 12H1m20 0h2M12 3V1m0 20v2M5 5 4 4m15 15 1 1M5 19l-1 1M19 5l1-1"/></svg></button>
-</nav></header>
+<div class="atlasBar" data-section="cycle">
+<nav class="atlasNav" aria-label="Основное меню">
+<a class="atlasHome" href="index.html">
+<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#066f70" stroke="none"/>
+<path d="M7 18l9-6 7-3M15 13l4 5" stroke="#fff" stroke-width="2.4"/><circle cx="24" cy="15" r="2.7" fill="#fff" stroke="none"/>
+<path d="M6 22q3-3 6 0t6 0 6 0 6 0M6 27q3-3 6 0t6 0 6 0 6 0" stroke="#7cf2de"/></svg>
+<span class="atlasName">Атлас движения</span><span class="atlasBack">Главная</span></a>
+<a href="swim.html">Гребок</a><a href="start.html">Старт</a>
+<details class="atlasMenu"><summary aria-label="Материалы"><span>Материалы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div>
+<a href="anatomy.html">Анатомический атлас</a>
+<a href="swim.html?mode=edit&amp;group=scapula&amp;t=0.615&amp;side=R">Движение лопатки</a>
+<a href="analysis.html#muscles">Активность мышц</a>
+<a href="cycle.html" aria-current="page">Координация</a>
+<a href="analysis.html">Разметка движения</a>
+<a href="cycle.html#study">Библиотека</a>
+</div></details>
+<button type="button" id="atlasTheme" title="Тёмная тема" aria-label="Тёмная тема" aria-pressed="false">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg></button>
+</nav></div>
+<script>
+(()=>{
+ const menu=document.querySelector('.atlasMenu'),theme=document.getElementById('atlasTheme');
+ document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}
+ });
+ if(theme.closest('[data-section="start"]')){theme.remove();return}
+ const apply=dark=>{
+  document.documentElement.classList.toggle('dark',dark);
+  theme.setAttribute('aria-pressed',String(dark));
+ };
+ try{apply(localStorage.getItem('atlas-dark')==='1')}catch{}
+ theme.onclick=()=>{
+  const dark=!document.documentElement.classList.contains('dark');
+  apply(dark);
+  try{localStorage.setItem('atlas-dark',dark?'1':'0')}catch{}
+ };
+})();
+</script>
+
 <main class="wrap">
 <div class="lead"><div>
-<div class="eyebrow">01 &nbsp; / &nbsp; Координация мышц</div>
-<h1>Плавание на спине</h1>
+<div class="eyebrow">Плавание на спине</div>
+<h1>Координация</h1>
 <p>Один цикл от входа правой кисти в воду до её следующего входа.</p>
 </div></div>
-<noscript>Для интерактивного разбора включите JavaScript. <a href="docs/research.md">Текст исследования</a></noscript>
+<noscript>Для интерактивного разбора включите JavaScript. <a href="#study">Методика и источники</a></noscript>
 <div class="layout">
 <section class="panel player" aria-label="Схема движения">
 <div class="pool">
@@ -262,7 +338,8 @@ footer{font-size:13px;color:var(--soft);padding:24px 2px 37px}
 <p><b>От бедра к стопе.</b> При движении вверх обратите внимание на подъём бедра и последующее разгибание колена. Тренеры выделяют сгибатели бедра и четырёхглавую мышцу, при движении вниз — ягодичные и заднюю группу бедра. Это описание техники из руководства USMS. Силу и направление передачи усилий по очередности движений определить нельзя.</p>
 </details>
 <section class="panel study" id="study">
-<h2>Методика и источники</h2>
+<h2>Библиотека</h2>
+<h3>Методика и источники</h3>
 <p>Средние длительности фаз для правой руки составили 29,3%, 30,4% и 40,3%. По этим долям разделена шкала. На границе фазы меняется объяснение, мышечная активность может меняться постепенно. Вторая синергия проявляется к концу подводной части и особенно выражена на проносе. Значения для отдельного спортсмена могут отличаться.</p>
 <p>Для подводного гребка здесь приняты две крупные фазы. В подробной видеоразметке различают вход и захват, подтягивание, отталкивание, задержку у бедра, подъём к выходу и пронос. События этих двух классификаций не всегда совпадают.</p>
 <ol>
@@ -271,10 +348,11 @@ footer{font-size:13px;color:var(--soft);padding:24px 2px 37px}
 <li><a href="https://www.jssm.org/hf.php?id=jssm-11-526.xml">Cortesi, Fantozzi, Gatta · Кинематика на разных дистанциях</a> — шесть фаз для видеоанализа.</li>
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7804020/">Gonjo и соавт. · Вращение тела</a> — измерения плечевого пояса и таза.</li>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/25556010/">Martens и соавт. · Обзор ЭМГ в плавании</a> — вариативность активности между пловцами.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4712143/">Seth и соавт. · Моделирование движения лопатки</a>. В атласе используется собственное упрощение. Положение лопатки ограничивают плоскости, построенные по поверхности рёбер.</li>
 <li>U.S. Masters Swimming · <a href="https://www.usms.org/fitness-and-training/guides/backstroke/pull">Гребок</a> и <a href="https://www.usms.org/fitness-and-training/guides/backstroke/kick">удар ногами</a> — тренерские ориентиры.</li>
 </ol>
 </section>
-<footer>Атлас движения &nbsp; / &nbsp; Исследовательская версия · 01 &nbsp; / &nbsp; На схеме обобщённая техника. Кадры конкретных заплывов не использовались.</footer>
+<footer>Атлас движения &nbsp; / &nbsp; Координация &nbsp; / &nbsp; На схеме обобщённая техника. Кадры конкретных заплывов не использовались.</footer>
 </main>
 <script id="model">
 'use strict';
@@ -677,7 +755,6 @@ $('next').onclick=()=>seek(phases[(current+1)%3].start);
 $('t').oninput=e=>seek(Number(e.target.value));
 $('t').onpointerdown=()=>togglePlay(false);
 Array.from($('steps').children).forEach((b,i)=>b.onclick=()=>seek(phases[i].start));
-$('theme').onclick=()=>document.documentElement.classList.toggle('dark');
 document.addEventListener('visibilitychange',()=>{if(document.hidden)togglePlay(false)});
 document.addEventListener('keydown',e=>{
   if(e.code==='Space'&&!e.repeat&&e.target===document.body){

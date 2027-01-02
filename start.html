@@ -173,9 +173,93 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px
  .playline{gap:9px}.scrub .row{gap:3px;flex-wrap:wrap}
  .transport{gap:4px}
 }
+
+/* Одно меню во всех автономных страницах. */
+.atlasBar{--navbg:#fff;--navink:#153342;--navaccent:#066d6b;--navline:#d7e5e8;--navhover:#e4f6f3;
+ background:var(--navbg);border-bottom:1px solid var(--navline);position:relative;z-index:6}
+.dark .atlasBar{--navbg:#102835;--navink:#e8f6fb;--navaccent:#6ce0d4;--navline:#264451;--navhover:#1b4248}
+.atlasNav,.atlasNav a,.atlasMenu summary,.atlasNav #atlasTheme{display:flex;align-items:center}
+.atlasNav{gap:clamp(16px,2.5vw,32px);margin:auto;width:min(94%,1376px);height:66px;min-height:0;
+ font:600 14px/1.25 system-ui,sans-serif;color:var(--navink);white-space:nowrap}
+.atlasNav a,.atlasMenu summary{color:inherit;text-decoration:none;font:inherit;min-height:42px;margin:0;letter-spacing:normal;gap:6px}
+.atlasNav a:hover,.atlasMenu summary:hover,.atlasNav a[aria-current=page]:not(.atlasHome){color:var(--navaccent);text-decoration:underline;text-underline-offset:6px}
+.atlasNav a.atlasHome{gap:10px;font-size:17px;font-weight:750;letter-spacing:-.035em;margin-right:auto}
+.atlasNav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.atlasNav .atlasHome svg{width:36px;height:36px}
+.atlasBack,.atlasBar:not([data-section=index]) .atlasName{display:none}
+.atlasBar:not([data-section=index]) .atlasBack{display:inline}
+.atlasMenu{position:relative;margin:0;padding:0;border:0;background:transparent;overflow:visible}
+.atlasMenu summary{list-style:none;cursor:pointer;user-select:none}
+.atlasMenu summary::-webkit-details-marker{display:none}
+.atlasMenu[open] summary svg{transform:rotate(180deg)}
+.atlasMenu>div{position:absolute;top:100%;right:0;padding:7px;width:244px;max-width:82vw;border:1px solid var(--navline);
+ background:var(--navbg);border-radius:16px;box-shadow:0 12px 40px #041e3433}
+.atlasMenu>div a{padding:0 12px;border-radius:10px;font-size:14px;min-height:44px}
+.atlasMenu>div a:hover,.atlasNav #atlasTheme:hover,.atlasNav #atlasTheme[aria-pressed=true]{background:var(--navhover)}
+.atlasNav #atlasTheme{justify-content:center;padding:0;background:transparent;border:1px solid var(--navline);color:inherit;
+ min-height:38px;height:38px;width:38px;cursor:pointer;border-radius:50%}
+.atlasBar[data-section=index] .atlasNav{max-width:1176px}
+.atlasBar[data-section=start]{border-radius:16px;border:1px solid var(--navline);margin-bottom:20px}
+@media(max-width:640px){
+ .atlasNav{height:56px;font-size:13px;gap:14px}
+ .atlasNav a.atlasHome{font-size:14px;gap:6px}
+ .atlasNav .atlasHome svg{width:30px;height:30px}
+ .atlasMenu summary{font-size:0;gap:0;width:32px;justify-content:center}
+ .atlasMenu summary svg{display:none}
+ .atlasMenu summary:before{content:"";width:19px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 -6px,0 6px}
+ .atlasNav #atlasTheme{width:34px;height:34px;min-height:34px}
+ .atlasBar[data-section=start]{margin-bottom:12px}
+ .atlasBar[data-section=index] .atlasNav>a:not(.atlasHome){display:none}
+}
+@media(max-width:365px){
+ .atlasNav{gap:9px;font-size:12px}
+ .atlasBar:not([data-section=index]) .atlasHome svg{display:none}
+}
+@media print{.atlasBar{display:none}}
 </style>
 </head>
 <body>
+<div class="atlasBar" data-section="start">
+<nav class="atlasNav" aria-label="Основное меню">
+<a class="atlasHome" href="index.html">
+<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#066f70" stroke="none"/>
+<path d="M7 18l9-6 7-3M15 13l4 5" stroke="#fff" stroke-width="2.4"/><circle cx="24" cy="15" r="2.7" fill="#fff" stroke="none"/>
+<path d="M6 22q3-3 6 0t6 0 6 0 6 0M6 27q3-3 6 0t6 0 6 0 6 0" stroke="#7cf2de"/></svg>
+<span class="atlasName">Атлас движения</span><span class="atlasBack">Главная</span></a>
+<a href="swim.html">Гребок</a><a href="start.html" aria-current="page">Старт</a>
+<details class="atlasMenu"><summary aria-label="Материалы"><span>Материалы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div>
+<a href="anatomy.html">Анатомический атлас</a>
+<a href="swim.html?mode=edit&amp;group=scapula&amp;t=0.615&amp;side=R">Движение лопатки</a>
+<a href="analysis.html#muscles">Активность мышц</a>
+<a href="cycle.html">Координация</a>
+<a href="analysis.html">Разметка движения</a>
+<a href="cycle.html#study">Библиотека</a>
+</div></details>
+<button type="button" id="atlasTheme" title="Тёмная тема" aria-label="Тёмная тема" aria-pressed="false">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg></button>
+</nav></div>
+<script>
+(()=>{
+ const menu=document.querySelector('.atlasMenu'),theme=document.getElementById('atlasTheme');
+ document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}
+ });
+ if(theme.closest('[data-section="start"]')){theme.remove();return}
+ const apply=dark=>{
+  document.documentElement.classList.toggle('dark',dark);
+  theme.setAttribute('aria-pressed',String(dark));
+ };
+ try{apply(localStorage.getItem('atlas-dark')==='1')}catch{}
+ theme.onclick=()=>{
+  const dark=!document.documentElement.classList.contains('dark');
+  apply(dark);
+  try{localStorage.setItem('atlas-dark',dark?'1':'0')}catch{}
+ };
+})();
+</script>
+
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.2 6.2M4 4v6h6"/></symbol>
   <symbol id="run-icon" viewBox="0 0 24 24"><path d="M6 4.5v15l13-7.5z" fill="currentColor"/></symbol>
@@ -187,7 +271,6 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px
 </svg>
 <header>
   <div class="heading">
-    <svg class="brand" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0c4556" stroke="none"/><g stroke-width="2.8"><path d="M9 26c7-1 12-13 26-11M16 23l7 2" stroke="#edfaf9"/><circle cx="32" cy="22" r="3.2" fill="#56e7d3" stroke="none"/><path d="M8 32q4-3 8 0t8 0t8 0t8 0" stroke="#56e7d3"/></g></svg>
     <div><div class="eyebrow">ПЛАВАНИЕ &nbsp; / &nbsp; 3D</div><h1>Старт на спине</h1></div>
   </div>
   <div class="status">Реконструкция по двум записям</div>

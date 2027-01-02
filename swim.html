@@ -415,7 +415,8 @@ body{background:linear-gradient(165deg,var(--soft),var(--bg) 40%)}
 #redoPose{font-size:18px;min-width:32px;padding:0 4px}
 #pointCount{font-size:12px;font-weight:600;color:var(--sub);margin-right:auto;font-variant-numeric:tabular-nums}
 #editNote{border-radius:9px;padding:7px 12px;font-size:13px;margin-bottom:9px;color:var(--teal);background:var(--tint)}
-#editNote.warn{color:var(--warn);background:var(--warnbg)}
+#editNote.warn,#contactHint{color:var(--warn);background:var(--warnbg)}
+#contactHint{border-radius:9px;padding:7px 12px;font-size:13px;margin-bottom:9px}
 body[data-work=edit] #strip,body[data-work=compare] #strip{display:none}
 body[data-work=edit] #caption{pointer-events:none}
 #planeInfo,#overlayInfo{pointer-events:none;position:absolute;color:#e0d5ff;border-radius:7px;background:#0e1b34cc;font-size:11px;line-height:1.35;padding:5px 9px}
@@ -515,16 +516,105 @@ body[data-work=edit] #caption{pointer-events:none}
 #compareRows span{line-height:1.28}
 #compareRows b{white-space:nowrap}
 #editPanel button.link[hidden]{display:none!important}
+/* На телефоне в альбомной ориентации ползунки прокручиваются рядом с моделью. */
+@media(orientation:landscape) and (min-width:668px) and (max-height:540px){
+ body[data-work=edit] .layout{grid-template-columns:minmax(0,1fr) clamp(278px,35vw,342px);gap:10px;align-items:start}
+ body[data-work=edit] #inspector{position:sticky;top:4px;max-height:calc(100dvh - 8px);overflow:auto;contain:none;padding:10px}
+ body[data-work=edit] #player:not(:fullscreen):not(.wide) .stage{height:clamp(225px,calc(100dvh - 105px),390px)}
+ .stage .toolbar,.stage .bottom{flex-wrap:wrap;gap:4px;padding-inline:6px;justify-content:center}
+ .stage .set button,.stage select,.stage .tools button{font-size:11px;min-height:28px;padding:4px}
+ .stage .tools .icon{width:28px}
+ .stage .bottom select{max-width:113px}
+ .controls .tools{gap:4px;flex-wrap:wrap}
+ #jointGroups button{font-size:11px}
+}
+
+/* Одно меню во всех автономных страницах. */
+.atlasBar{--navbg:#fff;--navink:#153342;--navaccent:#066d6b;--navline:#d7e5e8;--navhover:#e4f6f3;
+ background:var(--navbg);border-bottom:1px solid var(--navline);position:relative;z-index:6}
+.dark .atlasBar{--navbg:#102835;--navink:#e8f6fb;--navaccent:#6ce0d4;--navline:#264451;--navhover:#1b4248}
+.atlasNav,.atlasNav a,.atlasMenu summary,.atlasNav #atlasTheme{display:flex;align-items:center}
+.atlasNav{gap:clamp(16px,2.5vw,32px);margin:auto;width:min(94%,1376px);height:66px;min-height:0;
+ font:600 14px/1.25 system-ui,sans-serif;color:var(--navink);white-space:nowrap}
+.atlasNav a,.atlasMenu summary{color:inherit;text-decoration:none;font:inherit;min-height:42px;margin:0;letter-spacing:normal;gap:6px}
+.atlasNav a:hover,.atlasMenu summary:hover,.atlasNav a[aria-current=page]:not(.atlasHome){color:var(--navaccent);text-decoration:underline;text-underline-offset:6px}
+.atlasNav a.atlasHome{gap:10px;font-size:17px;font-weight:750;letter-spacing:-.035em;margin-right:auto}
+.atlasNav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.atlasNav .atlasHome svg{width:36px;height:36px}
+.atlasBack,.atlasBar:not([data-section=index]) .atlasName{display:none}
+.atlasBar:not([data-section=index]) .atlasBack{display:inline}
+.atlasMenu{position:relative;margin:0;padding:0;border:0;background:transparent;overflow:visible}
+.atlasMenu summary{list-style:none;cursor:pointer;user-select:none}
+.atlasMenu summary::-webkit-details-marker{display:none}
+.atlasMenu[open] summary svg{transform:rotate(180deg)}
+.atlasMenu>div{position:absolute;top:100%;right:0;padding:7px;width:244px;max-width:82vw;border:1px solid var(--navline);
+ background:var(--navbg);border-radius:16px;box-shadow:0 12px 40px #041e3433}
+.atlasMenu>div a{padding:0 12px;border-radius:10px;font-size:14px;min-height:44px}
+.atlasMenu>div a:hover,.atlasNav #atlasTheme:hover,.atlasNav #atlasTheme[aria-pressed=true]{background:var(--navhover)}
+.atlasNav #atlasTheme{justify-content:center;padding:0;background:transparent;border:1px solid var(--navline);color:inherit;
+ min-height:38px;height:38px;width:38px;cursor:pointer;border-radius:50%}
+.atlasBar[data-section=index] .atlasNav{max-width:1176px}
+.atlasBar[data-section=start]{border-radius:16px;border:1px solid var(--navline);margin-bottom:20px}
+@media(max-width:640px){
+ .atlasNav{height:56px;font-size:13px;gap:14px}
+ .atlasNav a.atlasHome{font-size:14px;gap:6px}
+ .atlasNav .atlasHome svg{width:30px;height:30px}
+ .atlasMenu summary{font-size:0;gap:0;width:32px;justify-content:center}
+ .atlasMenu summary svg{display:none}
+ .atlasMenu summary:before{content:"";width:19px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 -6px,0 6px}
+ .atlasNav #atlasTheme{width:34px;height:34px;min-height:34px}
+ .atlasBar[data-section=start]{margin-bottom:12px}
+ .atlasBar[data-section=index] .atlasNav>a:not(.atlasHome){display:none}
+}
+@media(max-width:365px){
+ .atlasNav{gap:9px;font-size:12px}
+ .atlasBar:not([data-section=index]) .atlasHome svg{display:none}
+}
+@media print{.atlasBar{display:none}}
 </style>
 </head>
 <body>
-<header>
-<nav class="wrap">
-<a href="swim.html" class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="18" cy="7.5" r="2" fill="currentColor"/><path d="M3 9l7-5 5 4-6 6M3 15q3-3 6 0t6 0 6 0 5 0M3 21q3-3 6 0t6 0 6 0 5 0"/></svg>Атлас движения</a>
-<a href="anatomy.html">Анатомия</a><a href="analysis.html">Разметка</a>
-<button id="theme" class="icon" title="Сменить тему" aria-label="Сменить тему"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg></button>
-</nav>
-</header>
+<div class="atlasBar" data-section="swim">
+<nav class="atlasNav" aria-label="Основное меню">
+<a class="atlasHome" href="index.html">
+<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#066f70" stroke="none"/>
+<path d="M7 18l9-6 7-3M15 13l4 5" stroke="#fff" stroke-width="2.4"/><circle cx="24" cy="15" r="2.7" fill="#fff" stroke="none"/>
+<path d="M6 22q3-3 6 0t6 0 6 0 6 0M6 27q3-3 6 0t6 0 6 0 6 0" stroke="#7cf2de"/></svg>
+<span class="atlasName">Атлас движения</span><span class="atlasBack">Главная</span></a>
+<a href="swim.html" aria-current="page">Гребок</a><a href="start.html">Старт</a>
+<details class="atlasMenu"><summary aria-label="Материалы"><span>Материалы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div>
+<a href="anatomy.html">Анатомический атлас</a>
+<a href="swim.html?mode=edit&amp;group=scapula&amp;t=0.615&amp;side=R">Движение лопатки</a>
+<a href="analysis.html#muscles">Активность мышц</a>
+<a href="cycle.html">Координация</a>
+<a href="analysis.html">Разметка движения</a>
+<a href="cycle.html#study">Библиотека</a>
+</div></details>
+<button type="button" id="atlasTheme" title="Тёмная тема" aria-label="Тёмная тема" aria-pressed="false">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg></button>
+</nav></div>
+<script>
+(()=>{
+ const menu=document.querySelector('.atlasMenu'),theme=document.getElementById('atlasTheme');
+ document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}
+ });
+ if(theme.closest('[data-section="start"]')){theme.remove();return}
+ const apply=dark=>{
+  document.documentElement.classList.toggle('dark',dark);
+  theme.setAttribute('aria-pressed',String(dark));
+ };
+ try{apply(localStorage.getItem('atlas-dark')==='1')}catch{}
+ theme.onclick=()=>{
+  const dark=!document.documentElement.classList.contains('dark');
+  apply(dark);
+  try{localStorage.setItem('atlas-dark',dark?'1':'0')}catch{}
+ };
+})();
+</script>
+
 <main class="wrap">
 <div class="intro row">
 <div><div class="kicker">Техника плавания &nbsp; / &nbsp; 3D</div><h1>Гребок на спине</h1></div>
@@ -596,6 +686,7 @@ body[data-work=edit] #caption{pointer-events:none}
 <input id="loadProject" type="file" accept=".json,application/json" hidden>
 </div>
 <div id="editNote" role="status" hidden></div>
+<div id="contactHint" role="status" hidden></div>
 <div id="strip" hidden>
 <div class="row"><button id="stripMuscle" class="link"></button><span id="stripStatus"></span><a href="#chart">Шкала ↓</a></div>
 <div id="stripBands"></div>
@@ -763,14 +854,14 @@ body[data-work=edit] #caption{pointer-events:none}
 <div class="notes">
 <details class="panel"><summary>Как управлять моделью</summary>
 <p>В «Редактировании» поставьте гребок на паузу. Перетащите кольцо кисти или выберите «Углы». «Анализ» и «Сравнение» сохраняют выбранное время и ракурс. Правки сохраняйте в JSON.</p>
-<p>Плоскость проходит вертикально через середину дорожки. Сетка имеет шаг 10 см. Пределы модели приближённые и действуют при редактировании и воспроизведении.</p>
+<p>Плоскость проходит вертикально через середину дорожки. Сетка имеет шаг 10 см. Движение лопатки ограничено поверхностью рёбер. Диапазоны ползунков подобраны для этой учебной модели.</p>
 <p>Во вкладке «Цепи» нажмите на звено, чтобы разобрать его на текущем кадре. Выберите мышцу под пояснением. Кнопка «К цепи» вернёт тот же ракурс и время.</p>
 <p>Пробел запускает и останавливает просмотр. Стрелки ← и → меняют время на 1% цикла. С Shift они переходят по исходным кадрам. Home и End открывают границы цикла. Номер со знаком ≈ указывает ближайший кадр. Нажмите на номер для точного перехода.</p>
 <p>Цифры под ползунком открывают опорные кадры. В разделе «Участок А–Б» укажите начало и конец на паузе. Кнопка с двумя стрелками отвечает за повтор. Изогнутая стрелка слева от −1% меняет направление. Стрелки на теле всегда показывают движение при прямом ходе.</p>
 <p>Вращайте модель мышью или пальцем. Для сдвига удерживайте Shift или включите кнопку с четырьмя стрелками. Колесо и два пальца меняют масштаб у выбранной точки. Клавиши 1–5 меняют ракурс, 0 сбрасывает камеру. «За выбором» удерживает мышцу или звено в центре.</p>
 <p>«Запомнить вид» сохраняет одну позицию с настройками до перезагрузки страницы. Кнопка с двумя прямоугольниками закрепляет исходный кадр на модели. На полном экране клавиша H (Р) скрывает и возвращает панели.</p>
 <p>Выберите «Мышцы» над моделью и нажмите на мышцу, чтобы следить за ней. Кнопка «По фазе» вернёт автоматическую подсветку. Траектории показаны относительно неподвижной системы модели без продвижения по бассейну.</p>
-<a href="motion/check.html" target="_blank" rel="noopener">Открыть проверки модели и управления ↗</a>
+<a href="check.html" target="_blank" rel="noopener">Открыть проверки модели и управления ↗</a>
 </details>
 <details class="panel"><summary>Что известно по видео</summary>
 <p>Ориентиры взяты из двух отдельных отрезков первой записи. Первое видимое вытяжение руки заменяет скрытое брызгами касание. Участки под водой и над ней построены по опорным позам. Выход кисти около 65% и ритм ног заданы для демонстрации.</p>
@@ -782,7 +873,7 @@ body[data-work=edit] #caption{pointer-events:none}
 <p>Тренерские объяснения основаны на руководствах USMS о <a href="https://www.usms.org/fitness-and-training/guides/backstroke/pull" target="_blank" rel="noreferrer">гребке</a> и <a href="https://www.usms.org/fitness-and-training/guides/backstroke/kick" target="_blank" rel="noreferrer">движении ног</a>. <a href="cycle.html">Открыть исходную хронограмму ↗</a></p>
 </details>
 </div>
-<footer>Атлас движения &nbsp; / &nbsp; 08 &nbsp; · &nbsp; Учебная модель плавания на спине</footer>
+<footer>Атлас движения &nbsp; / &nbsp; 09 &nbsp; · &nbsp; Учебная модель плавания на спине</footer>
 </main>
 <script>
 'use strict';
@@ -923,20 +1014,7 @@ function anatomy(pose,bindMesh=null){
   oval(K,'Очки','h',3.5,74,8.75,3.1,2.25,1.74);
   oval(K,'Линзы','h',3.48,74.1,9.3,2.65,1.72,1.5);
   K('Очки',[[5.4,74,8,.58,.54,'h'],[7.7,74,5,.5,.6,'h'],[8.5,74,-.5,.54,.5,'h'],[7,74,-6,.52,.45,'h'],[0,74,-10.9,.5,.54,'h']],Y,8);
-  // Рёбра со спинной дугой и отдельной передней хрящевой частью
-  for(let j=0;j<12;j++){
-   const w=[7,10,12,13.4,14,14.6,15,15,14.5,13.7,12.5,11.2][j],y=54-j*2.29,h=j<3?6+j:8.5,drop=3+j*.46;
-   const curve=[];
-   for(let i=0;i<=12;i++){
-    let f=i/12*(j<8?1:j===8?.94:j===9?.88:j===10?.66:.56),a=f*Math.PI;
-    curve.push([1+w*sin(a),y-drop*f-1.3*sin(a),-.7-h*cos(a)+1.9*(1-f)**8+(j<7?1.3:0)*f,.70,.43]);
-   }
-   B('Рёбра',curve,Y,7,1);
-  }
-  B('Ключица',[[1,54,6.6,1,.8],[6,54,6.9,.85,.8],[12,55,4,.71,.87],[16,56,.3,1.1,1.1,'b'],[18,56,-1,1.1,.8,'b']],Y);
-  B('Лопатка',[[11,55,-7,2,.4,'b'],[11.8,53,-7,5.7,.6,'b'],[12,49,-7.4,6,.65,'b'],[11,45,-8.4,4.3,.52,'b'],[9.2,39,-9,.5,.3,'b']],[1,0,.40],16);
-  B('Лопатка',[[6,50,-10,.68,.54,'b'],[11,51,-9,1,.75,'b'],[17,54,-5,1.2,1.1,'b'],[19,55,-1,1.2,1.1,'b']],Y);
-  B('Лопатка',[[13,50,-7,2.5,1.4,'b'],[16.6,51,-1.7,2.5,1.7,'b'],[16,53,2,1,.94,'b']],Y);
+  thoracicBones(B);
   oval(B,'Плечевая кость','u',...shoulder,2.6,2.7,2.6);
   B('Плечевая кость',[[18,53,0,2,2,'u'],[19.5,50,0,2.5,2.3,'u'],[20.2,45,0,1.42,1.45,'u'],[21.1,34,0,1.2,1.25,'u'],[22,25,0,1.6,1.3,'u'],[22.4,22,0,3.1,1.75,'u'],[22.5,20,.3,2.65,1.76,'u']]);
   for(let i of [-1,1]){
@@ -1048,6 +1126,24 @@ function anatomy(pose,bindMesh=null){
   K('Контур',[[9,-15,0,8.86,9.72,'q'],[9.3,-22,.2,8.31,9,'q'],[9.61,-30,.3,7.21,7.82,'q'],[10,-39,.56,5.29,5.76,'q'],[10,-43,.19,4.99,5.18,'d'],[10,-48,-.5,5.27,5.73,'d'],[10,-55,-1.47,6.12,6.32,'d'],[10,-62,-1.51,5.46,5.37,'d'],[10,-73,-1.4,3.41,3.91,'d'],[10,-82,-1.4,3.35,3.67,'d'],[10,-85,-1,2.94,3.34,'d']]);
  }
  return {list,joints};
+}
+
+// Одинаковые сечения для отрисовки и для расчёта опоры лопатки.
+function thoracicBones(B){
+  // Рёбра со спинной дугой и отдельной передней хрящевой частью
+  for(let j=0;j<12;j++){
+   const w=[7,10,12,13.4,14,14.6,15,15,14.5,13.7,12.5,11.2][j],y=54-j*2.29,h=j<3?6+j:8.5,drop=3+j*.46;
+   const curve=[];
+   for(let i=0;i<=12;i++){
+    let f=i/12*(j<8?1:j===8?.94:j===9?.88:j===10?.66:.56),a=f*Math.PI;
+    curve.push([1+w*sin(a),y-drop*f-1.3*sin(a),-.7-h*cos(a)+1.9*(1-f)**8+(j<7?1.3:0)*f,.70,.43]);
+   }
+   B('Рёбра',curve,Y,7,1);
+  }
+  B('Ключица',[[1,54,6.6,1,.8],[6,54,6.9,.85,.8],[12,55,4,.71,.87],[16,56,.3,1.1,1.1,'b'],[18,56,-1,1.1,.8,'b']],Y);
+  B('Лопатка',[[11,55,-7,2,.4,'b'],[11.8,53,-7,5.7,.6,'b'],[12,49,-7.4,6,.65,'b'],[11,45,-8.4,4.3,.52,'b'],[9.2,39,-9,.5,.3,'b']],[1,0,.40],16);
+  B('Лопатка',[[6,50,-10,.68,.54,'b'],[11,51,-9,1,.75,'b'],[17,54,-5,1.2,1.1,'b'],[19,55,-1,1.2,1.1,'b']],Y);
+  B('Лопатка',[[13,50,-7,2.5,1.4,'b'],[16.6,51,-1.7,2.5,1.7,'b'],[16,53,2,1,.94,'b']],Y);
 }
 
 // Ортографическая камера и буфер глубины. Только Canvas 2D, внешние модули не нужны.
@@ -1260,10 +1356,9 @@ function strokePose(t,offset){
   const q=wrap(p-(side==='L'?offset:0)),k=kickPhase(p,side);
   const [angle,away,bend,plane,turn,flex,blade]=evaluate(stroke,q,360);
   const [lift,kneeBend,point]=evaluate(kickKeys,k);
-  // Пример согласованного движения плечевого пояса. Эти кривые не измерены на видео.
-  const ratio=blade/36,phase=cycleAngle*q;
+  const girdle=glidePose(blade);
   return {q,k,arc:angle+7,away,bend,plane,turn,flex,blade,lift,kneeBend,point,
-   tilt:5*ratio,spin:-4*ratio+2*sin(phase),elevation:3.6*ratio,reach:-2.8*ratio+.5*sin(phase)};
+   ...girdle};
  }
  return {p,chest,pelvis,incline:3.15,height:-10+.36*sin(2*cycleAngle*(p-.07)),R:angles('R'),L:angles('L')};
 }
@@ -1289,7 +1384,7 @@ function solveStroke(params,pointsOnly=false){
  const body=(v,twist)=>add(rx(ry(v,twist*deg),incline*deg),[0,0,height]);
  const core=pointsOnly?null:{c:transform(v=>body(v,chest)),p:transform(v=>body(v,pelvis)),h:transform(v=>body(v,0))};
  function limb(side){
-  const s=side==='R'?-1:1,settings=params[side];
+  const s=side==='R'?-1:1,settings=fitScapula(params[side]);
   const {arc,away,bend,plane,turn,flex,lift,kneeBend,point}=settings,angle=arc-7;
   const {scapula,clavicle}=scapularFrame(settings);
   const toChest=fn=>v=>body(mirror(fn(mirror(v,s)),s),chest);
@@ -1310,7 +1405,7 @@ function solveStroke(params,pointsOnly=false){
   const foot=v=>shin(add(ankle,rx(sub(v,ankle),point*deg)));
   const pts={shoulder:start,elbow:mirror(e,s),wrist:mirror(w,s),
    hand:mirror(add(w,scale(hand,length3(sub(palmRef,wrist)))),s),
-   blade:scap(mirror([9.2,39,-9],s)),hip:leg(hip),knee:shin(knee),ankle:foot(ankle),toe:foot(toeRef)};
+   blade:scap(mirror(bladeTip,s)),hip:leg(hip),knee:shin(knee),ankle:foot(ankle),toe:foot(toeRef)};
   if(pointsOnly)return {...settings,pts,angle};
   const upper=attach(shoulder,root,sub(elbow,shoulder),Z,u,v);
   const lower=attach(elbow,e,sub(wrist,elbow),Z,fore,palm);
@@ -1326,6 +1421,112 @@ function sampleStroke(t,offset){
  return solveStroke(strokePose(t,offset));
 }
 
+// Координаты в сантиметрах в системе грудной клетки. Размеры и углы ниже
+// подобраны для геометрии атласа, они не описывают норму для конкретного человека.
+const bladeGap=.30,bladeTip=[9.2,39,-9];
+function glidePose(blade){
+ const high=max(0,(blade-25)/27)**2;
+ return {blade,elevation:min(6,.101*blade+.84*high),reach:max(-5,-.085*blade-.26-1.2*high),
+  tilt:.65+.074*blade+1.1*high,spin:1+.04*blade+9*high};
+}
+// Подбираем разворот вокруг рёбер при скольжении. Сначала сохраняем
+// запрошенное скольжение в опорной позе, насколько позволяет её геометрия.
+function slideReference(blade,reach){
+ const ref=glidePose(blade),raised=smooth01((blade-10)/35);
+ const lo=max(-5,-1.6-.1*blade);
+ const hi=1.7-3.4*smooth01((blade+2)/33)-.35*max(0,blade-47);
+ const delta=clamp(reach,lo,hi)-ref.reach;
+ ref.reach+=delta;
+ ref.spin=clamp(ref.spin+(3.7-2.4*raised)*delta,-18-.1*blade,19-.1*blade);
+ ref.tilt-=(.1+.29*raised)*delta;
+ return ref;
+}
+// Выпуклая опора задаётся касательными к рёбрам. Для каждой части лопатки
+// проверяется вся сетка, включая толщину, концы и треугольники между кольцами.
+// Нормали справа и слева совпадают после отражения в локальных координатах.
+function buildThorax(){
+ const list=[];
+ thoracicBones((key,path,axis=X,n=10,d=2)=>loft(list,p=>p,'L',key,'bone',path,axis,n,d));
+ const clouds=name=>list.filter(m=>m.key===name).map(m=>m.points);
+ const ribs=clouds('Рёбра'),parts=clouds('Лопатка');
+ function tangent(azimuth,slope){
+  const n=unit([sin(azimuth*deg),Math.tan(slope*deg),-cos(azimuth*deg)]);
+  let support=-Infinity;
+  for(const v of ribs)for(let i=0;i<v.length;i+=8)
+   support=max(support,n[0]*v[i]+n[1]*v[i+1]+n[2]*v[i+2]);
+  return [...n,support];
+ }
+ // Направления опор для тела лопатки, ости с акромионом и суставной части.
+ const table=[
+  [-10,24,6,32,30,60,35],
+  [0,24,5,28,28,56,30],
+  [12,29,5,24,23,56,30],
+  [24,36,6,24,15,56,30],
+  [36,37,7,24,15,60,35],
+  [44,44,12,28,15,64,35],
+  [52,49,17,32,16,68,35]
+ ].map(([angle,...v])=>({angle,planes:parts.map((_,i)=>tangent(v[2*i],v[2*i+1]))}));
+ // Выпуклая комбинация двух неравенств остаётся опорной для всех рёбер.
+ function at(angle){
+  let i=1;
+  while(i<table.length-1&&angle>table[i].angle)i++;
+  const a=table[i-1],b=table[i],t=clamp((angle-a.angle)/(b.angle-a.angle));
+  return a.planes.map((p,j)=>p.map((x,k)=>lerp(x,b.planes[j][k],t)));
+ }
+ return {parts,at,tipPlanes:[0,15,30,45,60,75,90].map(x=>tangent(x,0))};
+}
+let thorax;
+function bladeContact(a,planes){
+ thorax??=buildThorax();
+ const {scapula}=scapularFrame(a);
+ const m=transform(scapula),limits=planes||thorax.at(a.blade);
+ let gap=Infinity,medial=Infinity,plate;
+ for(let j=0;j<thorax.parts.length;j++){
+  const [x,y,z,h]=limits[j],v=thorax.parts[j];
+  const A=x*m[0]+y*m[4]+z*m[8],B=x*m[1]+y*m[5]+z*m[9],C=x*m[2]+y*m[6]+z*m[10];
+  const D=x*m[3]+y*m[7]+z*m[11]-h;
+  let d=Infinity;
+  for(let i=0;i<v.length;i+=8){
+   d=min(d,v[i]*A+v[i+1]*B+v[i+2]*C+D);
+   medial=min(medial,v[i]*m[0]+v[i+1]*m[1]+v[i+2]*m[2]+m[3]);
+  }
+  if(!j)plate=d;
+  gap=min(gap,d);
+ }
+ const tip=scapula(bladeTip);
+ let edge=-Infinity;
+ for(const n of thorax.tipPlanes)edge=max(edge,dot(tip,n)-n[3]);
+ // Ограничиваем и обратный ход, чтобы нижний угол не отходил далеко от спины.
+ const margin=min(gap-bladeGap,medial-4.2,1.85-plate,3.95-edge);
+ return {gap,medial,plate,edge,margin};
+}
+function fitScapula(a){
+ const blade=clamp(a.blade,-10,52),neutral=glidePose(blade);
+ // Для кривых образца огибающая проверяется на всём диапазоне в verifyContact.
+ if(blade===a.blade&&a.spin===neutral.spin&&a.tilt===neutral.tilt&&
+    a.reach===neutral.reach&&a.elevation===neutral.elevation)return a;
+ thorax??=buildThorax();
+ const planes=thorax.at(blade);
+ const goal=blade===a.blade?a:{...a,blade,contactLimited:true};
+ if(bladeContact(goal,planes).margin>=0)return goal;
+ // Ищем достижимую долю поправки от согласованной позы при том же подъёме.
+ // Не зависит от порядка перемотки. Кость целиком остаётся жёсткой.
+ const slide=slideReference(blade,a.reach);
+ const ref=bladeContact(slide,planes).margin>=0?slide:neutral;
+ const p={...goal,contactLimited:true};
+ function set(t){
+  p.spin=lerp(ref.spin,a.spin,t);p.tilt=lerp(ref.tilt,a.tilt,t);
+  p.elevation=lerp(ref.elevation,a.elevation,t);p.reach=lerp(ref.reach,a.reach,t);
+ }
+ let lo=0,hi=1;
+ for(let i=0;i<16;i++){
+  const t=(lo+hi)/2;set(t);
+  if(bladeContact(p,planes).margin>=0)lo=t;else hi=t;
+ }
+ set(lo);
+ return p;
+}
+
 // Привязка колец к локальным системам выполняется один раз.
 // При перемотке вершины всегда вычисляются из исходной сетки.
 function swimmerRig(){
@@ -1336,6 +1537,8 @@ function swimmerRig(){
   function segment(i){
    const v=path[i], y=v[1];
    if(m.key==='Ключица')return 'cl';
+   // Вся поверхность рёбер должна оставаться в системе опорных плоскостей.
+   if(m.key==='Рёбра'||m.key==='Грудина')return 'c';
    let key=v[5]||'t';
    if(armShell&&key==='b')key='u';
    if(key==='f'&&y<=-4.5&&!armShell)key='w';
@@ -1348,7 +1551,7 @@ function swimmerRig(){
    let first=segment(a),second=segment(b),w=t;
    if(first==='t'&&second==='t'){
     if(y>55){first='c';second='h';w=smooth01((y-55)/11)}
-    else{first='p';second='c';w=smooth01((y-6)/32)}
+    else{first='p';second='c';w=smooth01((y-6)/21)}
    }
    if(first==='t')first=path[a][1]<22?'p':'c';
    if(second==='t')second=path[b][1]<22?'p':'c';
@@ -1821,10 +2024,10 @@ function syncTracks(frame){
 }
 
 // Для обычных ракурсов габариты берутся по всему циклу. Слежение включается явно.
-const rig=swimmerRig(), raster=rasterizer(), samples=120;
+const rig=swimmerRig(), raster=rasterizer(), samples=180;
 const cameras={back:[180,0],oblique:[-77,9],side:[-90,0],top:[0,0],below:[-161,-6],end:[-90,89.8]};
 let view={pan:[0,0],base:[0,12,4],center:[0,12,4],yaw:-77,pitch:9,roll:-90,zoom:1,span:[250,161]};
-let reference=[],bounds=[],fit='full',preset='oblique',surface=null,painted=null;
+let reference=[],baseline=[],baseClip=null,bounds=[],fit='full',preset='oblique',surface=null,painted=null;
 const colors={R:'#44f4e1',L:'#ffbe61'};
 // Размер области вокруг мышцы определяем один раз по исходной сетке. При движении
 // меняется только центр. Таким образом сгибание руки не меняет масштаб камеры.
@@ -1841,7 +2044,10 @@ for(const side of sides)for(const id of Object.keys(db.muscles)){
  if(meshes.length)targetMeshes.set(side+id,{meshes,span:max(42,boundsOfMeshes(meshes).size*1.54)});
 }
 function prepareCycle(){
- reference=Array.from({length:samples},(_,i)=>ownPoints(i/samples));
+ if(baseClip!==clip){
+  baseline=Array.from({length:samples},(_,i)=>basePoints(i/samples));baseClip=clip;
+ }
+ reference=userPlan().tracks.size?Array.from({length:samples},(_,i)=>ownPoints(i/samples)):baseline;
  bounds=[];
  for(const frame of reference)for(const s of ['R','L']){
   for(const [k,v] of Object.entries(frame[s].pts))bounds.push([v,['knee','ankle','toe'].includes(k)?'legs':'arms']);
@@ -2011,14 +2217,14 @@ function drawAids(ctx,c,frame){
   const key=controls.trace;
   const trail=reference.map(f=>f[s].pts[key]);
   if(useBase()||overlayOn()){
-   const other=Array.from({length:samples},(_,i)=>basePoints(i/samples)[s].pts[key]);
+   const other=baseline.map(f=>f[s].pts[key]);
    if(useBase())trail.splice(0,trail.length,...other);
    else poly(ctx,c,[...other,other[0]],'#ffbf72c9',1.8,[6,5]);
   }
   poly(ctx,c,[...trail,trail[0]],ink+'9c',1.35,[3,5]);
   const j=floor(sample.p*samples);
   const line=[];
-  for(let i=16;i>=0;i--)line.push(trail[(j-i+samples)%samples]);
+  for(let i=24;i>=0;i--)line.push(trail[(j-i+samples)%samples]);
   poly(ctx,c,[...line,pt[key]],ink,2.6);
   pointDot(ctx,c,pt[key],4,ink,'#053348');
  }
@@ -2372,7 +2578,7 @@ function verifyInterface(){
   test(state()===expected,'Восстановление вида');
   test(pixels.length===surface.data.length&&pixels.every((v,i)=>surface.data[i]===v),'Совпадение изображения модели');
   verifySharedScene(test);
-  notice.textContent='Проверка пройдена. Правка кисти сохранилась в трёх режимах, возврат и JSON работают. Смен ракурса — '+camerasChecked+
+  notice.textContent='Проверка пройдена. Правка кисти сохранилась в трёх режимах. Проверены лопатка на 61,5%, отмена и загрузка JSON. Смен ракурса — '+camerasChecked+
     ', переходов между вкладками — '+tabsChecked+', возвратов к кадру — '+stepsChecked+
     '. Изображение после возврата к закладке совпало.';
  }catch(error){
@@ -2387,7 +2593,7 @@ function verifyInterface(){
 // Диагностика работает в отдельном сеансе ?check=1. Она не записывает проект в браузер.
 function verifySharedScene(test){
  const before=actionRecord(),undo=studio.undo.slice(),redo=studio.redo.slice();
- const mode=studio.page,display=studio.display,tool=studio.tool;
+ const mode=studio.page,display=studio.display,tool=studio.tool,group=studio.group;
  try{
   setWorkspace('edit');chooseTool('hand');sideUpdate('R');seek(.41);render(true);
   const first=palmCenter(ownSample(position).R),target=add(first,[2,2,-3]);
@@ -2405,9 +2611,24 @@ function verifySharedScene(test){
   test(JSON.stringify(read.plans.map(p=>p.keys))===JSON.stringify(exportSequence().keys),'Сохранение проекта');
   navigateHistory(studio.undo,studio.redo);test(normTo(first)<.0001,'Отмена позы');
   navigateHistory(studio.redo,studio.undo);test(normTo(target)<.12,'Повтор позы');
+  chooseTool('joint');chooseGroup('scapula');seek(.615);$('scapView').click();
+  sliderEdit('tilt',15);finishEdit();render(true);
+  test($('editNote').textContent===contactNotice,'Нет подсказки о контакте');
+  for(const reach of [-2.3,.1,2.8]){
+   sliderEdit('reach',reach);finishEdit();render(true);
+   const actual=ownSample(position).R;
+   test(bladeContact(actual).margin>=-1e-7,'Лопатка зашла за рёбра');
+   for(const k of jointSets.scapula){
+    test(abs(Number(sliders3D[k].slider.value)-actual[k])<.101,'Ползунок '+k);
+    test(abs(currentEdits()['R.'+k]-actual[k])<1e-6,'Значение ключа '+k);
+   }
+  }
+  const restored=importSequence(JSON.stringify(exportSequence()));
+  const checked=sampleOnPlan(position,restored.plans[clipNo()]);
+  test(length3(sub(checked.R.pts.blade,ownSample(position).R.pts.blade))<1e-6,'Лопатка после загрузки');
  }finally{
   studio.undo=undo;studio.redo=redo;studio.display=display;
-  restoreSequence(before);chooseTool(tool);setWorkspace(mode);
+  restoreSequence(before);chooseTool(tool);chooseGroup(group);setWorkspace(mode);
  }
  function normTo(v){return length3(sub(palmCenter(mainSample(position).R),v))}
 }
@@ -2520,7 +2741,7 @@ function jointBounds(base,p,s,k){
   case 'away':return [1,65]; // Исключает вырождение осей при отведении на 90°.
   case 'blade':{
    const lift=.5+.5*cos((a.arc-7)*deg)*cos(a.away*deg);
-   return [-10+27*lift,26+33*lift];
+   return [-10+27*lift,min(52,26+33*lift)];
   }
   case 'spin':return [-18-.1*a.blade,19-.1*a.blade];
   case 'tilt':return [-14+.18*a.blade,min(25,16+.18*a.blade)];
@@ -2545,6 +2766,7 @@ function boundedAngles(base,candidate){
   const a=poseRoot(p,s),r=poseRoot(base,s);
   const [lo,hi]=jointBounds(base,p,s,k);
   a[k]=k==='arc'?wrapDeg(r.arc+clamp(turnDelta(a.arc-r.arc),-42,42)):clamp(a[k],lo,hi);
+  if(k==='reach')p[s]=fitScapula(a);
  }
  return p;
 }
@@ -2590,6 +2812,7 @@ function angleSeries(base,plan,stopBefore=null){
   const mid=clamp(root[k],lo,hi),knots=plan.tracks.get(id);
   const value=knots?channelValue(knots,pose.p,mid,lo,hi):mid;
   root[k]=k==='arc'?wrapDeg(value):value;
+  if(k==='reach')pose[s]=fitScapula(root);
  }
  return pose;
 }
@@ -2771,6 +2994,7 @@ const editTick=()=>stampOf(position);
 const tickTime=tick=>poseClocks[clipNo()].scrub(tick/100);
 const timeFromTick=n=>fmt(n/100,2)+'%';
 const currentEdits=()=>userPlan().keys[editTick()];
+const contactNotice='Достигнуто анатомическое ограничение. Положение лопатки согласовано с грудной клеткой.';
 function actionRecord(){
  return {plans:studio.plans.slice(),index:clipNo(),t:position,side:controls.side};
 }
@@ -2821,11 +3045,21 @@ function recordChange(values){
    const value=weight===1?x:v+weight*arcDiff(k,x,v);
    point[id]=k==='arc'?wrapDeg(value):value;
   }
-  const plan=makeSequence({...old,[g.tick]:point},clipNo());
-  return {plan,reason:sequenceConflict(plan)};
+  let plan=makeSequence({...old,[g.tick]:point},clipNo());
+  const pose=poseOnPlan(tickTime(g.tick),plan);
+  let adjusted=false;
+  for(const s of sides){
+   if(!pose[s].contactLimited||!Object.keys(values).some(k=>k.startsWith(s+'.')))continue;
+   // Сохраняем достигнутые значения вместе. Следующая правка начинается
+   // с видимой позы, даже если исходное задание оказалось недостижимым.
+   for(const k of jointSets.scapula)point[fieldKey(s,k)]=pose[s][k];
+   adjusted=true;
+  }
+  if(adjusted)plan=makeSequence({...old,[g.tick]:point},clipNo());
+  return {plan,reason:sequenceConflict(plan),adjusted};
  };
- const {plan,reason}=trial(1);
- if(!reason){commitPlan(plan);editMessage();return true}
+ const {plan,reason,adjusted}=trial(1);
+ if(!reason){commitPlan(plan);editMessage(adjusted?contactNotice:'',adjusted);return true}
  // Подходим к достижимой границе, сохраняя соседние ключи и все их значения.
  let low=0,high=1,best;
  for(let i=0;i<7;i++){
@@ -2880,6 +3114,10 @@ function importSequence(raw){
   if(plan.limited.length){
    for(const {id,value,tick} of plan.limited)keys[tick][id]=value;
    adjusted+=plan.limited.length;plan=makeSequence(keys,index);
+  }
+  for(const tick of Object.keys(keys)){
+   const pose=poseOnPlan(poseClocks[index].scrub(Number(tick)/100),plan);
+   for(const s of sides)if(pose[s].contactLimited)adjusted++;
   }
   const error=sequenceConflict(plan);
   if(error)throw Error('Фрагмент '+(index+1)+' · '+error);
@@ -2993,9 +3231,8 @@ function handVector(ctx,c,sample){
 }
 function curveValue(sample,s,k){return trunkField(k)?sample[k]:sample[s][k]}
 function curveData(viewSide,key){
- const n=180;
- function series(sample){
-  const frames=Array.from({length:n},(_,i)=>sample(i/n));
+ const n=samples;
+ function series(frames){
   const centers=frames.map(a=>palmCenter(a[viewSide]));
   const angle=[],speed=[];
   for(let i=0;i<n;i++){
@@ -3004,7 +3241,7 @@ function curveData(viewSide,key){
   }
   angle.push(angle[0]);speed.push(speed[0]);return {angle,speed};
  }
- const own=series(ownPoints),base=userPlan().tracks.size?series(basePoints):own;
+ const own=series(reference),base=userPlan().tracks.size?series(baseline):own;
  return {joint:[base.angle,own.angle],speed:[base.speed,own.speed]};
 }
 function drawCurve(id,series,unit,minimum,now){
@@ -3121,7 +3358,7 @@ function chooseGroup(key){
  $('scapView').hidden=key!=='scapula';$('pairLabel').hidden=key==='body';
  $('limitHint').textContent={
   arm:'Дуга задаёт направление руки в цикле. Её можно менять в пределах 42° от образца. Поворот плеча определяет плоскость сгиба локтя.',
-  scapula:'Три поворота и два перемещения. Доступный ход зависит от подъёма руки и положения лопатки.',
+  scapula:'Лопатка скользит по рёбрам. При контакте соседние ползунки подстраиваются автоматически. Числа показывают достигнутую позу.',
   body:'Разница между разворотом груди и таза ограничена 32° в этой модели.',
   leg:'Углы бедра заданы относительно таза. Сгибание колена зависит от положения бедра.'
  }[key];
@@ -3240,6 +3477,7 @@ function syncComparison(sample){
 }
 function syncStudio(sample){
  const s=controls.side,p=palmCenter(sample[s]);
+ $('contactHint').hidden=$('editNote').textContent===contactNotice||!(sample.R.contactLimited||sample.L.contactLimited);
  $('planeInfo').hidden=!controls.vertical;
  $('planeInfo').textContent='Сетка 10 см · ладонь '+fmt(abs(p[0]))+' см '+(p[0]>=0?'слева':'справа')+' от оси';
  $('undoPose').disabled=!studio.undo.length;$('redoPose').disabled=!studio.redo.length;
@@ -3255,6 +3493,7 @@ function syncStudio(sample){
  syncPlots(sample);
 }
 function connectStudio(){
+ $('contactHint').textContent=contactNotice;
  group('workspace','page',setWorkspace);
  group('editKind','tool',chooseTool);group('jointGroups','group',chooseGroup);
  group('compareKind','display',id=>{
@@ -3316,7 +3555,7 @@ function connectStudio(){
    if(f.size>2000000)throw Error('Файл больше 2 МБ.');
    const result=importSequence(await f.text());
    finishEdit();pushUndo(actionRecord());restoreSequence(result);setWorkspace('edit');
-   editMessage(result.adjusted?'Загружено с ограничениями. Скорректировано значений · '+result.adjusted:'Проект загружен.',!!result.adjusted);
+   editMessage(result.adjusted?'Проект загружен. Часть движений ограничена геометрией модели.':'Проект загружен.',!!result.adjusted);
    rememberProject();
   }catch(error){editMessage(error instanceof SyntaxError?'Файл не содержит корректный JSON.':error.message,true)}
  };
@@ -3576,6 +3815,11 @@ function sync(frame){
   $('caption').textContent=whichName(side)+' рука · '+stage[1]+(useBase()?'  /  Исходный':'');
   $('caption').style.color=colors[side];
  }
+ if(studio.page==='edit'&&studio.group==='scapula'&&studio.tool==='joint'&&
+   (!$('contactHint').hidden||$('editNote').textContent===contactNotice)){
+  $('caption').textContent='Достигнуто анатомическое ограничение';
+  $('caption').style.color='#ffd28f';
+ }
  syncTracks(frame);updateFilm(n);
 }
 function render(quick){
@@ -3628,7 +3872,6 @@ function fullChange(){
 function connect(){
  group('tabs','tab',showTab);
  group('sides','side',sideUpdate);group('layers','layer',layerUpdate);group('views','view',setCamera);
- $('theme').onclick=()=>document.documentElement.classList.toggle('dark');
  $('clip').onchange=e=>{finishEdit();pause();editMessage();changeClip(Number(e.target.value))};
  $('play').onclick=toggle;connectTransport();connectReview();
  $('speed').onchange=()=>{last=null};
@@ -3700,6 +3943,10 @@ function initMotion(){
  const page=params.get('mode');
  setWorkspace(studio.testing||hasChain||idx>=0||page==='analysis'?'analysis':page==='compare'?'compare':'edit');
  if(params.get('tool')==='joint')chooseTool('joint');
+ if(params.get('group')==='scapula'&&studio.page==='edit'){
+  chooseTool('joint');chooseGroup('scapula');$('scapView').click();
+ }
+ if(saved?.adjusted)editMessage('Часть сохранённых движений ограничена геометрией модели.',true);
  studio.ready=true;
  if(Object.hasOwn(db.muscles,params.get('muscle')))selectMuscle(params.get('muscle'),controls.side);
  schedule();
