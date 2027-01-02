@@ -187,7 +187,14 @@ td .badge+.badge{margin-left:2px}
 .atlasNav #atlasTheme{justify-content:center;padding:0;background:transparent;border:1px solid var(--navline);color:inherit;
  min-height:38px;height:38px;width:38px;cursor:pointer;border-radius:50%}
 .atlasBar[data-section=index] .atlasNav{max-width:1176px}
-.atlasBar[data-section=start]{border-radius:16px;border:1px solid var(--navline);margin-bottom:20px}
+.atlasBar:is([data-section=start],[data-section=exit],[data-section=turn]){border-radius:16px;border:1px solid var(--navline);margin-bottom:20px}
+.atlasMenu>div a.shortNav{display:none}
+@media(max-width:790px){
+ .atlasNav>a:not(.atlasHome),.atlasBar[data-section=index] .atlasNav>a:not(.atlasHome){display:none}
+ .atlasMenu>div a.shortNav{display:flex}
+ .atlasMenu>div{max-height:calc(100svh - 92px);overflow:auto;right:-5px;max-width:76vw}
+ .atlasBar[data-section=start] .atlasMenu>div{right:0}
+}
 @media(max-width:640px){
  .atlasNav{height:56px;font-size:13px;gap:14px}
  .atlasNav a.atlasHome{font-size:14px;gap:6px}
@@ -196,8 +203,7 @@ td .badge+.badge{margin-left:2px}
  .atlasMenu summary svg{display:none}
  .atlasMenu summary:before{content:"";width:19px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 -6px,0 6px}
  .atlasNav #atlasTheme{width:34px;height:34px;min-height:34px}
- .atlasBar[data-section=start]{margin-bottom:12px}
- .atlasBar[data-section=index] .atlasNav>a:not(.atlasHome){display:none}
+ .atlasBar:is([data-section=start],[data-section=exit],[data-section=turn]){margin-bottom:12px}
 }
 @media(max-width:365px){
  .atlasNav{gap:9px;font-size:12px}
@@ -215,8 +221,13 @@ td .badge+.badge{margin-left:2px}
 <path d="M6 22q3-3 6 0t6 0 6 0 6 0M6 27q3-3 6 0t6 0 6 0 6 0" stroke="#7cf2de"/></svg>
 <span class="atlasName">Атлас движения</span><span class="atlasBack">Главная</span></a>
 <a href="swim.html">Гребок</a><a href="start.html">Старт</a>
+<a href="exit.html">Выход</a><a href="turn.html">Поворот</a>
 <details class="atlasMenu"><summary aria-label="Материалы"><span>Материалы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div>
+<a class="shortNav" href="swim.html">Гребок на спине</a>
+<a class="shortNav" href="start.html">Старт на спине</a>
+<a class="shortNav" href="exit.html">Выход на спине</a>
+<a class="shortNav" href="turn.html">Поворот на спине</a>
 <a href="anatomy.html">Анатомический атлас</a>
 <a href="swim.html?mode=edit&amp;group=scapula&amp;t=0.615&amp;side=R">Движение лопатки</a>
 <a href="analysis.html#muscles">Активность мышц</a>

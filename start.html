@@ -18,7 +18,7 @@ button:disabled{opacity:.5;cursor:default}
 button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #e99d43;outline-offset:3px}
 svg{stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;display:block;width:19px;height:19px;pointer-events:none}
 .symbols{position:absolute;width:0;height:0}
-header,.row,.heading,.playline,.edits{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,.row,.heading,.playline{display:flex;align-items:center;justify-content:space-between;gap:10px}
 header{padding-bottom:20px}.heading{gap:14px}.brand{width:49px;height:49px;flex:none}
 .eyebrow{color:#486572;font-size:10.5px;font-weight:750;letter-spacing:.17em}
 h1,h2,p{margin:0}
@@ -54,19 +54,21 @@ button:enabled:hover{filter:brightness(1.1)}
 #ruler{position:relative;height:32px;display:flex;align-items:center}
 #keys{position:absolute;inset:0 9px;pointer-events:none}
 #keys button{position:absolute;transform:translateX(-50%);top:-5px;width:14px;height:14px;pointer-events:auto;z-index:2}
+#keys button[aria-current=true]:before{box-shadow:0 0 0 2px var(--main)}
 #keys button:before{content:"";width:8px;height:8px;transform:rotate(45deg);background:#df8038;border:1px solid white}
 #stops{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
 #stops button{font-size:13px;height:35px;border-radius:8px;background:#f0f5f6;color:#48616f}
 #stops button[aria-current=step]{background:#d3f4ef;color:#006c65}
 #stops button:hover{box-shadow:inset 0 0 0 1px #378b8d}
 aside{padding:21px 22px 19px}
-#reset,#remove{font-size:13px;color:var(--main);min-height:30px}
+#reset{font-size:13px;color:var(--main);min-height:30px}
 #reset svg{width:16px}
-.sub,.guide,.edits{color:var(--dim);font-size:13px}
+.sub,.guide{color:var(--dim);font-size:13px}
 .sub{margin:4px 0 12px}
 .joint{padding:9px 12px 7px;border:1px solid transparent;border-radius:12px;margin:1px -10px 3px}
 .joint.selected{border-color:#b3e3dd;background:#f0fbf8}
 .joint .row{gap:5px}
+.joint .row label{margin-right:auto;line-height:1.18}
 .joint label{font-size:14.5px;font-weight:650;cursor:pointer}
 .joint.selected label{color:#036b68}
 .joint .lock{display:flex;align-items:center;gap:7px;margin:6px 0 2px;font-size:12.5px;font-weight:500}
@@ -81,7 +83,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;height:17px;width:17px;b
 input[type=range]::-moz-range-thumb{height:14px;width:14px;border-radius:50%;background:var(--fill);border:2px solid #fff;box-shadow:0 1px 5px #00524b50}
 .limits{font-size:11.5px;color:#586f7a;font-variant-numeric:tabular-nums}
 .limits span:nth-child(2){font-weight:600;color:#096e6d}
-.edits{padding:7px 0 9px;border-bottom:1px solid var(--line)}
 .guide{padding-top:13px;line-height:1.5}
 details{margin-top:9px}
 details p{margin-top:8px}
@@ -174,6 +175,78 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px
  .transport{gap:4px}
 }
 
+/* Управление ключами одно для трёх моделей. */
+#keyEditor{--field:#f0f6f7;--surface:#fff;--highlight:#087c77;
+  margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:13px}
+.dark #keyEditor{--field:#1c3a49;--surface:#122d3a;--highlight:#10776f}
+#keyEditor [hidden]{display:none!important}
+#keyHeading{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:19px}
+#editCount{font-size:13px;color:var(--main);background:var(--field);border-radius:18px;
+  padding:3px 7px;min-width:24px;text-align:center;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+.keyHistory{display:flex;gap:3px}
+.keyHistory button{width:32px;height:32px;border-radius:8px;color:var(--dim)}
+#redo svg,#nextKey svg{transform:scaleX(-1)}
+.keyNav,.keyActions,.keyTransfer{display:grid;gap:7px;margin-top:9px}
+.keyNav{grid-template-columns:38px minmax(0,1fr) 38px}
+.keyActions{grid-template-columns:1fr 1fr}
+#keyEditor select,#keyEditor input,.keyNav button,.keyActions button,.keyTransfer button{
+  display:block;border:1px solid var(--line);padding:6px 9px;min-width:0;min-height:36px;
+  font-family:inherit;font-size:13px;font-weight:600;line-height:1.25;
+  color:inherit;background:var(--surface);border-radius:9px;cursor:pointer}
+#keyEditor select:focus-visible{outline:3px solid #e99d43;outline-offset:2px}
+#keyEditor select:disabled{opacity:1;cursor:default;color:var(--dim)}
+.keyNav button{display:grid;place-items:center;padding:0}
+#keyEditor button:enabled:hover,.pinAngle:enabled:hover{background:var(--field,#deefef);color:var(--main)}
+#keyEditor #addKey{background:var(--highlight);color:white;border-color:transparent}
+#keyEditor #addKey:disabled{background:var(--field);color:var(--main);opacity:1}
+.keyMode{margin-top:9px;color:var(--dim)}
+#keyEditor .keyMode select{min-height:33px;border:none;background:var(--field);color:var(--main);flex:1}
+#keyEditor p{color:var(--dim);font-size:12.5px;line-height:1.4;margin-top:7px}
+#keyEditor #keyHint{min-height:4.2em}
+.keyActions button{white-space:normal}
+#keyProject{margin-top:9px;padding-top:7px;border-top:1px solid var(--line)}
+#keyProject summary{min-height:24px;padding-top:2px}
+.keyTransfer{grid-template-columns:auto minmax(60px,1fr) auto auto;gap:5px;align-items:center}
+#keyEditor #keyTarget{width:100%;cursor:text;font-weight:500;appearance:textfield;padding:4px;text-align:center}
+#keyTarget::-webkit-inner-spin-button{appearance:none}
+.keyTransfer button{padding:5px}
+#keyEditor #keyStorage{margin-top:3px;font-size:12px}
+#keyEditor #keyStorage:empty{display:none}
+#keyEditor #keyNotice{color:var(--ink);background:var(--field);border-radius:8px;padding:7px}
+#reset{margin-top:4px}
+.pinAngle{height:32px;width:30px;flex:none;border-radius:8px;color:var(--dim)}
+.pinAngle:before{content:"";height:10px;width:10px;border-radius:2px;border:1.6px solid currentColor;transform:rotate(45deg)}
+.pinAngle[aria-pressed=true]:before{background:#e88d3b;border-color:#b76415}
+.dark .pinAngle[aria-pressed=true]:before{background:#ffc46e;border-color:#ffc46e}
+@media(min-width:821px) and (max-height:850px){
+ #stage{height:clamp(300px,calc(100svh - 395px),422px)}
+}
+@media(max-width:820px){
+ #keyEditor{margin-bottom:14px}
+ .keyActions button,.keyNav button,.keyTransfer button,#keyEditor select{min-height:39px}
+ .pinAngle{width:36px;height:36px}
+ .joint .value input,#keyEditor #keyTarget{font-size:16px}
+}
+@media(max-width:820px) and (min-height:600px){
+ /* Модель остаётся видна при прокрутке к углам на телефоне. */
+ .model{display:contents}
+ main{gap:0}
+ .model>.record,.model>#screens,.model>.timeline{width:100%;min-width:0}
+ .record,.timeline{background:white}
+ .record{border-radius:16px 16px 0 0}
+ .timeline{border-radius:0 0 16px 16px;margin-bottom:12px}
+ .dark .record,.dark .timeline{background:#122d3a}
+ #screens:not(.split){position:sticky;top:0;z-index:4}
+ #screens:not(.split) #stage{height:clamp(260px,37svh,420px)}
+ aside input,aside button,aside select{scroll-margin-top:42svh}
+}
+@media(max-width:375px){
+ #keyHeading{font-size:17px}
+ #keyEditor .keyTransfer{grid-template-columns:auto 1fr}
+ #keyEditor .keyTransfer button{grid-column:span 1}
+ #keyEditor button{font-size:12px}
+}
+
 /* Одно меню во всех автономных страницах. */
 .atlasBar{--navbg:#fff;--navink:#153342;--navaccent:#066d6b;--navline:#d7e5e8;--navhover:#e4f6f3;
  background:var(--navbg);border-bottom:1px solid var(--navline);position:relative;z-index:6}
@@ -199,7 +272,14 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px
 .atlasNav #atlasTheme{justify-content:center;padding:0;background:transparent;border:1px solid var(--navline);color:inherit;
  min-height:38px;height:38px;width:38px;cursor:pointer;border-radius:50%}
 .atlasBar[data-section=index] .atlasNav{max-width:1176px}
-.atlasBar[data-section=start]{border-radius:16px;border:1px solid var(--navline);margin-bottom:20px}
+.atlasBar:is([data-section=start],[data-section=exit],[data-section=turn]){border-radius:16px;border:1px solid var(--navline);margin-bottom:20px}
+.atlasMenu>div a.shortNav{display:none}
+@media(max-width:790px){
+ .atlasNav>a:not(.atlasHome),.atlasBar[data-section=index] .atlasNav>a:not(.atlasHome){display:none}
+ .atlasMenu>div a.shortNav{display:flex}
+ .atlasMenu>div{max-height:calc(100svh - 92px);overflow:auto;right:-5px;max-width:76vw}
+ .atlasBar[data-section=start] .atlasMenu>div{right:0}
+}
 @media(max-width:640px){
  .atlasNav{height:56px;font-size:13px;gap:14px}
  .atlasNav a.atlasHome{font-size:14px;gap:6px}
@@ -208,8 +288,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px
  .atlasMenu summary svg{display:none}
  .atlasMenu summary:before{content:"";width:19px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 -6px,0 6px}
  .atlasNav #atlasTheme{width:34px;height:34px;min-height:34px}
- .atlasBar[data-section=start]{margin-bottom:12px}
- .atlasBar[data-section=index] .atlasNav>a:not(.atlasHome){display:none}
+ .atlasBar:is([data-section=start],[data-section=exit],[data-section=turn]){margin-bottom:12px}
 }
 @media(max-width:365px){
  .atlasNav{gap:9px;font-size:12px}
@@ -227,8 +306,13 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px
 <path d="M6 22q3-3 6 0t6 0 6 0 6 0M6 27q3-3 6 0t6 0 6 0 6 0" stroke="#7cf2de"/></svg>
 <span class="atlasName">Атлас движения</span><span class="atlasBack">Главная</span></a>
 <a href="swim.html">Гребок</a><a href="start.html" aria-current="page">Старт</a>
+<a href="exit.html">Выход</a><a href="turn.html">Поворот</a>
 <details class="atlasMenu"><summary aria-label="Материалы"><span>Материалы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div>
+<a class="shortNav" href="swim.html">Гребок на спине</a>
+<a class="shortNav" href="start.html" aria-current="page">Старт на спине</a>
+<a class="shortNav" href="exit.html">Выход на спине</a>
+<a class="shortNav" href="turn.html">Поворот на спине</a>
 <a href="anatomy.html">Анатомический атлас</a>
 <a href="swim.html?mode=edit&amp;group=scapula&amp;t=0.615&amp;side=R">Движение лопатки</a>
 <a href="analysis.html#muscles">Активность мышц</a>
@@ -262,6 +346,8 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px
 
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.2 6.2M4 4v6h6"/></symbol>
+  <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v2"/></symbol>
+  <symbol id="step-icon" viewBox="0 0 24 24"><path d="m13 6-6 6 6 6M18 5v14"/></symbol>
   <symbol id="run-icon" viewBox="0 0 24 24"><path d="M6 4.5v15l13-7.5z" fill="currentColor"/></symbol>
   <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
   <symbol id="fit-icon" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
@@ -276,13 +362,13 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px
   <div class="status">Реконструкция по двум записям</div>
 </header>
 <main>
-  <section class="model" aria-label="Модель старта">
+  <section class="model" aria-label="Старт на спине">
     <div class="record">
       <div class="options" id="attempts" role="group" aria-label="Выбор попытки">
         <button data-source="0" aria-pressed="true">Тумба № 2</button>
         <button data-source="1" aria-pressed="false">Тумба № 4</button>
       </div>
-      <button id="compare" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg>Кадр рядом</button>
+      <button id="compare"  aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg>Кадр рядом</button>
     </div>
     <div id="screens">
     <div id="stage">
@@ -305,7 +391,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px
     </div>
     <figure id="reference" hidden>
       <figcaption><span id="fileName"></span><b id="frameStamp"></b></figcaption>
-      <img id="photo" alt="Исходный кадр старта со стороны бассейна">
+      <img id="photo" alt="Исходный кадр со стороны бассейна">
       <p>Фрагмент записи · угол съёмки и масштаб могут отличаться</p>
     </figure>
     </div>
@@ -313,8 +399,8 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px
       <div class="playline">
         <button id="play" aria-label="Воспроизвести" title="Просмотр · пробел"><svg><use href="#run-icon"/></svg></button>
         <div class="scrub">
-          <div class="row"><strong id="phase">На старт</strong><output id="progress" for="time">Кадр 131</output></div>
-          <div id="ruler"><div id="keys"></div><input id="time" type="range" min="130" max="276" step="1" value="130" aria-label="Кадр выбранной записи"></div>
+          <div class="row"><strong id="phase"></strong><output id="progress" for="time"></output></div>
+          <div id="ruler"><div id="keys"></div><input id="time" type="range" step="1" aria-label="Кадр выбранной записи"></div>
         </div>
       </div>
       <div class="row transport">
@@ -324,15 +410,60 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px
           <option value=".25">0,25×</option><option selected value=".5">0,5×</option><option value="1">1×</option><option value="2">2×</option>
         </select>
       </div>
-      <nav id="stops" aria-label="Этапы старта"></nav>
+      <nav id="stops" aria-label="Фазы движения"></nav>
+      <p id="cue" hidden></p>
     </div>
   </section>
   <aside>
-    <div class="row"><h2>Углы модели</h2><button id="reset" disabled title="Сбросить все правки"><svg><use href="#reset-icon"/></svg>Сбросить</button></div>
+    <section id="keyEditor" aria-labelledby="keyHeading">
+      <div class="row">
+        <h2 id="keyHeading">Ключевые кадры <span id="editCount">0</span></h2>
+        <div class="keyHistory">
+          <button id="undo" disabled aria-label="Отменить" title="Отменить · Ctrl+Z"><svg><use href="#undo-icon"/></svg></button>
+          <button id="redo" disabled aria-label="Повторить" title="Повторить · Ctrl+Shift+Z"><svg><use href="#undo-icon"/></svg></button>
+        </div>
+      </div>
+      <div class="keyNav">
+        <button id="prevKey" disabled aria-label="Предыдущий ключ" title="Предыдущий ключ"><svg><use href="#step-icon"/></svg></button>
+        <select id="keyList" aria-label="Перейти к ключевому кадру"></select>
+        <button id="nextKey" disabled aria-label="Следующий ключ" title="Следующий ключ"><svg><use href="#step-icon"/></svg></button>
+      </div>
+      <div class="keyActions">
+        <button id="addKey" title="Записать все доступные углы на текущем кадре">+ Вся поза</button>
+        <button id="remove" disabled title="Удалить все ключи на текущем кадре">Удалить ключ</button>
+      </div>
+      <div class="row keyMode">
+        <label for="interpolation">Переход</label>
+        <select id="interpolation">
+          <option value="angles">По углам</option>
+          <option value="motion">С учётом записи</option>
+        </select>
+      </div>
+      <p id="keyHint">Измените угол на двух кадрах. Между ними движение пересчитается автоматически.</p>
+      <details id="keyProject">
+        <summary>Перенос и сохранение</summary>
+        <div class="keyTransfer">
+          <label for="keyTarget">На кадр</label>
+          <input id="keyTarget" inputmode="numeric" type="number" step="1">
+          <button id="moveKey">Перенести</button>
+          <button id="copyKey">Копия</button>
+        </div>
+        <div class="keyActions">
+          <button id="saveKeys">Сохранить JSON</button>
+          <button id="loadKeys">Открыть JSON</button>
+          <input type="file" accept=".json,application/json" id="keyFile" hidden>
+        </div>
+        <p>В файл входят ключи выбранной записи. Загрузка заменит их. Действие можно отменить.</p>
+        <button id="reset" disabled><svg><use href="#reset-icon"/></svg>Сбросить ключи этой записи</button>
+      </details>
+      <p id="keyNotice" role="status" hidden></p>
+      <p id="keyStorage"></p>
+    </section>
+    <h2>Углы модели</h2>
+
     <p class="sub">Наклон корпуса отсчитывается от вертикали. При 90° плечи и таз на одной высоте.</p>
     <div id="sliders"></div>
     <p id="certainty"></p>
-    <div class="edits"><span id="editCount">Исходная поза</span><button id="remove" disabled>Убрать правку</button></div>
     <div class="guide">
       <p>Для колена, бедра и локтя <b>180°</b> означает выпрямление. У плеча за ноль принята рука вдоль туловища. Плюс означает разгибание, минус — сгибание.</p>
       <details><summary>Как устроена модель</summary>
@@ -341,7 +472,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px
         <p>Для тумбы № 2 использованы кадры 131–277, для № 4 — 291–575. Кадры считаются от единицы. Время относится к файлу видео. Съёмка содержит замедление.</p>
         <p>3D-позы подобраны вручную по силуэту, положению суставов и моментам отрыва. Между ними движение интерполировано. Это разные старты. Точные пространственные углы по одному ракурсу каждой попытки неизвестны.</p>
         <p>Угол бедра отсчитывается от продольной оси таза, угол плеча — от направления грудной клетки в боковой проекции. Прогиб спины задан отдельно. Углы раскрытия свыше 180° проходят за прямую линию. Лимиты служат для работы с моделью.</p>
-        <p>Измените угол на выбранном кадре. Правка действует до соседних опорных поз и сохраняется в этой вкладке отдельно для каждой попытки. Нажмите оранжевую метку, чтобы к ней вернуться. «Сбросить» очищает правки текущей попытки.</p>
+      <p>Ключ хранит угол на определённом кадре. Ромб рядом с углом ставит или снимает ключ, «+ Вся поза» записывает все доступные углы. На шкале ромб ведёт к этому кадру. До первого и после последнего ключа угол плавно возвращается к записи у ближайшей опорной позы.</p>
         <p>Модель строится от стоп. При ручном изменении углов кисти могут отойти от поручня, а поверхности — пересечься. Прокрутка колеса меняет масштаб, перетаскивание поворачивает вид, Shift с перетаскиванием сдвигает его.</p>
         <p>На странице доступны фрагменты двух стартов без звука. Для просмотра интернет не нужен.</p>
       </details>
@@ -549,6 +680,97 @@ function rasterizer(){
  return paint;
 }
 
+const angle=(x,y)=>Math.atan2(x,y)/deg;
+const soft = x => (x=clamp(x), x*x*(3-2*x));
+const distance = (a,b) => Math.hypot(...sub(a,b));
+const down = angle => [0,-cos(angle*deg),sin(angle*deg)];
+const frontAt = angle => [0,sin(angle*deg),cos(angle*deg)];
+const plus = (p,d,r) => add(p,scale(d,r));
+const lateral = (point,x) => [x,point[1],point[2]];
+
+// Кубическая интерполяция с ограниченными производными не выходит за границы
+// соседних значений. При добавлении ключа у каждого угла остаётся своя кривая.
+function interpolate(keys,t) {
+  let i=0;
+  while(i<keys.length-2 && t>keys[i+1][0]) i++;
+  const [x0,a]=keys[i], [x1,b]=keys[i+1];
+  const dx=x1-x0, u=clamp((t-x0)/dx);
+  function slope(j) {
+    const delta=k=>(keys[k+1][1]-keys[k][1])/(keys[k+1][0]-keys[k][0]);
+    if(j===0) return delta(j);
+    if(j===keys.length-1) return delta(j-1);
+    const p=delta(j-1),q=delta(j);
+    return p*q>0 ? 2*p*q/(p+q) : 0;
+  }
+  return lerp(a,b,soft(u))+u*(1-u)*dx*((1-u)*slope(i)-u*slope(i+1));
+}
+// Общие для старта, выхода и поворота ключи. Только пользовательские
+// точки задают границы переходов, у каждого угла — свой набор точек.
+function canKey(source,n,key){
+  return key!=='roll'||n<source.rollLock;
+}
+function setKey(source,n,values){
+  if(Object.keys(values).length)source.edits.set(n,values);
+  else source.edits.delete(n);
+  source.curvesCache=null;
+}
+function frameAngles(source,n){
+  const state=atPhase(n,source);
+  return Object.fromEntries(angleKeys.filter(k=>canKey(source,n,k)).map(k=>[k,state[k]]));
+}
+function keyCurves(source){
+  const {edits,base,keys,start,end,interpolation}=source;
+  const cache=source.curvesCache;
+  if(cache?.edits===edits&&cache.size===edits.size&&cache.mode===interpolation)return cache.curves;
+  const time=n=>source.clip?.pts[n-start]??n;
+  const frames=[...edits.keys()].sort((a,b)=>a-b),curves=[];
+  for(const key of angleKeys){
+    const nodes=frames.filter(n=>key in edits.get(n));
+    if(!nodes.length)continue;
+    const first=nodes[0],last=nodes.at(-1);
+    // Только за пределами пользовательского интервала возвращаемся
+    // к записи у ближайшей исходной позы. Начало и конец не зациклены.
+    const left=keys.filter(n=>n<first).at(-1)??start;
+    let right=keys.find(n=>n>last)??end;
+    if(key==='roll')right=min(right,source.rollLock);
+    const values=new Float64Array(right-left+1),{min:lo,max:hi}=controls[key];
+    const direct=interpolation==='angles'&&nodes.length>=2;
+    const value=n=>edits.get(n)[key];
+    const offset=n=>value(n)-base.get(n)[key];
+    let i=0;
+    for(let n=left;n<=right;n++){
+      const raw=base.get(n)[key];
+      while(i+1<nodes.length&&nodes[i+1]<=n)i++;
+      let result;
+      if(n===nodes[i])result=value(n);
+      else if(n<first||n>last){
+        const edge=n<first?left:right,pin=n<first?first:last;
+        const weight=soft((time(n)-time(edge))/(time(pin)-time(edge)));
+        result=direct?lerp(raw,value(pin),weight):raw+offset(pin)*weight;
+      }else{
+        const a=nodes[i],b=nodes[i+1],u=soft((time(n)-time(a))/(time(b)-time(a)));
+        result=direct?lerp(value(a),value(b),u):raw+lerp(offset(a),offset(b),u);
+      }
+      values[n-left]=clamp(result,lo,hi);
+    }
+    curves.push({key,left,right,values});
+  }
+  source.curvesCache={edits,size:edits.size,mode:interpolation,curves};
+  return curves;
+}
+function atPhase(t,source=take){
+  const base=source.base.get(t),state={...base};
+  if(!source.edits.size)return state;
+  for(const {key,left,right,values} of keyCurves(source)){
+    if(t>=left&&t<=right&&canKey(source,t,key))state[key]=values[t-left];
+  }
+  if('lean' in state)state.headAngle=base.headAngle+(state.lean-base.lean);
+  return state;
+}
+
+// При опоре на поручни угол в локте определяет треугольник из плеча,
+// предплечья с кистью и отрезка от плечевого сустава до оси рукоятки.
+
 // Две независимые попытки. Номер здесь равен n из showinfo (от 0).
 // В интерфейсе номера увеличены на единицу. Точки подбирались по профилю,
 // это оценка ориентации звеньев, не результат трёхмерной калибровки камеры.
@@ -655,32 +877,6 @@ const controls = {
 const angleKeys = Object.keys(controls);
 const columns=['lean','thigh','tibia','arch','headAngle','elbow','shoulder','spread','wristAngle','foot','travel','height'];
 const stops=['На старт','Отрыв рук','Мах','Отрыв стоп','Вход кистей','Вход стоп'];
-const angle=(x,y)=>Math.atan2(x,y)/deg;
-const soft = x => (x=clamp(x), x*x*(3-2*x));
-const distance = (a,b) => Math.hypot(...sub(a,b));
-const down = angle => [0,-cos(angle*deg),sin(angle*deg)];
-const frontAt = angle => [0,sin(angle*deg),cos(angle*deg)];
-const plus = (p,d,r) => add(p,scale(d,r));
-const lateral = (point,x) => [x,point[1],point[2]];
-
-// Кубическая интерполяция с ограниченными производными не выходит за границы
-// соседних значений. При добавлении ключа у каждого угла остаётся своя кривая.
-function interpolate(keys,t) {
-  let i=0;
-  while(i<keys.length-2 && t>keys[i+1][0]) i++;
-  const [x0,a]=keys[i], [x1,b]=keys[i+1];
-  const dx=x1-x0, u=clamp((t-x0)/dx);
-  function slope(j) {
-    const delta=k=>(keys[k+1][1]-keys[k][1])/(keys[k+1][0]-keys[k][0]);
-    if(j===0) return delta(j);
-    if(j===keys.length-1) return delta(j-1);
-    const p=delta(j-1),q=delta(j);
-    return p*q>0 ? 2*p*q/(p+q) : 0;
-  }
-  return lerp(a,b,soft(u))+u*(1-u)*dx*((1-u)*slope(i)-u*slope(i+1));
-}
-// При опоре на поручни угол в локте определяет треугольник из плеча,
-// предплечья с кистью и отрезка от плечевого сустава до оси рукоятки.
 function baseState(t,take) {
   const a={t,take};
   for(const k of columns)a[k]=interpolate(take.curves[k],t);
@@ -712,27 +908,14 @@ function bodyPoints(a) {
 }
 for(const take of takes){
   take.start=take.track[0][0];take.edits=new Map();take.base=new Map();
+  take.keys=take.track.map(row=>row[0]);
+  take.interpolation='angles';
   take.curves=Object.fromEntries(columns.map((k,i)=>[k,take.track.map(r=>[r[0],r[i+1]])]));
   const next=take.track.find(row=>row[0]>take.release);
   take.blend=next[0];take.after={elbow:next[6],shoulder:next[7]};
   for(let n=take.start;n<=take.end;n++)take.base.set(n,baseState(n,take));
 }
 let take=takes[0];
-function atPhase(t, source=take) {
-  const base=source.base.get(t),state={...base};
-  // Каждая правка задаёт отклонение от своей записи. На границах
-  // соседних опорных поз влияние одиночной правки плавно убывает.
-  for(const k of angleKeys){
-    if(!source.edits.size)break;
-    const points=new Map(source.track.map(r=>[r[0],0]));
-    for(const [n,v] of source.edits)if(k in v)points.set(n,v[k]-source.base.get(n)[k]);
-    const delta=interpolate([...points].sort((a,b)=>a[0]-b[0]),t);
-    state[k]=clamp(state[k]+delta,controls[k].min,controls[k].max);
-  }
-  // Сохраняем положение головы относительно грудной клетки из записи.
-  state.headAngle=base.headAngle+(state.lean-base.lean);
-  return state;
-}
 function leanLimits(state,lockLegs) {
   if(!lockLegs)return controls.lean;
   const offset=state.lean-state.hip;
@@ -745,14 +928,14 @@ function editAngle(source,t,key,value,lockLegs) {
   const state=atPhase(t,source);
   const limit=key==='lean'?leanLimits(state,lockLegs):controls[key];
   const next=clamp(round(value),limit.min,limit.max);
-  const changes=source.edits.get(t)||{};
+  const changes={...source.edits.get(t)};
   if(key==='lean' && lockLegs){
     // При одинаковом изменении наклона и угла бедра направления бедра
     // и голени сохраняются. Не округляем второй угол на промежуточных кадрах.
     changes.hip=state.hip+(next-state.lean);
   }
   changes[key]=next;
-  source.edits.set(t,changes);
+  setKey(source,t,changes);
 }
 function solveStart(a) {
   const f=bodyPoints(a),{S,K,H,ankle,chest}=f;
@@ -904,6 +1087,7 @@ function makeSwimmer(source=take) {
     return {thigh,calf,foot,arm,fore,hand,hold};
   });
   // Стенка, стартовая тумба и перекладина.
+  if(rail) {
   deck.box('tile',[0,-55,2.25],[56,68,2.25]);
   deck.box('mark',[0,-49,-.09],[7.2,59,.09]);
   deck.box('mark',[0,-38,-.28],[29,5,.1]);
@@ -951,6 +1135,7 @@ function makeSwimmer(source=take) {
     deck.box('edge',[x,60,18],[2.8,4.5,4.2]);
   }
   deck.line('steel',1.3,[lateral(plus(rail,Y,-10),-20),lateral(plus(rail,Y,-10),20)],Y,18);
+  }
   for(const group of groups) {
     group.initial=group.meshes.map(m=>m.points.slice());
     (group.fixed?pool:human).push(...group.meshes);
@@ -987,38 +1172,24 @@ function makeSwimmer(source=take) {
   }
   function update(f) {
     const {a}=f;
-    bendTorso(a.arch);place(torso,atTilt(f.H,a.lean));
-    place(head,atTilt(f.head,a.headAngle));
+    bendTorso(a.arch);place(torso,f.body || atTilt(f.H,a.lean));
+    place(head,f.face || atTilt(f.head,a.headAngle));
     f.sides.forEach((p,i)=>{
       const g=limbs[i];
-      place(g.thigh,atTilt(p.hip,f.thighAngle));
-      place(g.calf,atTilt(p.knee,f.tibiaAngle));
-      place(g.foot,basisAt(p.ankle,f.toes,f.sole));
+      place(g.thigh,p.thigh || atTilt(p.hip,f.thighAngle));
+      place(g.calf,p.calf || atTilt(p.knee,f.tibiaAngle));
+      place(g.foot,basisAt(p.ankle,p.toes || f.toes,p.sole || f.sole));
       place(g.arm,basisAt(p.shoulder,scale(p.upper,-1),p.normal));
       place(g.fore,basisAt(p.elbow,scale(p.forearm,-1),p.palm));
-      const grip=a.t<=source.release && railGap(f)<2.7;
+      const grip=rail && a.t<=source.release && railGap(f)<2.7;
       const handFrame=basisAt(p.wrist,scale(p.hand,-1),p.palm);
       place(g.hand,handFrame,!grip);
-      place(g.hold,basisAt(plus(p.grip,Z,-8),scale(Z,-1),scale(X,p.sign)),grip);
+      if(rail)place(g.hold,basisAt(plus(p.grip,Z,-8),scale(Z,-1),scale(X,p.sign)),grip);
+      else for(const mesh of g.hold.meshes)mesh.hidden=true;
     });
   }
   return {update,list:(showPool=true)=>human.filter(m=>!m.hidden).concat(showPool?pool:[])};
 }
-
-const $=id=>document.getElementById(id);
-const canvas=$('view'),ctx=canvas.getContext('2d');
-const off=document.createElement('canvas'),paint=off.getContext('2d');
-const footage=JSON.parse($('footage').textContent);
-$('footage').remove();
-for(const [i,clip] of footage.entries())takes[i].clip=clip;
-let model=makeSwimmer(),edits=take.edits,clip=take.clip;
-const raster=rasterizer();
-const angles={perspective:take.camera,side:[90,0],rear:[180,4],top:[90,89.98]};
-const view={center:[0,32,-40],span:[145,145],zoom:1,roll:0,yaw:109,pitch:8};
-const show={markers:true,water:true,block:true};
-const markers=new Map(),inputs={};
-let t=take.start,active='lean',playing=false,playClock=0,lastTime=0,queued=false,buffer=null;
-let fastUntil=0,quietTimer,drag=null,pan=[0,0],scaleView=1;
 
 function fit(f,w,h) {
   const {right,up}=camera(1,1,view);
@@ -1041,46 +1212,6 @@ function fit(f,w,h) {
   }
   view.center=add(scale(right,(x0+x1)/2+pan[0]),scale(up,(y0+y1)/2+pan[1]));
   view.span=[max(93,x1-x0+13)*w/max(100,w-22),max(81,y1-y0+9)*h/max(100,h-(w<550?92:122))];
-}
-
-function path(points,color,width=1,dash=[]) {
-  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();
-  points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
-  ctx.stroke();ctx.setLineDash([]);
-}
-function background(c,w,h,waterZ) {
-  ctx.clearRect(0,0,w,h);
-  const spacing=clamp(c.k*20,23,135);
-  ctx.beginPath();
-  for(let x=c.origin[0]%spacing;x<w;x+=spacing){ctx.moveTo(x,0);ctx.lineTo(x,h)}
-  for(let y=c.origin[1]%spacing;y<h;y+=spacing){ctx.moveTo(0,y);ctx.lineTo(w,y)}
-  ctx.strokeStyle='#ccf0ff0a';ctx.lineWidth=1;ctx.stroke();
-  if(!show.water)return;
-  const y=c.project([0,0,waterZ])[1],tilt=abs(c.front[1]),depth=tilt*c.k*90;
-  const g=ctx.createLinearGradient(0,y-depth-2,0,y+max(depth,h*.45));
-  g.addColorStop(0,'#1cc9df00');g.addColorStop(.25,'#19bbd454');g.addColorStop(1,'#0e597a6b');
-  ctx.fillStyle=g;ctx.fillRect(0,y-depth-2,w,h+depth+2-y);
-  ctx.globalAlpha=1-soft((tilt-.16)/.55);
-  path([[0,y],[w,y]],'#8bf2efaa',1.3);
-  for(let j=0;j<16;j++) {
-    const start=(j*73.5+c.origin[0]*.2)%w;
-    const height=y+5+8*(j%4)+4*sin(j*4);
-    path([[start,height],[start+29+j%4*14,height]],'#8ae9fa30');
-  }
-  ctx.globalAlpha=1;
-}
-function immerse(pixels,frame,c,width){
-  const xStep=c.right[1]/c.k,yStep=-c.up[1]/c.k,zStep=c.front[1]/c.k;
-  const base=-dot(c.origin,[xStep,yStep,zStep]);
-  for(let i=0;i<frame.id.length;i++){
-    if(!frame.id[i])continue;
-    const y=base+i%width*xStep+floor(i/width)*yStep+frame.depth[i]*zStep;
-    if(y>.6)continue;
-    const b=4*i,blend=.18+.38*clamp(-y/49),rim=clamp(1-abs(y)*1.55)*76;
-    pixels[b]=lerp(pixels[b],13,blend)+rim;
-    pixels[b+1]=lerp(pixels[b+1],166,blend)+rim;
-    pixels[b+2]=lerp(pixels[b+2],205,blend)+rim;
-  }
 }
 
 function annotate(f,c,w,h) {
@@ -1140,28 +1271,15 @@ function annotate(f,c,w,h) {
   ctx.fill();ctx.stroke();
   ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,bx+width/2,by+height/2+.5);
 }
-function render(f,fast) {
-  const w=canvas.clientWidth,h=canvas.clientHeight;
-  if(!w||!h)return;
-  const dpr=clamp(window.devicePixelRatio||1,1,2);
-  const W=round(w*dpr),H=round(h*dpr);
-  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  fit(f,w,h);
-  const c=camera(w,h,view);scaleView=c.k;
-  const target=mix(f.ankle,f.S,soft((f.a.t-take.lift)/(take.entry-take.lift)));
-  background(c,w,h,target[2]);
-  const density=min(fast?1:dpr*1.14,sqrt((fast?330000:1570000)/(w*h)));
-  const ow=round(w*density),oh=round(h*density);
-  if(!buffer||off.width!==ow||off.height!==oh) {
-    off.width=ow;off.height=oh;buffer=paint.createImageData(ow,oh);
-  }
+const solvePose=solveStart;
+const viewSign=index=>index?-1:1;
+const waterLevelAt=f=>mix(f.ankle,f.S,soft((f.a.t-take.lift)/(take.entry-take.lift)))[2];
+function environment() {}
+function sceneFor(f){
   model.update(f);
-  const scene={list:model.list(show.block)};
-  const frame=raster(buffer.data,ow,oh,scene,view,style3D,fast);
-  if(show.water)immerse(buffer.data,frame,camera(ow,oh,view),ow);
-  paint.putImageData(buffer,0,0);ctx.drawImage(off,0,0,w,h);
-  annotate(f,c,w,h);
+  return {list:model.list(show.block)};
+}
+function afterDraw(f){
   const gap=railGap(f);
   const warning=$('warning');
   const through=f.sides.some(s=>['knee','hip','shoulder','elbow','wrist'].some(k=>s[k][2]>0));
@@ -1172,6 +1290,100 @@ function render(f,fast) {
   }
 }
 
+function phaseLabel(index){
+  const phase=t===take.stops[index]?stops[index]:
+    t>take.lift&&t<take.entry?'Полёт':t>take.release&&t<take.lift?'Мах и толчок':
+    t>take.entry&&t<take.stops[5]?'Погружение':stops[index];
+  return phase;
+}
+function updateNotes(){
+  const approx=t>=take.entry;
+  $('certainty').classList.toggle('approx',approx);
+  $('certainty').textContent=approx?'После входа кистей подводная часть позы показана приближённо.':
+    edits.has(t)?'Ваша правка. «Кадр рядом» показывает исходную запись без изменений.':
+    'Углы оценены по видео. Выберите точку на модели или передвиньте ползунок.';
+}
+
+// Общие управление, перемотка по временным меткам файла и отрисовка трёх разделов.
+const $=id=>document.getElementById(id);
+const canvas=$('view'),ctx=canvas.getContext('2d');
+const off=document.createElement('canvas'),paint=off.getContext('2d');
+const footage=JSON.parse($('footage').textContent);
+$('footage').remove();
+for(const [i,clip] of footage.entries())takes[i].clip=clip;
+let model=makeSwimmer(),edits=take.edits,clip=take.clip;
+const raster=rasterizer();
+const angles={perspective:take.camera,side:[90,0],rear:[180,4],top:[90,89.98]};
+const view={center:[0,32,-40],span:[145,145],zoom:1,roll:0,yaw:109,pitch:8};
+const show={markers:true,water:true,block:true};
+const markers=new Map(),inputs={};
+let t=take.start,active=angleKeys[0],playing=false,playClock=0,lastTime=0,queued=false,buffer=null;
+let fastUntil=0,quietTimer,drag=null,pan=[0,0],scaleView=1;
+
+function path(points,color,width=1,dash=[]) {
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();
+  points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.stroke();ctx.setLineDash([]);
+}
+function background(c,w,h,waterZ) {
+  ctx.clearRect(0,0,w,h);
+  const spacing=clamp(c.k*20,23,135);
+  ctx.beginPath();
+  for(let x=c.origin[0]%spacing;x<w;x+=spacing){ctx.moveTo(x,0);ctx.lineTo(x,h)}
+  for(let y=c.origin[1]%spacing;y<h;y+=spacing){ctx.moveTo(0,y);ctx.lineTo(w,y)}
+  ctx.strokeStyle='#ccf0ff0a';ctx.lineWidth=1;ctx.stroke();
+  if(!show.water)return;
+  const y=c.project([0,0,waterZ])[1],tilt=abs(c.front[1]),depth=tilt*c.k*90;
+  const g=ctx.createLinearGradient(0,y-depth-2,0,y+max(depth,h*.45));
+  g.addColorStop(0,'#1cc9df00');g.addColorStop(.25,'#19bbd454');g.addColorStop(1,'#0e597a6b');
+  ctx.fillStyle=g;ctx.fillRect(0,y-depth-2,w,h+depth+2-y);
+  ctx.globalAlpha=1-soft((tilt-.16)/.55);
+  path([[0,y],[w,y]],'#8bf2efaa',1.3);
+  for(let j=0;j<16;j++) {
+    const start=(j*73.5+c.origin[0]*.2)%w;
+    const height=y+5+8*(j%4)+4*sin(j*4);
+    path([[start,height],[start+29+j%4*14,height]],'#8ae9fa30');
+  }
+  ctx.globalAlpha=1;
+}
+function immerse(pixels,frame,c,width){
+  const xStep=c.right[1]/c.k,yStep=-c.up[1]/c.k,zStep=c.front[1]/c.k;
+  const base=-dot(c.origin,[xStep,yStep,zStep]);
+  for(let i=0;i<frame.id.length;i++){
+    if(!frame.id[i])continue;
+    const y=base+i%width*xStep+floor(i/width)*yStep+frame.depth[i]*zStep;
+    if(y>.6)continue;
+    const b=4*i,blend=.18+.38*clamp(-y/49),rim=clamp(1-abs(y)*1.55)*76;
+    pixels[b]=lerp(pixels[b],13,blend)+rim;
+    pixels[b+1]=lerp(pixels[b+1],166,blend)+rim;
+    pixels[b+2]=lerp(pixels[b+2],205,blend)+rim;
+  }
+}
+
+function render(f,fast) {
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  const dpr=clamp(window.devicePixelRatio||1,1,2);
+  const W=round(w*dpr),H=round(h*dpr);
+  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  fit(f,w,h);
+  const c=camera(w,h,view);scaleView=c.k;
+  background(c,w,h,waterLevelAt(f));
+  environment(f,c,w,h);
+  const density=min(fast?1:dpr*1.14,sqrt((fast?330000:1570000)/(w*h)));
+  const ow=round(w*density),oh=round(h*density);
+  if(!buffer||off.width!==ow||off.height!==oh) {
+    off.width=ow;off.height=oh;buffer=paint.createImageData(ow,oh);
+  }
+  const scene=sceneFor(f);
+  const frame=raster(buffer.data,ow,oh,scene,view,style3D,fast);
+  if(show.water)immerse(buffer.data,frame,camera(ow,oh,view),ow);
+  paint.putImageData(buffer,0,0);ctx.drawImage(off,0,0,w,h);
+  annotate(f,c,w,h);
+  afterDraw(f);
+}
+
 function rangeFill(el) {
   el.style.setProperty('--p',(el.value-el.min)/(el.max-el.min)*100+'%');
 }
@@ -1180,32 +1392,244 @@ function setActive(key){
   for(const k of angleKeys)inputs[k].panel.classList.toggle('selected',k===active);
   request();
 }
-function refreshKeys(){
-  const keys=$('keys');keys.replaceChildren();
-  for(const pos of [...edits.keys()].sort((a,b)=>a-b)) {
-    const btn=document.createElement('button');
-    btn.type='button';btn.title='К правке на кадре '+(pos+1);btn.setAttribute('aria-label',btn.title);
-    btn.style.left=(pos-take.start)/(take.end-take.start)*100+'%';btn.onclick=()=>seek(pos);
-    keys.append(btn);
+// В каждой попытке свои ключи, история и файл проекта. Номера кадров в
+// интерфейсе и JSON отсчитываются от единицы, в модели — от нуля.
+const keyFormat='backstroke-keys-v1';
+const recording=s=>s.clip.id||'start-'+s.lane;
+const storageName=s=>keyFormat+'/'+recording(s);
+const orderedFrames=s=>[...s.edits.keys()].sort((a,b)=>a-b);
+const activeAngles=(s,n)=>angleKeys.filter(k=>canKey(s,n,k));
+function keyProjectData(source){
+  return {format:keyFormat,recording:recording(source),interpolation:source.interpolation,
+    keys:orderedFrames(source).map(n=>({frame:n+1,angles:source.edits.get(n)}))};
+}
+function readKeys(source,raw){
+  const data=JSON.parse(raw);
+  if(data?.format!==keyFormat)throw Error('Нужен JSON ключевых кадров этой модели.');
+  if(data.recording!==recording(source))throw Error('Этот файл относится к другой записи.');
+  const invalid=()=>{throw Error('Проверьте номера кадров, углы и режим перехода в файле.')};
+  if(!['angles','motion'].includes(data.interpolation)||!Array.isArray(data.keys)||
+     data.keys.length>source.base.size)invalid();
+  const keys=new Map();
+  for(const item of data.keys){
+    if(!Number.isInteger(item?.frame))invalid();
+    const n=item.frame-1,angles=item.angles;
+    if(!source.base.has(n)||keys.has(n)||!angles||typeof angles!=='object'||
+       Array.isArray(angles)||!Object.keys(angles).length)invalid();
+    const values={};
+    for(const [k,v] of Object.entries(angles)){
+      if(!angleKeys.includes(k)||!canKey(source,n,k)||!Number.isFinite(v)||
+         v<controls[k].min-1e-7||v>controls[k].max+1e-7)invalid();
+      values[k]=clamp(v,controls[k].min,controls[k].max);
+    }
+    keys.set(n,values);
+  }
+  return {keys,mode:data.interpolation};
+}
+function replaceKeys(source,state){
+  source.edits.clear();
+  for(const [n,values] of state.keys)source.edits.set(n,values);
+  source.interpolation=state.mode;
+  source.curvesCache=null;
+}
+for(const source of takes){
+  source.undo=[];source.redo=[];source.storage='Правки сохраняются в браузере';
+  let raw;
+  try{raw=localStorage.getItem(storageName(source))}
+  catch{source.storage='Автосохранение недоступно. Используйте JSON.'}
+  if(raw){
+    try{
+      replaceKeys(source,readKeys(source,raw));
+      source.storage='Правки восстановлены из браузера';
+    }catch{source.storage='Не удалось прочитать сохранённые ключи.'}
   }
 }
-function edit(key,value) {
-  if(!Number.isFinite(value))return;
-  pause();setActive(key);
-  const first=!edits.has(t);
-  editAngle(take,t,key,value,$('lockLegs').checked);
-  if(first)refreshKeys();
+function saveLocal(){
+  try{
+    localStorage.setItem(storageName(take),JSON.stringify(keyProjectData(take)));
+    take.storage='Сохранено в этом браузере';
+  }catch{take.storage='Автосохранение недоступно. Сохраните JSON.'}
+}
+function keyNotice(message=''){
+  $('keyNotice').textContent=message;$('keyNotice').hidden=!message;
+}
+let keyFrames=[],draggedSlider=null,currentMarker=null;
+const keyMarkers=new Map();
+const snapshot=()=>({frame:t,keys:new Map(edits),mode:take.interpolation});
+function refreshKeys(){
+  const keys=$('keys'),list=$('keyList');
+  keys.replaceChildren();list.replaceChildren();keyMarkers.clear();currentMarker=null;
+  keyFrames=orderedFrames(take);
+  const prompt=document.createElement('option');
+  prompt.value='';prompt.disabled=true;list.append(prompt);
+  for(const pos of keyFrames){
+    const btn=document.createElement('button'),option=document.createElement('option');
+    const pinned=angleKeys.filter(k=>k in edits.get(pos));
+    const names=pinned.map(k=>controls[k].name).join(', ');
+    const label='Кадр '+(pos+1);
+    btn.type='button';btn.title=label+' · '+names;btn.setAttribute('aria-label',btn.title);
+    btn.style.left=(pos-take.start)/(take.end-take.start)*100+'%';
+    btn.onclick=()=>seek(pos);keys.append(btn);keyMarkers.set(pos,btn);
+    const total=activeAngles(take,pos).length;
+    option.value=pos;option.textContent=label+' · '+(pinned.length===total?
+      'вся поза':pinned.length+' из '+total);
+    list.append(option);
+  }
+  list.disabled=!edits.size;
+  $('editCount').textContent=edits.size;
+  $('keyStorage').textContent=take.storage;
+  $('interpolation').value=take.interpolation;
+  $('keyTarget').min=take.start+1;$('keyTarget').max=take.end+1;
+  $('keyTarget').placeholder=(take.start+1)+'–'+(take.end+1);
+}
+function keyHint(){
+  const motion=take.interpolation==='motion';
+  const nodes=keyFrames.filter(n=>active in edits.get(n));
+  if(nodes.length===1)return controls[active].name+' · ключ на кадре '+(nodes[0]+1)+
+    '. Измените этот угол ещё на одном кадре для плавного перехода.';
+  if(nodes.length>1&&t>=nodes[0]&&t<=nodes.at(-1)){
+    const i=max(1,nodes.findIndex(n=>n>=t)),a=nodes[i-1],b=nodes[i];
+    return controls[active].name+' · кадры '+(a+1)+'–'+(b+1)+'. '+
+      (motion?'Меняется поправка к движению записи.':'Плавный переход от '+round(edits.get(a)[active])+
+       '° до '+round(edits.get(b)[active])+'°.');
+  }
+  return motion?'Меняются поправки к исходным углам. Движение между позами сохраняется.':
+    'Измените один угол на двух кадрах. Ромб у ползунка ставит или снимает ключ.';
+}
+function updateKeys(){
+  const here=edits.get(t),full=here&&activeAngles(take,t).every(k=>k in here);
+  const selected=keyMarkers.get(t);
+  if(currentMarker!==selected){
+    currentMarker?.removeAttribute('aria-current');
+    currentMarker=selected;currentMarker?.setAttribute('aria-current','true');
+  }
+  const list=$('keyList');
+  list.children[0].textContent='Кадр '+(t+1)+(edits.size?' · к ключу…':' · без ключей');
+  list.value=here?String(t):'';
+  $('prevKey').disabled=!edits.size||t<=keyFrames[0];
+  $('nextKey').disabled=!edits.size||t>=keyFrames.at(-1);
+  $('addKey').disabled=!!full;
+  $('addKey').textContent=full?'Поза записана':'+ Вся поза';
+  $('remove').disabled=$('moveKey').disabled=$('copyKey').disabled=!here;
+  $('reset').disabled=!edits.size;
+  $('undo').disabled=!take.undo.length;$('redo').disabled=!take.redo.length;
+  $('keyHint').textContent=keyHint();
+  for(const k of angleKeys){
+    const pin=inputs[k].pin,on=!!here&&k in here;
+    pin.disabled=!canKey(take,t,k);
+    pin.setAttribute('aria-pressed',String(on));
+    pin.title=(on?'Снять ключ':'Поставить ключ')+' · '+controls[k].name;
+    pin.setAttribute('aria-label',pin.title);
+  }
+}
+function finishKeys(changedList=true){
+  saveLocal();
+  if(changedList)refreshKeys();
+  else $('keyStorage').textContent=take.storage;
   updateUI(atPhase(t));request(true);
 }
+// На всё перетаскивание ползунка нужна одна операция отмены.
+// Объекты углов в снимках не меняются, setKey заменяет их целиком.
+function changeKeys(change,slider=null){
+  pause();keyNotice();
+  const continued=slider&&slider===draggedSlider;
+  if(!continued){
+    take.undo.push(snapshot());
+    if(take.undo.length>60)take.undo.shift();
+  }
+  draggedSlider=slider;
+  take.redo.length=0;
+  change();finishKeys(!continued);
+}
+function historyStep(redo){
+  const stack=redo?take.redo:take.undo;
+  if(!stack.length)return;
+  pause();draggedSlider=null;keyNotice();
+  (redo?take.undo:take.redo).push(snapshot());
+  const state=stack.pop();replaceKeys(take,state);t=state.frame;
+  finishKeys();
+}
+function edit(key,value,slider=null) {
+  if(!Number.isFinite(value)||!canKey(take,t,key))return;
+  setActive(key);
+  changeKeys(()=>editAngle(take,t,key,value,$('lockLegs')?.checked),slider);
+}
+function pinAngle(key){
+  if(!canKey(take,t,key))return;
+  setActive(key);
+  changeKeys(()=>{
+    const updated={...edits.get(t)};
+    if(key in updated)delete updated[key];
+    else updated[key]=atPhase(t)[key];
+    setKey(take,t,updated);
+  });
+}
+function transferKey(copy){
+  const n=$('keyTarget').valueAsNumber-1,values=edits.get(t);
+  if(!values)return;
+  if(!Number.isInteger(n)||!take.base.has(n))
+    return keyNotice('Введите номер кадра от '+(take.start+1)+' до '+(take.end+1)+'.');
+  if(edits.has(n))return keyNotice('На этом кадре уже есть ключ. Выберите свободный кадр.');
+  if(Object.keys(values).some(k=>!canKey(take,n,k)))
+    return keyNotice('На этом кадре крен зафиксирован. Снимите ключ крена или выберите другой кадр.');
+  changeKeys(()=>{
+    if(!copy)setKey(take,t,{});
+    setKey(take,n,{...values});t=n;
+  });
+  $('keyTarget').value='';
+}
+function applyKeyFile(raw){
+  // Сначала проверяем всё содержимое. Неудачная загрузка не затрагивает проект.
+  const state=readKeys(take,raw);
+  changeKeys(()=>{
+    replaceKeys(take,state);
+    t=orderedFrames(take)[0]??take.start;
+  });
+  keyNotice('Загружено ключевых кадров · '+edits.size);
+}
+$('addKey').onclick=()=>changeKeys(()=>setKey(take,t,frameAngles(take,t)));
+$('remove').onclick=()=>changeKeys(()=>setKey(take,t,{}));
+$('reset').onclick=()=>changeKeys(()=>{edits.clear();take.curvesCache=null});
+$('undo').onclick=()=>historyStep(false);
+$('redo').onclick=()=>historyStep(true);
+$('keyList').onfocus=$('keyList').onpointerdown=pause;
+$('keyList').onchange=()=>seek(Number($('keyList').value));
+$('prevKey').onclick=()=>seek(keyFrames.filter(n=>n<t).at(-1)??t);
+$('nextKey').onclick=()=>seek(keyFrames.find(n=>n>t)??t);
+$('interpolation').onchange=()=>changeKeys(()=>{take.interpolation=$('interpolation').value});
+$('keyTarget').onfocus=pause;
+$('moveKey').onclick=()=>transferKey(false);
+$('copyKey').onclick=()=>transferKey(true);
+$('saveKeys').onclick=()=>{
+  pause();
+  const a=document.createElement('a');
+  const data=new Blob([JSON.stringify(keyProjectData(take),null,2)],{type:'application/json'});
+  a.href=URL.createObjectURL(data);a.download='backstroke-'+recording(take)+'-keys.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+$('loadKeys').onclick=()=>{pause();$('keyFile').click()};
+$('keyFile').onchange=async e=>{
+  const file=e.target.files[0],source=take;
+  e.target.value='';
+  if(!file)return;
+  if(file.size>512*1024)return keyNotice('Файл слишком велик для проекта ключевых кадров.');
+  try{
+    const raw=await file.text();
+    if(source===take)applyKeyFile(raw);
+  }catch(err){keyNotice(err instanceof SyntaxError?'Не удалось прочитать JSON.':err.message)}
+};
 for(const key of angleKeys){
   const {name,min:lo,max:hi}=controls[key],panel=document.createElement('div');
   panel.className='joint';
-  panel.innerHTML='<div class="row"><label for="'+key+'">'+name+'</label><div class="value"><input type="number" step="1" aria-label="'+name+', градусы"><span>°</span></div></div>'+
+  panel.innerHTML='<div class="row"><button class="pinAngle" type="button" aria-label="Поставить ключ · '+name+'" aria-pressed="false"></button>'+
+    '<label for="'+key+'">'+name+'</label><div class="value"><input type="number" step="1" aria-label="'+name+', градусы"><span>°</span></div></div>'+
     '<input type="range" id="'+key+'" step="1"><div class="row limits"><span>'+lo+'°</span><span></span><span>'+hi+'°</span></div>'+
     (key==='lean'?'<label class="lock"><input type="checkbox" id="lockLegs" checked>При наклоне оставлять ноги на месте</label>':'');
   $('sliders').append(panel);
   const slider=$(key),number=panel.querySelector('input[type=number]');
-  inputs[key]={panel,slider,number,hint:panel.querySelector('.limits span:nth-child(2)')};
+  const pin=panel.querySelector('.pinAngle');
+  inputs[key]={panel,slider,number,pin,hint:panel.querySelector('.limits span:nth-child(2)')};
+  pin.onclick=()=>pinAngle(key);
   if(key==='lean'){
     inputs[key].low=panel.querySelector('.limits span:first-child');
     inputs[key].high=panel.querySelector('.limits span:last-child');
@@ -1216,7 +1640,8 @@ for(const key of angleKeys){
     field.onfocus=()=>{pause();setActive(key)};
   }
   panel.onpointerdown=()=>{pause();setActive(key)};
-  slider.oninput=()=>edit(key,slider.valueAsNumber);
+  slider.oninput=()=>edit(key,slider.valueAsNumber,slider);
+  slider.onchange=slider.onblur=slider.onpointercancel=()=>{draggedSlider=null};
   number.onchange=()=>edit(key,number.valueAsNumber);
   number.onblur=()=>{number.value=round(atPhase(t)[key])};
   number.onkeydown=e=>{if(e.key==='Enter')number.blur()};
@@ -1231,10 +1656,7 @@ function updateUI(state) {
   $('time').value=t;rangeFill($('time'));
   $('progress').value='Кадр '+(t+1)+' · '+seconds.toFixed(2).replace('.',',')+' с';
   $('time').setAttribute('aria-valuetext',$('progress').value);
-  const phase=t===take.stops[index]?stops[index]:
-    t>take.lift&&t<take.entry?'Полёт':t>take.release&&t<take.lift?'Мах и толчок':
-    t>take.entry&&t<take.stops[5]?'Погружение':stops[index];
-  $('phase').textContent=phase;
+  $('phase').textContent=phaseLabel(index);
   $('prev').disabled=t===take.start;$('next').disabled=t===take.end;
   if(!$('reference').hidden && $('photo').dataset.id!==clip.name+t){
     const data=clip.frames[offset];
@@ -1242,16 +1664,12 @@ function updateUI(state) {
     $('photo').dataset.id=clip.name+t;
     $('frameStamp').textContent='Кадр '+(t+1);
   }
-  const approx=t>=take.entry;
-  $('certainty').classList.toggle('approx',approx);
-  $('certainty').textContent=approx?'После входа кистей подводная часть позы показана приближённо.':
-    edits.has(t)?'Ваша правка. «Кадр рядом» показывает исходную запись без изменений.':
-    'Углы оценены по видео. Выберите точку на модели или передвиньте ползунок.';
+  updateNotes(index,state);
   stopsButtons.forEach((btn,i)=>btn.setAttribute('aria-current',i===index?'step':'false'));
   for(const key of angleKeys) {
     const {slider,number,hint}=inputs[key],value=round(state[key]);
     if(key==='lean'){
-      const limit=leanLimits(state,$('lockLegs').checked);
+      const limit=leanLimits(state,$('lockLegs')?.checked);
       slider.min=number.min=limit.min;slider.max=number.max=limit.max;
       inputs.lean.low.textContent=limit.min+'°';
       inputs.lean.high.textContent=limit.max+'°';
@@ -1263,9 +1681,7 @@ function updateUI(state) {
     if(document.activeElement!==number)number.value=value;
     if(key==='shoulder')hint.textContent=value<0?'Сгибание':value>0?'Разгибание':'Вдоль тела';
   }
-  $('remove').disabled=playing||!edits.has(t);
-  $('reset').disabled=!edits.size;
-  $('editCount').textContent=!edits.size?'Исходная поза':edits.has(t)?'Правка · кадр '+(t+1):'Поз с правками · '+edits.size;
+  updateKeys();
 }
 function request(fast=false) {
   if(fast && !playing) {
@@ -1283,7 +1699,7 @@ function draw(now) {
     if(t>=take.end)pause();
   }
   const state=atPhase(t);
-  updateUI(state);render(solveStart(state),playing||now<fastUntil);
+  updateUI(state);render(solvePose(state),playing||now<fastUntil);
   if(playing)request();
 }
 function syncPlay(){
@@ -1300,22 +1716,25 @@ function playOrPause() {
   playClock=clip.pts[t-take.start];
   playing=true;lastTime=performance.now();syncPlay();request();
 }
-function seek(pos) {pause();t=round(clamp(pos,take.start,take.end));request(true)}
+function seek(pos) {
+  pause();draggedSlider=null;keyNotice();
+  t=round(clamp(pos,take.start,take.end));request(true);
+}
 function switchTake(index) {
-  pause();
+  pause();draggedSlider=null;keyNotice();$('keyTarget').value='';
   const previous=take, next=takes[index];
   if(previous!==next) {
     // Сопоставляем по двум ближайшим событиям, не по времени разных записей.
     const event=previous.stops.reduce((last,n,i)=>t>=n?i:last,0);
     const lower=previous.stops[event],upper=previous.stops[event+1]??previous.end;
-    const fraction=(t-lower)/(upper-lower);
+    const fraction=(t-lower)/max(1,upper-lower);
     t=round(lerp(next.stops[event],next.stops[event+1]??next.end,fraction));
     take=next;edits=take.edits;clip=take.clip;model=makeSwimmer();
   }
   $('time').min=take.start;$('time').max=take.end;
   $('fileName').textContent=clip.name;
   for(const btn of $('attempts').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.source)===index));
-  const sign=index?-1:1;
+  const sign=viewSign(index);
   angles.perspective=take.camera;angles.side=[90*sign,0];angles.top=[90*sign,89.98];
   const selected=$('cameras').querySelector('[aria-pressed=true]')?.dataset.camera;
   if(selected)[view.yaw,view.pitch]=angles[selected];
@@ -1324,6 +1743,7 @@ function switchTake(index) {
 $('prev').onclick=()=>seek(t-1);$('next').onclick=()=>seek(t+1);
 $('return').onclick=()=>seek(take.start);
 $('compare').onclick=()=>{
+  if(!clip.frames)return;
   const on=$('reference').hidden;
   $('reference').hidden=!on;$('screens').classList.toggle('split',on);
   $('compare').setAttribute('aria-pressed',String(on));request();
@@ -1332,8 +1752,6 @@ for(const btn of $('attempts').querySelectorAll('button'))btn.onclick=()=>switch
 $('play').onclick=playOrPause;
 $('time').onpointerdown=pause;
 $('time').oninput=()=>seek($('time').valueAsNumber);
-$('remove').onclick=()=>{pause();edits.delete(t);refreshKeys();request()};
-$('reset').onclick=()=>{pause();edits.clear();refreshKeys();request()};
 for(const key in show) {
   $(key).onclick=()=>{show[key]=!show[key];$(key).setAttribute('aria-pressed',String(show[key]));request()};
 }
@@ -1382,6 +1800,10 @@ canvas.onpointerup=e=>{
 canvas.onpointercancel=()=>{drag=null};
 canvas.ondblclick=fitAgain;
 document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.target.matches('input[type=number]')&&
+     (e.code==='KeyZ'||e.code==='KeyY')){
+    e.preventDefault();historyStep(e.code==='KeyY'||e.shiftKey);return;
+  }
   if(e.target.matches('input,select,summary')||e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.target.matches('button')&&e.code==='Space')return;
   if(e.code==='Space'){e.preventDefault();playOrPause();return}
@@ -1394,7 +1816,7 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('resize',()=>request());
 if(window.ResizeObserver)new ResizeObserver(()=>request()).observe($('stage'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-switchTake(0);setActive('lean');
+switchTake(0);setActive(angleKeys[0]);
 
 // Base85 упаковывает четыре байта WebP в пять символов. В build.py
 // символ '<' заменён точкой, чтобы содержимое не прерывало тег script.

@@ -1,0 +1,2023 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf1f3">
+<title>Поворот на спине · Атлас движения</title>
+<style>
+:root{
+  color-scheme:light;
+  font:15px/1.42 "Segoe UI",system-ui,sans-serif;
+  color:#132f42;background:#eaf1f3;
+  --ink:#122f40;--main:#057b77;--dim:#506b7a;--line:#dae6e9;--aqua:#56e4d1;
+}
+*{box-sizing:border-box}
+body{max-width:1520px;margin:auto;padding:clamp(12px,2.6vw,38px);padding-top:clamp(12px,2vw,26px)}
+button,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--main)}
+button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;white-space:nowrap}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #e99d43;outline-offset:3px}
+svg{stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;display:block;width:19px;height:19px;pointer-events:none}
+.symbols{position:absolute;width:0;height:0}
+header,.row,.heading,.playline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:20px}.heading{gap:14px}.brand{width:49px;height:49px;flex:none}
+.eyebrow{color:#486572;font-size:10.5px;font-weight:750;letter-spacing:.17em}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,2.1vw,32px);line-height:1.17;letter-spacing:-.025em}
+h2{font-size:21px;letter-spacing:-.025em}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:#536470;font-weight:550}
+.status:before{content:"";width:8px;height:8px;flex:none;background:#11887d;border-radius:50%}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(338px,27vw,384px);gap:20px;align-items:start}
+.model,aside{background:#fff;border:1px solid #d7e4e7;border-radius:21px;box-shadow:0 4px 20px #0c325209;min-width:0}
+.model{overflow:hidden;position:sticky;top:12px}
+#stage{position:relative;height:clamp(422px,calc(100svh - 350px),765px);container-type:inline-size;background:radial-gradient(ellipse at 53% 38%,#20465a,#0a2233 82%);overflow:hidden}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;outline-offset:-4px!important}
+canvas:active{cursor:grabbing}
+.rail,.layers{position:absolute;display:flex;gap:3px;color:#e3eff2;font-size:13px;align-items:center}
+.rail,.layers button{background:#081f30da;border:1px solid #d1ffff2b;backdrop-filter:blur(6px);border-radius:11px}
+.rail{padding:4px;top:17px}
+#cameras{left:18px}.zoom{right:18px}
+.rail button,.layers button{min-height:33px;padding:0 12px;border-radius:7px}
+.rail button[aria-pressed=true]{color:#112f43;background:#e3f6f7}
+.zoom button{font:500 21px system-ui;width:33px;padding:0}
+.layers{bottom:17px;left:18px;gap:7px}
+.layers button{height:36px;border-radius:10px;color:#c3cfd4;font-size:12.5px}
+.layers button[aria-pressed=true]{color:#88f1df;border-color:#66e6cf66}
+button:enabled:hover{filter:brightness(1.1)}
+.rail button:hover,.layers button:hover{background-color:#33586d}
+#warning{position:absolute;bottom:62px;left:18px;right:18px;width:fit-content;color:#ffe0a7;background:#412f22e6;font-size:13px;padding:6px 10px;border-radius:8px;pointer-events:none}
+.timeline{padding:16px clamp(14px,2vw,26px) 18px}
+.playline{gap:18px}
+#play{background:var(--main);color:white;border-radius:50%;width:46px;height:46px;flex:none}
+#play svg{width:21px;height:21px}
+.scrub{flex:1;min-width:0}
+#progress{font-variant-numeric:tabular-nums;font-weight:650;color:#287073}
+#ruler{position:relative;height:32px;display:flex;align-items:center}
+#keys{position:absolute;inset:0 9px;pointer-events:none}
+#keys button{position:absolute;transform:translateX(-50%);top:-5px;width:14px;height:14px;pointer-events:auto;z-index:2}
+#keys button[aria-current=true]:before{box-shadow:0 0 0 2px var(--main)}
+#keys button:before{content:"";width:8px;height:8px;transform:rotate(45deg);background:#df8038;border:1px solid white}
+#stops{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+#stops button{font-size:13px;height:35px;border-radius:8px;background:#f0f5f6;color:#48616f}
+#stops button[aria-current=step]{background:#d3f4ef;color:#006c65}
+#stops button:hover{box-shadow:inset 0 0 0 1px #378b8d}
+aside{padding:21px 22px 19px}
+#reset{font-size:13px;color:var(--main);min-height:30px}
+#reset svg{width:16px}
+.sub,.guide{color:var(--dim);font-size:13px}
+.sub{margin:4px 0 12px}
+.joint{padding:9px 12px 7px;border:1px solid transparent;border-radius:12px;margin:1px -10px 3px}
+.joint.selected{border-color:#b3e3dd;background:#f0fbf8}
+.joint .row{gap:5px}
+.joint .row label{margin-right:auto;line-height:1.18}
+.joint label{font-size:14.5px;font-weight:650;cursor:pointer}
+.joint.selected label{color:#036b68}
+.joint .lock{display:flex;align-items:center;gap:7px;margin:6px 0 2px;font-size:12.5px;font-weight:500}
+.lock input{flex:none;width:16px;height:16px;margin:0}
+.value{display:flex;align-items:center;gap:1px;border:1px solid #cfdee1;background:white;border-radius:7px;color:#1b4c59;flex:none;padding:2px 7px 2px 0}
+.value input{font-weight:650;width:57px;height:27px;padding:0 0 0 3px;border:0;text-align:right;background:none;cursor:text;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+.value input::-webkit-inner-spin-button{appearance:none}
+input[type=range]{width:100%;margin:0;appearance:none;background:transparent;display:block;height:27px;touch-action:pan-y;--fill:var(--main);--rest:#d8e5e7}
+input[type=range]::-webkit-slider-runnable-track{border-radius:5px;height:5px;background:linear-gradient(to right,var(--fill) var(--p),var(--rest) var(--p))}
+input[type=range]::-moz-range-track{border-radius:5px;height:5px;background:linear-gradient(to right,var(--fill) var(--p),var(--rest) var(--p))}
+input[type=range]::-webkit-slider-thumb{appearance:none;height:17px;width:17px;border-radius:50%;margin-top:-6px;background:var(--fill);border:2px solid #fff;box-shadow:0 1px 5px #00524b50}
+input[type=range]::-moz-range-thumb{height:14px;width:14px;border-radius:50%;background:var(--fill);border:2px solid #fff;box-shadow:0 1px 5px #00524b50}
+.limits{font-size:11.5px;color:#586f7a;font-variant-numeric:tabular-nums}
+.limits span:nth-child(2){font-weight:600;color:#096e6d}
+.guide{padding-top:13px;line-height:1.5}
+details{margin-top:9px}
+details p{margin-top:8px}
+summary{color:var(--main);cursor:pointer;font-weight:600}
+@media(max-width:1050px){
+  body{padding:16px}main{gap:12px;grid-template-columns:minmax(0,1fr) 325px}
+  aside{padding:17px}#stops{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:820px){
+  main{display:flex;flex-direction:column}.model,aside{width:100%;position:static}
+  #stage{height:clamp(345px,51svh,580px)}
+  #sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 13px}
+  #sliders .joint:first-child{grid-column:1/-1}
+  .joint{margin:0;padding:8px}
+  header{padding-bottom:13px}
+  .sub{margin-bottom:9px}
+}
+@media(max-width:600px){
+  body{padding:10px}.brand{width:39px;height:39px}.heading{gap:8px}
+  header{gap:6px}.status{max-width:110px;font-size:11px;line-height:1.2}
+  .eyebrow{font-size:9px}h1{font-size:20px}h2{font-size:18px}
+  .rail{top:10px;padding:3px;gap:0;font-size:12px}
+  .rail button{min-height:31px;padding:0 8px}
+  .zoom button{width:29px;padding:0}.zoom{right:10px}
+  #cameras,.layers{left:10px}
+  .layers{bottom:10px}.layers button{font-size:12px;padding:0 9px;height:32px;gap:4px}
+  #warning{left:10px;bottom:48px}
+  aside{padding:14px}#sliders{display:block}.joint{margin:3px -6px}
+  .timeline{padding:10px 13px 13px}.playline{gap:13px}#play{height:40px;width:40px}
+  #stops{margin-top:3px;gap:4px}#stops button{height:31px;font-size:12px}
+  .model,aside{border-radius:15px}
+}
+@media(max-width:375px){
+  #cameras button{padding:0 5px}.zoom button{width:24px}
+  .brand{display:none}.layers button{padding:0 6px}
+}
+.record,.options,.step{display:flex;align-items:center}
+.record{justify-content:space-between;gap:8px;padding:11px 18px;font-size:14px}
+.options,.step{gap:4px}
+.options{background:#eaf1f3;padding:3px;border-radius:10px}
+.options button,#compare,.transport button,.transport select{padding:6px 13px;min-height:33px;border-radius:7px}
+.options button[aria-pressed=true]{background:white;color:#0a6666;box-shadow:0 1px 4px #163d501a}
+.options button:before{content:"";width:9px;height:9px;border-radius:50%;background:#223867}
+.options button+button:before{background:#c03036}
+#compare{color:#126964;border:1px solid #c7dedf}
+#compare[aria-pressed=true]{background:#d3f4ef;border-color:#68b9af}
+#screens.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:#3a5666}
+#reference{margin:0;background:#102938;color:#dceced;min-width:0;position:relative}
+#reference:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:space-around}
+#photo{width:100%;height:auto;max-height:100%;object-fit:contain;position:absolute;inset:0;margin:auto}
+#reference p,figcaption{width:100%;position:absolute;z-index:1;left:0;background:#0b2536dc}
+#reference p{bottom:0;font-size:12px;padding:10px 14px}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px;top:0;padding:14px;font-size:13px;flex-wrap:wrap}
+#progress{font-size:13px}
+.transport{margin:3px 0 12px;color:#31576a;font-size:13px;justify-content:flex-start}
+.transport button,.transport select{font:600 13px "Segoe UI",system-ui,sans-serif;background:white;border:1px solid #d6e3e6;cursor:pointer;color:inherit}
+.transport select{margin-left:auto}
+.transport button:hover:enabled{background:#eaf3f4}
+#certainty{padding:9px 11px;font-size:12.5px;line-height:1.4;background:#edf4f7;color:#44606e;border-radius:8px}
+#certainty.approx{background:#fff3dd;color:#76501f}
+@container (max-width:460px){
+ .rail{top:9px;padding:2px;gap:0;font-size:12px}.rail button{padding:0 7px}
+ .zoom button{padding:0;width:27px}.zoom{right:9px}#cameras{left:9px}
+ .layers{left:9px;bottom:9px}.layers button{padding:0 7px;height:32px;gap:3px}
+}
+@container (max-width:340px){
+ .zoom{top:54px;flex-direction:column}.layers button{font-size:11px;padding:0 5px}
+}
+@media(max-width:1150px){
+  #screens.split{display:block}
+  #reference:not([hidden]){height:clamp(240px,34svh,400px)}
+  #screens.split #stage{height:clamp(345px,44svh,550px)}
+  .model:has(.split){position:static}
+}
+@media(max-width:820px){
+  #stage{height:clamp(350px,50svh,570px)}
+}
+@media(max-width:600px){
+  .record{padding:8px;gap:4px;font-size:12px}.options{gap:1px}
+  .options button,#compare,.transport button,.transport select{padding:5px 7px;min-height:32px}
+  #compare svg{display:none}.options button:before{width:7px;height:7px}
+  #progress{font-size:11px}.scrub strong{font-size:13px}.transport{gap:6px}
+  .transport button,.transport select{font-size:12px}
+  #reference p,figcaption{font-size:11px;padding:6px 8px}
+}
+
+@media(max-width:410px){
+ .timeline{padding-left:10px;padding-right:10px}
+ .playline{gap:9px}.scrub .row{gap:3px;flex-wrap:wrap}
+ .transport{gap:4px}
+}
+
+/* Управление ключами одно для трёх моделей. */
+#keyEditor{--field:#f0f6f7;--surface:#fff;--highlight:#087c77;
+  margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:13px}
+.dark #keyEditor{--field:#1c3a49;--surface:#122d3a;--highlight:#10776f}
+#keyEditor [hidden]{display:none!important}
+#keyHeading{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:19px}
+#editCount{font-size:13px;color:var(--main);background:var(--field);border-radius:18px;
+  padding:3px 7px;min-width:24px;text-align:center;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+.keyHistory{display:flex;gap:3px}
+.keyHistory button{width:32px;height:32px;border-radius:8px;color:var(--dim)}
+#redo svg,#nextKey svg{transform:scaleX(-1)}
+.keyNav,.keyActions,.keyTransfer{display:grid;gap:7px;margin-top:9px}
+.keyNav{grid-template-columns:38px minmax(0,1fr) 38px}
+.keyActions{grid-template-columns:1fr 1fr}
+#keyEditor select,#keyEditor input,.keyNav button,.keyActions button,.keyTransfer button{
+  display:block;border:1px solid var(--line);padding:6px 9px;min-width:0;min-height:36px;
+  font-family:inherit;font-size:13px;font-weight:600;line-height:1.25;
+  color:inherit;background:var(--surface);border-radius:9px;cursor:pointer}
+#keyEditor select:focus-visible{outline:3px solid #e99d43;outline-offset:2px}
+#keyEditor select:disabled{opacity:1;cursor:default;color:var(--dim)}
+.keyNav button{display:grid;place-items:center;padding:0}
+#keyEditor button:enabled:hover,.pinAngle:enabled:hover{background:var(--field,#deefef);color:var(--main)}
+#keyEditor #addKey{background:var(--highlight);color:white;border-color:transparent}
+#keyEditor #addKey:disabled{background:var(--field);color:var(--main);opacity:1}
+.keyMode{margin-top:9px;color:var(--dim)}
+#keyEditor .keyMode select{min-height:33px;border:none;background:var(--field);color:var(--main);flex:1}
+#keyEditor p{color:var(--dim);font-size:12.5px;line-height:1.4;margin-top:7px}
+#keyEditor #keyHint{min-height:4.2em}
+.keyActions button{white-space:normal}
+#keyProject{margin-top:9px;padding-top:7px;border-top:1px solid var(--line)}
+#keyProject summary{min-height:24px;padding-top:2px}
+.keyTransfer{grid-template-columns:auto minmax(60px,1fr) auto auto;gap:5px;align-items:center}
+#keyEditor #keyTarget{width:100%;cursor:text;font-weight:500;appearance:textfield;padding:4px;text-align:center}
+#keyTarget::-webkit-inner-spin-button{appearance:none}
+.keyTransfer button{padding:5px}
+#keyEditor #keyStorage{margin-top:3px;font-size:12px}
+#keyEditor #keyStorage:empty{display:none}
+#keyEditor #keyNotice{color:var(--ink);background:var(--field);border-radius:8px;padding:7px}
+#reset{margin-top:4px}
+.pinAngle{height:32px;width:30px;flex:none;border-radius:8px;color:var(--dim)}
+.pinAngle:before{content:"";height:10px;width:10px;border-radius:2px;border:1.6px solid currentColor;transform:rotate(45deg)}
+.pinAngle[aria-pressed=true]:before{background:#e88d3b;border-color:#b76415}
+.dark .pinAngle[aria-pressed=true]:before{background:#ffc46e;border-color:#ffc46e}
+@media(min-width:821px) and (max-height:850px){
+ #stage{height:clamp(300px,calc(100svh - 395px),422px)}
+}
+@media(max-width:820px){
+ #keyEditor{margin-bottom:14px}
+ .keyActions button,.keyNav button,.keyTransfer button,#keyEditor select{min-height:39px}
+ .pinAngle{width:36px;height:36px}
+ .joint .value input,#keyEditor #keyTarget{font-size:16px}
+}
+@media(max-width:820px) and (min-height:600px){
+ /* Модель остаётся видна при прокрутке к углам на телефоне. */
+ .model{display:contents}
+ main{gap:0}
+ .model>.record,.model>#screens,.model>.timeline{width:100%;min-width:0}
+ .record,.timeline{background:white}
+ .record{border-radius:16px 16px 0 0}
+ .timeline{border-radius:0 0 16px 16px;margin-bottom:12px}
+ .dark .record,.dark .timeline{background:#122d3a}
+ #screens:not(.split){position:sticky;top:0;z-index:4}
+ #screens:not(.split) #stage{height:clamp(260px,37svh,420px)}
+ aside input,aside button,aside select{scroll-margin-top:42svh}
+}
+@media(max-width:375px){
+ #keyHeading{font-size:17px}
+ #keyEditor .keyTransfer{grid-template-columns:auto 1fr}
+ #keyEditor .keyTransfer button{grid-column:span 1}
+ #keyEditor button{font-size:12px}
+}
+
+[hidden]{display:none!important}
+#cue{color:var(--dim);font-size:14px;line-height:1.45;min-height:2.9em;margin-top:13px}
+#certainty{padding:10px 12px;border-radius:10px;background:#edf5f8;color:#335667;font-size:13px}
+#stops{grid-template-columns:repeat(6,minmax(0,1fr))}
+#stops button{white-space:normal;line-height:1.2;padding:3px}
+#reference img{height:calc(100% - 86px)}
+#sliders .joint{min-width:0}
+#sliders .joint label{line-height:1.15}
+#sliders .joint.inactive{opacity:.6}
+#sliders input:disabled{cursor:default}
+#sliders .inactive .value{background:#edf4f6}
+#guideText{margin-top:8px}
+#guideLink{display:inline-block;color:var(--main);font-weight:650;margin-top:14px}
+#guideLink:after{content:" →"}
+html.dark{color-scheme:dark;color:#e2f4fa;background:#081e2b;--ink:#e3eef3;--main:#67dbce;--dim:#b2cdd9;--line:#33505c}
+.dark .model,.dark aside,.dark .transport>* button,.dark .transport>button,.dark .transport select,.dark .value{background:#122d3a;color:#e1f0f6;border-color:#324f5e}
+.dark .options,.dark #stops button,.dark #certainty,.dark #sliders .inactive .value{background:#1c3a49;color:#c3dbe6}
+.dark .options button[aria-pressed=true],.dark #compare[aria-pressed=true],.dark #stops button[aria-current=step],.dark .joint.selected{background:#115157;color:#c2fff5;border-color:#17746f}
+.dark .status,.dark .eyebrow,.dark .limits{color:var(--dim)}
+.dark #progress,.dark .limits span:nth-child(2),.dark .joint.selected label,.dark #compare{color:var(--main)}
+.dark #play{color:#103345}
+.dark input[type=range]{--rest:#355668}
+@media(max-width:1110px){#stops{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:690px){
+ .record{flex-wrap:wrap}
+ #cue{min-height:4.35em;margin-top:10px;font-size:13px}
+ #stage{height:clamp(304px,43svh,492px)}
+ #screens.split #stage{height:clamp(250px,34svh,410px)}
+ #reference:not([hidden]){height:clamp(200px,28svh,355px)}
+ #reference img{height:calc(100% - 65px)}
+}
+@media(max-width:425px){
+ .record{font-size:11.5px}
+ .options button,#compare{padding:5px}
+ .options button:before{display:none}
+ .transport button,.transport select{padding:5px;font-size:11.5px}
+ .status{display:none}
+}
+
+/* Одно меню во всех автономных страницах. */
+.atlasBar{--navbg:#fff;--navink:#153342;--navaccent:#066d6b;--navline:#d7e5e8;--navhover:#e4f6f3;
+ background:var(--navbg);border-bottom:1px solid var(--navline);position:relative;z-index:6}
+.dark .atlasBar{--navbg:#102835;--navink:#e8f6fb;--navaccent:#6ce0d4;--navline:#264451;--navhover:#1b4248}
+.atlasNav,.atlasNav a,.atlasMenu summary,.atlasNav #atlasTheme{display:flex;align-items:center}
+.atlasNav{gap:clamp(16px,2.5vw,32px);margin:auto;width:min(94%,1376px);height:66px;min-height:0;
+ font:600 14px/1.25 system-ui,sans-serif;color:var(--navink);white-space:nowrap}
+.atlasNav a,.atlasMenu summary{color:inherit;text-decoration:none;font:inherit;min-height:42px;margin:0;letter-spacing:normal;gap:6px}
+.atlasNav a:hover,.atlasMenu summary:hover,.atlasNav a[aria-current=page]:not(.atlasHome){color:var(--navaccent);text-decoration:underline;text-underline-offset:6px}
+.atlasNav a.atlasHome{gap:10px;font-size:17px;font-weight:750;letter-spacing:-.035em;margin-right:auto}
+.atlasNav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.atlasNav .atlasHome svg{width:36px;height:36px}
+.atlasBack,.atlasBar:not([data-section=index]) .atlasName{display:none}
+.atlasBar:not([data-section=index]) .atlasBack{display:inline}
+.atlasMenu{position:relative;margin:0;padding:0;border:0;background:transparent;overflow:visible}
+.atlasMenu summary{list-style:none;cursor:pointer;user-select:none}
+.atlasMenu summary::-webkit-details-marker{display:none}
+.atlasMenu[open] summary svg{transform:rotate(180deg)}
+.atlasMenu>div{position:absolute;top:100%;right:0;padding:7px;width:244px;max-width:82vw;border:1px solid var(--navline);
+ background:var(--navbg);border-radius:16px;box-shadow:0 12px 40px #041e3433}
+.atlasMenu>div a{padding:0 12px;border-radius:10px;font-size:14px;min-height:44px}
+.atlasMenu>div a:hover,.atlasNav #atlasTheme:hover,.atlasNav #atlasTheme[aria-pressed=true]{background:var(--navhover)}
+.atlasNav #atlasTheme{justify-content:center;padding:0;background:transparent;border:1px solid var(--navline);color:inherit;
+ min-height:38px;height:38px;width:38px;cursor:pointer;border-radius:50%}
+.atlasBar[data-section=index] .atlasNav{max-width:1176px}
+.atlasBar:is([data-section=start],[data-section=exit],[data-section=turn]){border-radius:16px;border:1px solid var(--navline);margin-bottom:20px}
+.atlasMenu>div a.shortNav{display:none}
+@media(max-width:790px){
+ .atlasNav>a:not(.atlasHome),.atlasBar[data-section=index] .atlasNav>a:not(.atlasHome){display:none}
+ .atlasMenu>div a.shortNav{display:flex}
+ .atlasMenu>div{max-height:calc(100svh - 92px);overflow:auto;right:-5px;max-width:76vw}
+ .atlasBar[data-section=start] .atlasMenu>div{right:0}
+}
+@media(max-width:640px){
+ .atlasNav{height:56px;font-size:13px;gap:14px}
+ .atlasNav a.atlasHome{font-size:14px;gap:6px}
+ .atlasNav .atlasHome svg{width:30px;height:30px}
+ .atlasMenu summary{font-size:0;gap:0;width:32px;justify-content:center}
+ .atlasMenu summary svg{display:none}
+ .atlasMenu summary:before{content:"";width:19px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 -6px,0 6px}
+ .atlasNav #atlasTheme{width:34px;height:34px;min-height:34px}
+ .atlasBar:is([data-section=start],[data-section=exit],[data-section=turn]){margin-bottom:12px}
+}
+@media(max-width:365px){
+ .atlasNav{gap:9px;font-size:12px}
+ .atlasBar:not([data-section=index]) .atlasHome svg{display:none}
+}
+@media print{.atlasBar{display:none}}
+</style>
+</head>
+<body>
+<div class="atlasBar" data-section="turn">
+<nav class="atlasNav" aria-label="Основное меню">
+<a class="atlasHome" href="index.html">
+<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#066f70" stroke="none"/>
+<path d="M7 18l9-6 7-3M15 13l4 5" stroke="#fff" stroke-width="2.4"/><circle cx="24" cy="15" r="2.7" fill="#fff" stroke="none"/>
+<path d="M6 22q3-3 6 0t6 0 6 0 6 0M6 27q3-3 6 0t6 0 6 0 6 0" stroke="#7cf2de"/></svg>
+<span class="atlasName">Атлас движения</span><span class="atlasBack">Главная</span></a>
+<a href="swim.html">Гребок</a><a href="start.html">Старт</a>
+<a href="exit.html">Выход</a><a href="turn.html" aria-current="page">Поворот</a>
+<details class="atlasMenu"><summary aria-label="Материалы"><span>Материалы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div>
+<a class="shortNav" href="swim.html">Гребок на спине</a>
+<a class="shortNav" href="start.html">Старт на спине</a>
+<a class="shortNav" href="exit.html">Выход на спине</a>
+<a class="shortNav" href="turn.html" aria-current="page">Поворот на спине</a>
+<a href="anatomy.html">Анатомический атлас</a>
+<a href="swim.html?mode=edit&amp;group=scapula&amp;t=0.615&amp;side=R">Движение лопатки</a>
+<a href="analysis.html#muscles">Активность мышц</a>
+<a href="cycle.html">Координация</a>
+<a href="analysis.html">Разметка движения</a>
+<a href="cycle.html#study">Библиотека</a>
+</div></details>
+<button type="button" id="atlasTheme" title="Тёмная тема" aria-label="Тёмная тема" aria-pressed="false">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg></button>
+</nav></div>
+<script>
+(()=>{
+ const menu=document.querySelector('.atlasMenu'),theme=document.getElementById('atlasTheme');
+ document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}
+ });
+ if(theme.closest('[data-section="start"]')){theme.remove();return}
+ const apply=dark=>{
+  document.documentElement.classList.toggle('dark',dark);
+  theme.setAttribute('aria-pressed',String(dark));
+ };
+ try{apply(localStorage.getItem('atlas-dark')==='1')}catch{}
+ theme.onclick=()=>{
+  const dark=!document.documentElement.classList.contains('dark');
+  apply(dark);
+  try{localStorage.setItem('atlas-dark',dark?'1':'0')}catch{}
+ };
+})();
+</script>
+
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.2 6.2M4 4v6h6"/></symbol>
+  <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v2"/></symbol>
+  <symbol id="step-icon" viewBox="0 0 24 24"><path d="m13 6-6 6 6 6M18 5v14"/></symbol>
+  <symbol id="run-icon" viewBox="0 0 24 24"><path d="M6 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+  <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="fit-icon" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="joints-icon" viewBox="0 0 24 24"><path d="m7 14 7-7m3 10H9"/><circle cx="6" cy="17" r="3"/><circle cx="16" cy="5" r="2"/><circle cx="19" cy="17" r="2"/></symbol>
+  <symbol id="water-icon" viewBox="0 0 24 24"><path d="M2 9q3 3 6 0t6 0t7 0M2 15q3 3 6 0t6 0t7 0"/></symbol>
+  <symbol id="wall-icon" viewBox="0 0 24 24"><path d="M4 4h16v4H4zM7 8v7m6-7v7M3 15h13v6M3 18h10v3"/></symbol>
+</svg>
+<header>
+  <div class="heading">
+    <div><div class="eyebrow">ПЛАВАНИЕ &nbsp; / &nbsp; 3D</div><h1>Поворот на спине</h1></div>
+  </div>
+  <div class="status">Реконструкция по двум записям</div>
+</header>
+<main>
+  <section class="model" aria-label="Поворот на спине">
+    <div class="record">
+      <div class="options" id="attempts" role="group" aria-label="Выбор попытки">
+        <button data-source="0" aria-pressed="true">Весь поворот</button>
+        <button data-source="1" aria-pressed="false">У стенки</button>
+      </div>
+      <button id="compare" hidden aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg>Кадр рядом</button>
+    </div>
+    <div id="screens">
+    <div id="stage">
+      <canvas tabindex="0" id="view" aria-label="Модель пловца. Перетаскивание вращает вид, колесо меняет масштаб. Стрелки поворачивают камеру."></canvas>
+      <div id="cameras" class="rail" role="group" aria-label="Ракурс">
+        <button data-camera="perspective" aria-pressed="true">3D</button>
+        <button data-camera="side" aria-pressed="false">Сбоку</button>
+        <button data-camera="rear" aria-pressed="false">С торца</button>
+        <button data-camera="top" aria-pressed="false">Сверху</button>
+      </div>
+      <div class="zoom rail">
+        <button id="minus" aria-label="Уменьшить">−</button><button id="fit" title="Вернуть масштаб и центр" aria-label="Вписать модель"><svg><use href="#fit-icon"/></svg></button><button id="plus" aria-label="Увеличить">+</button>
+      </div>
+      <div class="layers" role="group" aria-label="Видимость">
+        <button id="markers" aria-pressed="true"><svg><use href="#joints-icon"/></svg>Углы</button>
+        <button id="water" aria-pressed="true"><svg><use href="#water-icon"/></svg>Вода</button>
+        <button id="block" aria-pressed="true"><svg><use href="#wall-icon"/></svg>Стенка</button>
+      </div>
+      <div id="warning" hidden></div>
+    </div>
+    <figure id="reference" hidden>
+      <figcaption><span id="fileName"></span><b id="frameStamp"></b></figcaption>
+      <img id="photo" alt="Исходный кадр со стороны бассейна">
+      <p>Фрагмент записи · угол съёмки и масштаб могут отличаться</p>
+    </figure>
+    </div>
+    <div class="timeline">
+      <div class="playline">
+        <button id="play" aria-label="Воспроизвести" title="Просмотр · пробел"><svg><use href="#run-icon"/></svg></button>
+        <div class="scrub">
+          <div class="row"><strong id="phase"></strong><output id="progress" for="time"></output></div>
+          <div id="ruler"><div id="keys"></div><input id="time" type="range" step="1" aria-label="Кадр выбранной записи"></div>
+        </div>
+      </div>
+      <div class="row transport">
+        <div class="step"><button id="prev" title="Назад на один кадр">−1 кадр</button><button id="next" title="Вперёд на один кадр">+1 кадр</button></div>
+        <button id="return" title="К началу фрагмента">В начало</button>
+        <select id="speed" aria-label="Скорость относительно видео">
+          <option value=".25">0,25×</option><option selected value=".5">0,5×</option><option value="1">1×</option><option value="2">2×</option>
+        </select>
+      </div>
+      <nav id="stops" aria-label="Фазы движения"></nav>
+      <p id="cue" hidden></p>
+    </div>
+  </section>
+  <aside>
+    <section id="keyEditor" aria-labelledby="keyHeading">
+      <div class="row">
+        <h2 id="keyHeading">Ключевые кадры <span id="editCount">0</span></h2>
+        <div class="keyHistory">
+          <button id="undo" disabled aria-label="Отменить" title="Отменить · Ctrl+Z"><svg><use href="#undo-icon"/></svg></button>
+          <button id="redo" disabled aria-label="Повторить" title="Повторить · Ctrl+Shift+Z"><svg><use href="#undo-icon"/></svg></button>
+        </div>
+      </div>
+      <div class="keyNav">
+        <button id="prevKey" disabled aria-label="Предыдущий ключ" title="Предыдущий ключ"><svg><use href="#step-icon"/></svg></button>
+        <select id="keyList" aria-label="Перейти к ключевому кадру"></select>
+        <button id="nextKey" disabled aria-label="Следующий ключ" title="Следующий ключ"><svg><use href="#step-icon"/></svg></button>
+      </div>
+      <div class="keyActions">
+        <button id="addKey" title="Записать все доступные углы на текущем кадре">+ Вся поза</button>
+        <button id="remove" disabled title="Удалить все ключи на текущем кадре">Удалить ключ</button>
+      </div>
+      <div class="row keyMode">
+        <label for="interpolation">Переход</label>
+        <select id="interpolation">
+          <option value="angles">По углам</option>
+          <option value="motion">С учётом записи</option>
+        </select>
+      </div>
+      <p id="keyHint">Измените угол на двух кадрах. Между ними движение пересчитается автоматически.</p>
+      <details id="keyProject">
+        <summary>Перенос и сохранение</summary>
+        <div class="keyTransfer">
+          <label for="keyTarget">На кадр</label>
+          <input id="keyTarget" inputmode="numeric" type="number" step="1">
+          <button id="moveKey">Перенести</button>
+          <button id="copyKey">Копия</button>
+        </div>
+        <div class="keyActions">
+          <button id="saveKeys">Сохранить JSON</button>
+          <button id="loadKeys">Открыть JSON</button>
+          <input type="file" accept=".json,application/json" id="keyFile" hidden>
+        </div>
+        <p>В файл входят ключи выбранной записи. Загрузка заменит их. Действие можно отменить.</p>
+        <button id="reset" disabled><svg><use href="#reset-icon"/></svg>Сбросить ключи этой записи</button>
+      </details>
+      <p id="keyNotice" role="status" hidden></p>
+      <p id="keyStorage"></p>
+    </section>
+    <h2>Углы модели</h2>
+
+  <p class="sub" id="axis"></p>
+  <div id="sliders"></div>
+  <p id="certainty"></p>
+  <div class="guide">
+    <p>Выберите точку на пловце или измените угол. У локтя, бедра и колена <b>180°</b> означает выпрямление.</p>
+    <details>
+      <summary>Управление и точность модели</summary>
+      <p>Поверните модель пальцем или мышью. Масштаб меняют кнопки «−» и «+» или колесо. Пробел запускает просмотр, стрелки влево и вправо меняют кадр. Когда выбрана сцена, стрелки вращают камеру.</p>
+      <p>Ключ хранит угол на определённом кадре. Ромб рядом с углом ставит или снимает ключ, «+ Вся поза» записывает все доступные углы. На шкале ромб ведёт к этому кадру. До первого и после последнего ключа угол плавно возвращается к записи у ближайшей опорной позы.</p>
+      <p id="guideText"></p>
+      <p>Номер кадра начинается с единицы. Время соответствует файлу с учётом замедления. При переключении записи сохраняется фаза движения.</p>
+      <p>Каждая запись снята с одного ракурса. Положения суставов подобраны по силуэту. Крен, глубина и скрытые конечности показаны приблизительно. Изменённая поза может привести к пересечению частей тела.</p>
+      <p id="framesNote"></p>
+    </details>
+    <a id="guideLink" href="exit.html">Перейти к выходу</a>
+  </div>
+</aside>
+</main>
+<noscript>Для просмотра включите JavaScript в браузере.</noscript>
+<script type="application/json" id="footage">[{"id":"wall","name":"\u0412\u0435\u0441\u044c \u043f\u043e\u0432\u043e\u0440\u043e\u0442","first":0,"pts":[0.0,0.03333333333333333,0.06666666666666667,0.1,0.13333333333333333,0.16666666666666666,0.2,0.23333333333333334,0.26666666666666666,0.3,0.3333333333333333,0.36666666666666664,0.4,0.43333333333333335,0.4666666666666667,0.5,0.5333333333333333,0.5666666666666667,0.6,0.6333333333333333,0.6666666666666666,0.7,0.7333333333333333,0.7666666666666667,0.8,0.8333333333333334,0.8666666666666667,0.9,0.9333333333333333,0.9666666666666667,1.0,1.0333333333333334,1.0666666666666667,1.1,1.1333333333333333,1.1666666666666667,1.2,1.2333333333333334,1.2666666666666666,1.3,1.3333333333333333,1.3666666666666667,1.4,1.4333333333333333,1.4666666666666666,1.5,1.5333333333333334,1.5666666666666667,1.6,1.6333333333333333,1.6666666666666667,1.7,1.7333333333333334,1.7666666666666666,1.8,1.8333333333333333,1.8666666666666667,1.9,1.9333333333333333,1.9666666666666666,2.0,2.033333333333333,2.066666666666667,2.1,2.1333333333333333,2.1666666666666665,2.2,2.2333333333333334,2.2666666666666666,2.3,2.3333333333333335,2.3666666666666667,2.4,2.433333333333333,2.466666666666667,2.5,2.533333333333333,2.566666666666667,2.6,2.6333333333333333,2.6666666666666665,2.7,2.7333333333333334,2.7666666666666666,2.8,2.8333333333333335,2.8666666666666667,2.9,2.933333333333333,2.966666666666667,3.0,3.033333333333333,3.066666666666667,3.1,3.1333333333333333,3.1666666666666665,3.2,3.2333333333333334,3.2666666666666666,3.3,3.3333333333333335,3.3666666666666667,3.4,3.433333333333333,3.466666666666667,3.5,3.533333333333333,3.566666666666667,3.6,3.6333333333333333,3.6666666666666665,3.7,3.7333333333333334,3.7666666666666666,3.8,3.8333333333333335,3.8666666666666667,3.9,3.933333333333333,3.966666666666667,4.0,4.033333333333333,4.066666666666666,4.1,4.133333333333334,4.166666666666667,4.2,4.233333333333333,4.266666666666667,4.3,4.333333333333333,4.366666666666666,4.4,4.433333333333334,4.466666666666667,4.5,4.533333333333333,4.566666666666666,4.6,4.633333333333334,4.666666666666667,4.7,4.733333333333333,4.766666666666667,4.8,4.833333333333333,4.866666666666666,4.9,4.933333333333334,4.966666666666667,5.0,5.033333333333333,5.066666666666666,5.1,5.133333333333334,5.166666666666667,5.2,5.233333333333333,5.266666666666667,5.3,5.333333333333333,5.366666666666666,5.4,5.433333333333334,5.466666666666667,5.5,5.533333333333333,5.566666666666666,5.6,5.633333333333334,5.666666666666667,5.7,5.733333333333333,5.766666666666667,5.8,5.833333333333333,5.866666666666666,5.9,5.933333333333334,5.966666666666667,6.0,6.033333333333333,6.066666666666666,6.1,6.133333333333334,6.166666666666667,6.2,6.233333333333333,6.266666666666667,6.3,6.333333333333333,6.366666666666666,6.4,6.433333333333334,6.466666666666667,6.5,6.533333333333333,6.566666666666666,6.6,6.633333333333334,6.666666666666667,6.7,6.733333333333333,6.766666666666667,6.8,6.833333333333333,6.866666666666666,6.9,6.933333333333334,6.966666666666667,7.0,7.033333333333333,7.066666666666666,7.1,7.133333333333334,7.166666666666667,7.2,7.233333333333333,7.266666666666667,7.3,7.333333333333333,7.366666666666666,7.4,7.433333333333334,7.466666666666667,7.5,7.533333333333333,7.566666666666666,7.6,7.633333333333334,7.666666666666667,7.7,7.733333333333333,7.766666666666667,7.8,7.833333333333333,7.866666666666666,7.9,7.933333333333334,7.966666666666667,8.0,8.033333333333333,8.066666666666666,8.1,8.133333333333333,8.166666666666666,8.2,8.233333333333333,8.266666666666667,8.3,8.333333333333334,8.366666666666667,8.4,8.433333333333334,8.466666666666667,8.5,8.533333333333333,8.566666666666666,8.6,8.633333333333333,8.666666666666666,8.7,8.733333333333333,8.766666666666667,8.8,8.833333333333334,8.866666666666667,8.9,8.933333333333334,8.966666666666667,9.0,9.033333333333333,9.066666666666666,9.1,9.133333333333333,9.166666666666666,9.2,9.233333333333333,9.266666666666667,9.3,9.333333333333334,9.366666666666667,9.4,9.433333333333334,9.466666666666667,9.5,9.533333333333333,9.566666666666666,9.6,9.633333333333333,9.666666666666666,9.7,9.733333333333333,9.766666666666667,9.8,9.833333333333334,9.866666666666667,9.9,9.933333333333334,9.966666666666667,10.0,10.033333333333333,10.066666666666666,10.1,10.133333333333333,10.166666666666666,10.2,10.233333333333333,10.266666666666667,10.3,10.333333333333334,10.366666666666667,10.4,10.433333333333334,10.466666666666667,10.5,10.533333333333333,10.566666666666666,10.6,10.633333333333333,10.666666666666666,10.7,10.733333333333333,10.766666666666667,10.8,10.833333333333334,10.866666666666667,10.9,10.933333333333334,10.966666666666667,11.0,11.033333333333333,11.066666666666666,11.1,11.133333333333333,11.166666666666666,11.2,11.233333333333333,11.266666666666667,11.3,11.333333333333334,11.366666666666667,11.4,11.433333333333334,11.466666666666667,11.5,11.533333333333333,11.566666666666666,11.6,11.633333333333333,11.666666666666666,11.7,11.733333333333333,11.766666666666667,11.8,11.833333333333334,11.866666666666667,11.9,11.933333333333334,11.966666666666667,12.0,12.033333333333333,12.066666666666666,12.1,12.133333333333333,12.166666666666666,12.2,12.233333333333333,12.266666666666667,12.3,12.333333333333334,12.366666666666667,12.4,12.433333333333334,12.466666666666667,12.5,12.533333333333333,12.566666666666666,12.6,12.633333333333333,12.666666666666666,12.7,12.733333333333333,12.766666666666667,12.8,12.833333333333334,12.866666666666667,12.9,12.933333333333334,12.966666666666667,13.0,13.033333333333333,13.066666666666666,13.1,13.133333333333333,13.166666666666666,13.2,13.233333333333333,13.266666666666667,13.3,13.333333333333334,13.366666666666667,13.4,13.433333333333334,13.466666666666667,13.5,13.533333333333333,13.566666666666666,13.6,13.633333333333333,13.666666666666666,13.7,13.733333333333333,13.766666666666667,13.8,13.833333333333334,13.866666666666667,13.9,13.933333333333334,13.966666666666667,14.0,14.033333333333333,14.066666666666666,14.1,14.133333333333333,14.166666666666666,14.2,14.233333333333333,14.266666666666667,14.3,14.333333333333334,14.366666666666667,14.4,14.433333333333334,14.466666666666667,14.5,14.533333333333333,14.566666666666666,14.6,14.633333333333333,14.666666666666666,14.7,14.733333333333333,14.766666666666667,14.8,14.833333333333334,14.866666666666667,14.9,14.933333333333334,14.966666666666667,15.0,15.033333333333333,15.066666666666666,15.1,15.133333333333333,15.166666666666666,15.2,15.233333333333333,15.266666666666667,15.3,15.333333333333334,15.366666666666667,15.4,15.433333333333334,15.466666666666667,15.5,15.533333333333333,15.566666666666666,15.6,15.633333333333333,15.666666666666666]},{"id":"tuck","name":"\u0423 \u0441\u0442\u0435\u043d\u043a\u0438","first":0,"pts":[0.0,0.03333333333333333,0.06666666666666667,0.1,0.13333333333333333,0.16666666666666666,0.2,0.23333333333333334,0.26666666666666666,0.3,0.3333333333333333,0.36666666666666664,0.4,0.43333333333333335,0.4666666666666667,0.5,0.5333333333333333,0.5666666666666667,0.6,0.6333333333333333,0.6666666666666666,0.7,0.7333333333333333,0.7666666666666667,0.8,0.8333333333333334,0.8666666666666667,0.9,0.9333333333333333,0.9666666666666667,1.0,1.0333333333333334,1.0666666666666667,1.1,1.1333333333333333,1.1666666666666667,1.2,1.2333333333333334,1.2666666666666666,1.3,1.3333333333333333,1.3666666666666667,1.4,1.4333333333333333,1.4666666666666666,1.5,1.5333333333333334,1.5666666666666667,1.6,1.6333333333333333,1.6666666666666667,1.7,1.7333333333333334,1.7666666666666666,1.8,1.8333333333333333,1.8666666666666667,1.9,1.9333333333333333,1.9666666666666666,2.0,2.033333333333333,2.066666666666667,2.1,2.1333333333333333,2.1666666666666665,2.2,2.2333333333333334,2.2666666666666666,2.3,2.3333333333333335,2.3666666666666667,2.4,2.433333333333333,2.466666666666667,2.5,2.533333333333333,2.566666666666667,2.6,2.6333333333333333,2.6666666666666665,2.7,2.7333333333333334,2.7666666666666666,2.8,2.8333333333333335,2.8666666666666667,2.9,2.933333333333333,2.966666666666667,3.0,3.033333333333333,3.066666666666667,3.1,3.1333333333333333,3.1666666666666665,3.2,3.2333333333333334,3.2666666666666666,3.3,3.3333333333333335,3.3666666666666667,3.4,3.433333333333333,3.466666666666667,3.5,3.533333333333333,3.566666666666667,3.6,3.6333333333333333,3.6666666666666665,3.7,3.7333333333333334,3.7666666666666666,3.8,3.8333333333333335,3.8666666666666667,3.9,3.933333333333333,3.966666666666667,4.0,4.033333333333333,4.066666666666666,4.1,4.133333333333334,4.166666666666667,4.2,4.233333333333333,4.266666666666667,4.3,4.333333333333333,4.366666666666666,4.4,4.433333333333334,4.466666666666667,4.5,4.533333333333333,4.566666666666666,4.6,4.633333333333334,4.666666666666667,4.7,4.733333333333333,4.766666666666667,4.8,4.833333333333333,4.866666666666666,4.9,4.933333333333334,4.966666666666667,5.0,5.033333333333333,5.066666666666666,5.1,5.133333333333334,5.166666666666667,5.2,5.233333333333333,5.266666666666667,5.3,5.333333333333333,5.366666666666666,5.4,5.433333333333334,5.466666666666667,5.5,5.533333333333333,5.566666666666666,5.6,5.633333333333334,5.666666666666667,5.7,5.733333333333333,5.766666666666667,5.8,5.833333333333333,5.866666666666666,5.9,5.933333333333334,5.966666666666667,6.0,6.033333333333333,6.066666666666666,6.1,6.133333333333334,6.166666666666667,6.2,6.233333333333333,6.266666666666667,6.3,6.333333333333333]}]</script>
+<script>
+'use strict';
+// Локальная система. Сантиметры, +X влево у спортсмена, +Y к голове, +Z вперёд.
+// Все парные поверхности заданы на одной половине тела, затем отражаются.
+const deg=Math.PI/180, {sin,cos,sqrt,abs,min,max,round,floor}=Math;
+const clamp=(n,l=0,h=1)=>max(l,min(n,h)), lerp=(a,b,t)=>a+(b-a)*t;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const scale=(a,s)=>[a[0]*s,a[1]*s,a[2]*s], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const unit=a=>scale(a,1/(sqrt(dot(a,a))||1)), mix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+const rx=([x,y,z],a)=>[x,y*cos(a)-z*sin(a),y*sin(a)+z*cos(a)];
+const ry=([x,y,z],a)=>[x*cos(a)+z*sin(a),y,z*cos(a)-x*sin(a)];
+const rz=([x,y,z],a)=>[x*cos(a)-y*sin(a),y*cos(a)+x*sin(a),z];
+const mirror=([x,y,z],s)=>[x*s,y,z];
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1];
+
+function newMesh(key,side,layer,v,f){
+ const points=new Float32Array(v),indices=points.length/8>65535?new Uint32Array(f):new Uint16Array(f);
+ let lo=[Infinity,Infinity,Infinity],hi=scale(lo,-1);
+ for(let j=0;j<points.length;j+=8)for(let k=0;k<3;k++){lo[k]=min(lo[k],points[j+k]);hi[k]=max(hi[k],points[j+k])}
+ return {key,side,layer,points,indices,lo,hi};
+}
+// Сглаженные поперечные сечения. Для широких мышц первая полуось задаёт ширину пластинки.
+function loft(list,point,side,key,layer,path,axis=X,slices=12,steps=3){
+ const controls=path.map(p=>{
+   let loc=p.slice(0,3),c=point(loc,p[5]);
+   return [...c,p[3],p[4],p[6]||0,...unit(sub(point(add(loc,axis),p[5]),c))];
+ });
+ const rings=[],v=[],f=[],n=controls.length-1;
+ for(let i=0;i<=n*steps;i++){
+  const j=min(n-1,floor(i/steps)),t=i/steps-j;
+  const a=controls[max(0,j-1)],b=controls[j],c=controls[j+1],d=controls[min(n,j+2)];
+  rings.push(b.map((k,r)=>k+t*.5*((c[r]-a[r])+t*((2*a[r]-5*k+4*c[r]-d[r])+t*(3*(k-c[r])+d[r]-a[r])))));
+ }
+ let prev,ax;
+ for(let i=0;i<rings.length;i++){
+  const h=rings[i],t=unit(sub(rings[min(i+1,rings.length-1)],rings[max(i-1,0)]));
+  let e=h.slice(6,9);
+  if(abs(dot(t,e))>.96)e=prev||(abs(t[2])<.8?Z:Y);
+  let b=unit(cross(t,e)),a=unit(cross(b,t));
+  if(prev&&dot(prev,a)<0){a=scale(a,-1);b=scale(b,-1)}
+  prev=a;
+  for(let k=0;k<slices;k++){
+   const angle=k*Math.PI*2/slices, c=cos(angle),s=sin(angle),r1=max(.025,h[3]),r2=max(.025,h[4]);
+   const p=add(h,add(scale(a,c*r1),scale(b,s*r2)));
+   const normal=unit(add(scale(a,c/r1),scale(b,s/r2)));
+   v.push(...p,...normal,clamp(h[5]),c*r1*.70+s*r2*.20);
+   if(i){
+    const ii=i*slices+k,jj=i*slices+(k+1)%slices;
+    f.push(ii-slices,jj-slices,ii,ii,jj-slices,jj);
+   }
+  }
+ }
+ // Нормаль вдоль поверхности с учётом меняющегося сечения.
+ for(let i=0;i<rings.length;i++)for(let k=0;k<slices;k++){
+   const j=(i*slices+k)*8,b=max(0,i-1)*slices*8+k*8,d=min(rings.length-1,i+1)*slices*8+k*8;
+   const t=unit([v[d]-v[b],v[d+1]-v[b+1],v[d+2]-v[b+2]]);
+   const r=[v[j+3],v[j+4],v[j+5]],q=unit(sub(r,scale(t,dot(t,r))));
+   for(let z=0;z<3;z++)v[j+3+z]=q[z];
+ }
+ for(let j=1;j<slices-1;j++){
+  const last=(rings.length-1)*slices;
+  f.push(0,j+1,j,last,last+j,last+j+1);
+ }
+ list.push(newMesh(key,side,layer,v,f));
+ if(list.bindMesh)list.bindMesh(list[list.length-1],path,slices,steps);
+}
+
+// Ортографическая камера и буфер глубины. Только Canvas 2D, внешние модули не нужны.
+function camera(w,h,view){
+ const a=view.yaw*deg,b=view.pitch*deg,r=view.roll*deg;
+ const front=[sin(a)*cos(b),sin(b),cos(a)*cos(b)],u=[cos(a),0,-sin(a)],v=cross(front,u);
+ const right=add(scale(u,cos(r)),scale(v,sin(r))),up=add(scale(u,-sin(r)),scale(v,cos(r)));
+ const k=view.zoom*min(w/view.span[0],h/view.span[1]);
+ const origin=[w/2-k*dot(right,view.center),h/2+k*dot(up,view.center),-k*dot(front,view.center)];
+ function project(p){return [origin[0]+dot(right,p)*k,origin[1]-dot(up,p)*k,origin[2]+dot(front,p)*k]}
+ return {right,up,front,origin,k,project};
+}
+const pigment={
+ bone:[226,211,182],cord:[160,210,208],skin:[94,148,167],deep:[164,65,67],muscle:[187,74,69],
+ 'Шапочка':[28,82,106],'Голова':[117,157,163],'Шорты':[23,68,92],'Очки':[13,42,60],'Линзы':[25,162,180],
+ 'UT':[199,89,74],'LT':[180,66,56],'LD':[175,62,56],'EO':[193,89,71],'PM':[203,81,67],'RA':[188,68,62],'DEL':[197,76,65],
+ 'SA':[221,101,78],'TB':[195,77,64],'Грудино-ключично-сосцевидная':[157,66,63],'GM':[192,77,73],
+ 'R':[31,198,190],'L':[252,166,57]
+};
+function look(m,s){
+ const active=s.bySide?!!s.bySide[m.side]?.has(m.key):
+  (s.activeCodes?s.activeCodes.has(m.key):m.key===s.code)&&(m.side===s.side||s.side==='both');
+ let alpha=s.layers[m.layer];
+ const head=m.layer==='skin'&&['Голова','Шапочка','Линзы','Очки'].includes(m.key);
+ if(head&&s.layers.muscle>0)alpha=1;
+ if(!m.imported&&((s.layers.skin===1&&m.layer!=='skin')||((s.layers.muscle||s.layers.skin)&&['Череп','Челюсть'].includes(m.key))))alpha=0;
+ if(s.mode==='only'&&!active)alpha=0;
+ if(s.mode==='through'&&!active)alpha*=m.layer==='bone'?.46:.24;
+ if(active&&s.mode!=='all')alpha=1;
+ let color=pigment[m.key]||pigment[m.layer];
+ if(active)color=s.pinOnly?[189,147,248]:pigment[m.side]||pigment.R;
+ return {alpha,active,color,fiber:(m.layer==='muscle'||m.layer==='deep')&&!m.imported};
+}
+function rasterizer(){
+ let memory,vertex=new Float32Array(0);
+ function paint(bytes,w,h,scene,view,s,fast=false){
+  const {right,up,front,origin,k,project}=camera(w,h,view),N=w*h;
+  if(memory?.n!==N)memory={n:N,z:new Float32Array(N),id:new Uint16Array(N),colors:new Uint32Array(N)};
+  const {z,id,colors}=memory;
+  const target=new Uint32Array(bytes.buffer,bytes.byteOffset,N);
+  id.fill(0); z.fill(-1e8); target.fill(0);
+  const items=scene.list,styles=items.map(m=>look(m,s));
+  function draw(mesh,index,style){
+   const {points:p,indices:f}=mesh, {color,active,fiber}=style;
+   if(vertex.length<p.length)vertex=new Float32Array(p.length);
+   const v=vertex;
+   for(let i=0;i<p.length;i+=8){
+    let x=p[i],y=p[i+1],zz=p[i+2];
+    v[i]=origin[0]+k*(x*right[0]+y*right[1]+zz*right[2]);
+    v[i+1]=origin[1]-k*(x*up[0]+y*up[1]+zz*up[2]);
+    v[i+2]=origin[2]+k*(x*front[0]+y*front[1]+zz*front[2]);
+    x=p[i+3]; y=p[i+4]; zz=p[i+5];
+    let nx=x*right[0]+y*right[1]+zz*right[2],ny=x*up[0]+y*up[1]+zz*up[2],nz=x*front[0]+y*front[1]+zz*front[2];
+    if(mesh.imported&&nz<0){nx=-nx;ny=-ny;nz=-nz}
+    const diff=nx*(-.43)+ny*.59+nz*.68;
+    const gloss=max(0,ny*.31-nx*.21+nz*.926),rim=1-clamp(nz);
+    v[i+3]=.44+.68*max(0,diff)+.11*ny+.08*max(0,-nx);
+    v[i+4]=gloss**26*(fiber?41:32)+rim*rim*32;
+    v[i+5]=p[i+6]; v[i+6]=p[i+7];
+   }
+   const R=color[0],G=color[1],B=color[2],tex=!fast&&fiber&&k>3.2;
+   for(let t=0;t<f.length;t+=3){
+    const ia=f[t]*8,ib=f[t+1]*8,ic=f[t+2]*8;
+    const ax=v[ia],ay=v[ia+1],bx=v[ib],by=v[ib+1],cx=v[ic],cy=v[ic+1];
+    const x0=max(0,Math.ceil(min(ax,bx,cx))),x1=min(w-1,floor(max(ax,bx,cx)));
+    if(x1<x0)continue;
+    const y0=max(0,Math.ceil(min(ay,by,cy))),y1=min(h-1,floor(max(ay,by,cy)));
+    if(y1<y0)continue;
+    const abx=bx-ax,aby=by-ay,acx=cx-ax,acy=cy-ay,D=abx*acy-aby*acx;
+    if(abs(D)<.00001)continue;
+    const dx=acy/D,ex=-aby/D,dy=-acx/D,ey=abx/D;
+    for(let y=y0;y<=y1;y++){
+     let u=(x0-ax)*dx+(y-ay)*dy,q=(x0-ax)*ex+(y-ay)*ey,off=y*w+x0;
+     for(let x=x0;x<=x1;x++,u+=dx,q+=ex,off++){
+      if(u<-.00001||q<-.00001||u+q>1.00001)continue;
+      const a=1-u-q,d=a*v[ia+2]+u*v[ib+2]+q*v[ic+2];
+      if(d<=z[off]||(s.mode==='through'&&target[off]))continue;
+      z[off]=d; id[off]=index+1;
+      let l=a*v[ia+3]+u*v[ib+3]+q*v[ic+3];
+      const spec=a*v[ia+4]+u*v[ib+4]+q*v[ic+4];
+      const cord=active?0:a*v[ia+5]+u*v[ib+5]+q*v[ic+5];
+      if(tex){
+       const uv=(a*v[ia+6]+u*v[ib+6]+q*v[ic+6])*24;
+       l+=.035*sin(uv)+.021*sin(uv*1.713)+.009*cos(uv*3.11);
+      }
+      let r=min(255,(R+(221-R)*cord)*l+spec*.82);
+      let g=min(255,(G+(207-G)*cord)*l+spec);
+      let b=min(255,(B+(185-B)*cord)*l+spec*1.12);
+      colors[off]=(r|0)|(g<<8)|(b<<16);
+     }
+    }
+   }
+  }
+  // Непрозрачные объекты и ближайшая полупрозрачная поверхность перед ними.
+  const top=s.layers.skin>0&&s.layers.skin<1;
+  for(let pass=0;pass<(top?3:2);pass++){
+   if(pass===2)z.fill(-1e8);
+   let count=0;
+   for(let j=0;j<items.length;j++){
+    const a=styles[j].alpha;
+    if(!a)continue;
+    const stage=a===1?0:top&&items[j].layer==='skin'?2:1;
+    if(pass!==stage)continue;
+    draw(items[j],j,styles[j]);count++;
+   }
+   if(!count)continue;
+   const step=min(10,max(2,round(k*.85))),radii=[1,-1,w,-w,step,-step,w*step,-w*step,(w+1)*step,(w-1)*step,(-w-1)*step,(1-w)*step];
+   for(let i=0;i<N;i++){
+    if(!id[i])continue;
+    let {alpha,active}=styles[id[i]-1];
+    if(pass&&alpha===1||pass===2&&z[i]===-1e8)continue;
+    let shade=1,occ=0;
+    if(!fast){
+     const depth=z[i];
+     for(let j=0;j<12;j++){
+      const dz=z[i+radii[j]]-depth;
+      if(dz>(j<4?1.3:step*.72)&&dz<k*26)occ+=min(1,dz/(j<4?3:step*2));
+     }
+     shade-=min(.45,occ*(active?.038:.055));
+    }
+    const rgb=colors[i],old=target[i],weight=pass&&old?alpha:1;
+    const opacity=old?255:round(255*alpha);
+    const r=(rgb&255)*shade*weight+(1-weight)*(old&255);
+    const g=((rgb>>8)&255)*shade*weight+(1-weight)*((old>>8)&255);
+    const b=((rgb>>16)&255)*shade*weight+(1-weight)*((old>>16)&255);
+    target[i]=(r|0)|(g<<8)|(b<<16)|(opacity<<24);
+   }
+  }
+  return {id,depth:z,project,styles,bytes:N*14+vertex.byteLength};
+ }
+ return paint;
+}
+
+const angle=(x,y)=>Math.atan2(x,y)/deg;
+const soft = x => (x=clamp(x), x*x*(3-2*x));
+const distance = (a,b) => Math.hypot(...sub(a,b));
+const down = angle => [0,-cos(angle*deg),sin(angle*deg)];
+const frontAt = angle => [0,sin(angle*deg),cos(angle*deg)];
+const plus = (p,d,r) => add(p,scale(d,r));
+const lateral = (point,x) => [x,point[1],point[2]];
+
+// Кубическая интерполяция с ограниченными производными не выходит за границы
+// соседних значений. При добавлении ключа у каждого угла остаётся своя кривая.
+function interpolate(keys,t) {
+  let i=0;
+  while(i<keys.length-2 && t>keys[i+1][0]) i++;
+  const [x0,a]=keys[i], [x1,b]=keys[i+1];
+  const dx=x1-x0, u=clamp((t-x0)/dx);
+  function slope(j) {
+    const delta=k=>(keys[k+1][1]-keys[k][1])/(keys[k+1][0]-keys[k][0]);
+    if(j===0) return delta(j);
+    if(j===keys.length-1) return delta(j-1);
+    const p=delta(j-1),q=delta(j);
+    return p*q>0 ? 2*p*q/(p+q) : 0;
+  }
+  return lerp(a,b,soft(u))+u*(1-u)*dx*((1-u)*slope(i)-u*slope(i+1));
+}
+// Общие для старта, выхода и поворота ключи. Только пользовательские
+// точки задают границы переходов, у каждого угла — свой набор точек.
+function canKey(source,n,key){
+  return key!=='roll'||n<source.rollLock;
+}
+function setKey(source,n,values){
+  if(Object.keys(values).length)source.edits.set(n,values);
+  else source.edits.delete(n);
+  source.curvesCache=null;
+}
+function frameAngles(source,n){
+  const state=atPhase(n,source);
+  return Object.fromEntries(angleKeys.filter(k=>canKey(source,n,k)).map(k=>[k,state[k]]));
+}
+function keyCurves(source){
+  const {edits,base,keys,start,end,interpolation}=source;
+  const cache=source.curvesCache;
+  if(cache?.edits===edits&&cache.size===edits.size&&cache.mode===interpolation)return cache.curves;
+  const time=n=>source.clip?.pts[n-start]??n;
+  const frames=[...edits.keys()].sort((a,b)=>a-b),curves=[];
+  for(const key of angleKeys){
+    const nodes=frames.filter(n=>key in edits.get(n));
+    if(!nodes.length)continue;
+    const first=nodes[0],last=nodes.at(-1);
+    // Только за пределами пользовательского интервала возвращаемся
+    // к записи у ближайшей исходной позы. Начало и конец не зациклены.
+    const left=keys.filter(n=>n<first).at(-1)??start;
+    let right=keys.find(n=>n>last)??end;
+    if(key==='roll')right=min(right,source.rollLock);
+    const values=new Float64Array(right-left+1),{min:lo,max:hi}=controls[key];
+    const direct=interpolation==='angles'&&nodes.length>=2;
+    const value=n=>edits.get(n)[key];
+    const offset=n=>value(n)-base.get(n)[key];
+    let i=0;
+    for(let n=left;n<=right;n++){
+      const raw=base.get(n)[key];
+      while(i+1<nodes.length&&nodes[i+1]<=n)i++;
+      let result;
+      if(n===nodes[i])result=value(n);
+      else if(n<first||n>last){
+        const edge=n<first?left:right,pin=n<first?first:last;
+        const weight=soft((time(n)-time(edge))/(time(pin)-time(edge)));
+        result=direct?lerp(raw,value(pin),weight):raw+offset(pin)*weight;
+      }else{
+        const a=nodes[i],b=nodes[i+1],u=soft((time(n)-time(a))/(time(b)-time(a)));
+        result=direct?lerp(value(a),value(b),u):raw+lerp(offset(a),offset(b),u);
+      }
+      values[n-left]=clamp(result,lo,hi);
+    }
+    curves.push({key,left,right,values});
+  }
+  source.curvesCache={edits,size:edits.size,mode:interpolation,curves};
+  return curves;
+}
+function atPhase(t,source=take){
+  const base=source.base.get(t),state={...base};
+  if(!source.edits.size)return state;
+  for(const {key,left,right,values} of keyCurves(source)){
+    if(t>=left&&t<=right&&canKey(source,t,key))state[key]=values[t-left];
+  }
+  if('lean' in state)state.headAngle=base.headAngle+(state.lean-base.lean);
+  return state;
+}
+
+// При опоре на поручни угол в локте определяет треугольник из плеча,
+// предплечья с кистью и отрезка от плечевого сустава до оси рукоятки.
+
+const turning=true;
+// n соответствует номеру кадра FFmpeg от 0. Положения оценены по силуэту.
+// Центр таза, высота воды и масштаб заданы в условных сантиметрах модели.
+// Наклоны даны в градусах. Во время переворота угол корпуса проходит через 270°.
+const exitStops=['Скольжение','Волна','Подъём','Смена ног','Захват','У бедра'];
+const turnStops=['Подход','На грудь','Кувырок','Опора','Толчок','Скольжение'];
+const stops=turning?turnStops:exitStops;
+const exitNotes=[
+  'Кисти вместе, голова между руками. Проследите за наклоном линии от таза к плечам.',
+  'Сравните момент сгибания коленей с движением таза. Стопы проходят нижнюю точку позже коленей.',
+  'Кисти направлены к поверхности. На последней волне обратите внимание на глубину плеч и таза.',
+  'Ноги начинают расходиться. Одна рука ещё остаётся вытянутой по направлению движения.',
+  'Локоть рабочей руки сгибается, кисть уходит в сторону и назад. Вторая рука впереди.',
+  'Кисть рабочей руки дошла до бедра. Здесь заканчивается подводная часть первого гребка.'
+];
+const turnNotes=[
+  'Последний гребок на спине приближает пловца к стенке. Посмотрите сверху на положение плеч.',
+  'Плечи и таз разворачиваются. Вытянутая рука завершает гребок под водой.',
+  'Голова уходит вниз, таз поднимается. Затем колени сгибаются, а стопы проходят над тазом.',
+  'Стопы у стенки. Руки вытягиваются за голову. Точный момент касания скрывает пена.',
+  'Колени и тазобедренные суставы разгибаются. В конце толчка пятки отходят от стенки.',
+  'Пловец скользит на спине с вытянутыми руками. Дальнейшее движение разобрано в разделе «Выход».'
+];
+
+// Выход. n, корпус, изгиб спины, бедро к горизонту (вверх +), сгибание
+// колена, наклон вытянутых рук к горизонту, глубина таза.
+const longExit=[
+  [44,-23, 0,24, 3,-24,44],[48,-17,-3,23,12,-17,60],
+  [52, -9,-5,18,45, -4,78],[55,-4,-4,26,29, 0,87],
+  [58,  0,-2,15, 4,  1,95],[61,-5, 2,-7,13, 4,85]
+];
+// Узлы для каждой видимой волны выбираются независимо. По мере всплытия
+// меняются и длительность удара, и наклон плеч, и средняя глубина.
+for(const [bend,high,low,tilt,depth,amplitude] of [
+  [64, 69, 73, -5,90,48], [77, 82, 86, -4,92,56], [89, 94, 98, -3,90,60],
+  [101,106,110, 0,84,63], [114,119,124, 4,77,60], [128,133,137, 8,67,56],
+  [141,146,150,10,55,58], [153,158,163,11,45,62], [166,171,173,13,35,52]
+]){
+  longExit.push([bend,tilt-7,-9,10-tilt,amplitude,tilt+13,depth-3],
+                [bend+2,tilt-4,-6,26-tilt,amplitude*.73,tilt+9,depth+1],
+                [high,tilt+7,3,18-tilt,6,tilt+3,depth+8],
+                [low,tilt+1,6,-13-tilt,7,tilt+6,depth]);
+}
+longExit.push([175,19,4,-19,8,13,32],[178,14,1,-1,28,7,28],
+              [181,10,-2,-16,7,4,23],[184,9,0,2,23,1,20],
+              [187,7,2,-12,15,-2,17],[190,6,1,1,13,-4,15]);
+const closeExit=[
+  [7,-19, 1,18, 4,-16,58],[12,-10,0,26, 5,-8,68],[17,-2, 0,32,11,-1,74],
+  [23, 3, 3,30,18, 3,79],[28, 1, 1,27,30, 6,78],[37,-3,-6,24,53,13,73],
+  [47,-4,-9,13,63,20,69],[55,-2,-8, 2,57,23,63],[62,2,-6,-8,36,20,60],
+  [67, 6,-4,-14,21,15,57],[73,11,0,-20,7,10,53],[78,14,3,-18,3,6,50],
+  [87,17,5,-11, 3, 4,46],[97,15,5,1,4,5,41],[104,12,3,2,5,9,37],
+  [109,11,0,-6,13,14,32],[113,9,-4,-17,16,15,26],[116,7,-2,0,27,6,22],
+  [119, 5, 0,-9,6,1,18],[122,6,1,2,20,-2,15],[125,6,2,-4,8,-5,14],
+  [127, 5, 1,-8,9,-5,13]
+];
+// Рука. Продольное направление и отведение плеча, затем предплечья.
+// Сгибание локтя определяется трёхмерным углом между этими звеньями.
+const firstStroke=[
+  [0,  0,-14,  0,-15],[.14,-10, 6,15,13],[.29,-19,31,27,31],
+  [.43,-46,55,51,32],[.56,-105,68,91,22],[.68,-148,55,132,7],
+  [.79,-163,33,162,-12],[.91,-174,15,179,-10],[1,-180,5,181,-4]
+];
+// При смене ударов исчезает симметрия. Бедро и сгибание колена со
+// стороны гребка, затем та же пара углов для противоположной ноги.
+const exits=[
+  {lane:2,track:longExit,stops:[44,52,127,172,175,190],side:-1,camera:[109,10],
+   pull:172,kicks:[[171,5,6,5,6],[173,6,7,-8,7],[176,2,3,-32,6],[178,-1,10,-29,5],
+                   [180,-16,8,-5,24],[182,-33,4,5,3],[184,-31,5,3,9],
+                   [186,-9,18,-7,13],[188,4,5,-26,7],[190,-4,11,-12,19]],
+   roll:[[44,0],[171,0],[179,-29],[184,-23],[190,5]],
+   caption:'Длинный выход · кадры 45–191. Начало прыжка и следующий гребок исключены.'},
+  {lane:4,track:closeExit,stops:[7,23,62,113,116,127],side:1,camera:[108,9],
+   pull:113,kicks:[[109,-6,13,-6,13],[113,-17,16,-17,16],[115,-25,6,-10,27],
+                   [117,-16,3,9,18],[119,-21,2,2,3],[121,-24,6,-2,7],[122,-6,16,-21,6],
+                   [124,5,6,-26,4],[126,1,9,-27,6],[127,-13,13,-18,14]],
+   roll:[[7,0],[111,0],[117,10],[121,32],[125,20],[127,3]],
+   caption:'Крупный план · кадры 8–128. В этом фрагменте лучше всего видны колени и первая рабочая рука.'}
+];
+
+// Поворот. Базовые события заданы по непрерывному боковому плану.
+// n, наклон корпуса, изгиб, кивок, сгибание бедра и колена, расстояние
+// таза от стенки, глубина, разгибание стопы, вес опоры, угол стопы у стенки.
+const wallTrack=[
+ [  0,177,  2,  0,  5, 6,471,15,72,0,90],
+ [ 44,178,  1,  2,  8,10,406,14,75,0,90],
+ [ 80,178,  0,  2,  5, 8,350,14,72,0,90],
+ [118,179, -1,  3,  6, 9,293,15,72,0,90],
+ [150,180, -2,  3,  5, 7,243,14,74,0,90],
+ [189,179, -2,  5,  8,10,188,14,71,0,90],
+ [216,181, -3,  8,  6, 9,147,14,72,0,90],
+ [230,185, -5, 19,  8, 6,126,13,74,0,90],
+ [240,191, -9, 29,  9, 5,112,12,73,0,90],
+ [250,207,-15, 39, 20, 3,100,10,72,0,90],
+ [259,226,-21, 44, 37, 6, 88, 9,72,0,90],
+ [267,248,-25, 44, 57,13, 78, 7,69,0,90],
+ [275,269,-27, 42, 80,36, 70, 6,62,0,90],
+ [282,287,-27, 39,102,72, 64, 7,53,0,90],
+ [290,302,-25, 33,109,102,57,11,37,0,90],
+ [297,313,-22, 25, 95,117,51,18,18,0,90],
+ [304,322,-18, 17, 77,118,46,29, 0,0,90],
+ [310,328,-15, 13, 56,115,42,43,-9,.53,90],
+ [316,334,-12, 10, 49,112,41,49,-17,1,90],
+ [324,340, -9,  7, 53,111,44,51,-18,1,90],
+ [333,345, -6,  5, 54,104,50,51,-15,1,90],
+ [345,345, -3,  2, 45, 82,63,51,-10,1,90],
+ [357,342, -1,  1, 28, 52,76,51, 4,1,91],
+ [369,340,  1,  0, 14, 27,87,52,20,1,98],
+ [380,339,  1,  0,  5,  9,91,54,43,1,116],
+ [388,338,  1,  0,  1,  2,94,56,62,1,131],
+ [393,338,  1,  0,  1,  2,108,61,70,0,135],
+ [410,337,  0,  1,  2,  3,148,76,73,0,137],
+ [438,338,  0,  2,  2,  3,210,98,73,0,137],
+ [470,343,  0,  2,  3,  4,275,119,72,0,137]
+];
+const lastPull=[
+  [0,0,-12,0,-13],[25,-34,40,-67,16],[48,-117,63,-142,0],
+  [69,-166,28,-190,-22],[84,-180,6,-178,-4],
+  [160,-180,5,-180,-4],[225,-180,6,-181,-3]
+];
+const recovery=[
+  [0,168,11,178,-5],[38,110,9,111,8],[75,42,10,44,4],
+  [108,6,5,7,2],[140,4,0,7,-2],[158,22,9,33,1],
+  [179,48,32,91,-14],[194,105,43,139,-24],[211,158,24,180,-16],
+  [225,180,6,181,-3]
+];
+const overhead=[
+  [225,180,6,181,-3],[245,164,8,174,-3],[262,129,14,124,6],
+  [277,84,17,66,5],[292,51,19,33,-13],[307,23,8,4,-12],
+  [322,10,-4,-1,-15],[338,3,-12,0,-16],[354,0,-14,0,-15],[470,0,-14,0,-15]
+];
+const turns=[
+ {lane:2,side:1,camera:[111,9],stops:[0,89,230,316,333,393],
+  timing:[[0,0],[470,470]],
+  caption:'Весь поворот · кадры 1–471. Непрерывный план от последнего гребка до скольжения.'},
+ {lane:4,side:1,camera:[106,7],stops:[0,12,96,166,178,190],
+  timing:[[0,72],[12,89],[34,131],[49,154],[69,193],[90,222],[96,230],
+          [108,251],[118,269],[128,286],[141,298],[155,307],[166,316],[178,333],[190,356]],
+  // Ориентиры ближнего плана. Наклон, кивок и сгибание ног заданы
+  // по видимым звеньям. В пене сохраняется форма движения первого плана.
+  profile:[[0,179,3,7,7],[45,180,5,6,9],[82,180,7,9,8],[96,183,15,8,8],
+           [101,189,30,8,5],[109,212,43,23,6],[117,248,46,51,11],
+           [125,278,44,87,55],[132,298,37,108,95],[140,311,30,101,110],
+           [149,318,21,84,117],[158,325,14,68,118],[166,333,11,52,113],
+           [178,342,4,53,105],[185,344,3,46,90],[190,344,2,33,64]],
+  caption:'У стенки · кадры 1–191. На следующем кадре меняется план. Видно начало толчка, отрыва стоп в этом фрагменте нет.'}
+];
+const takes=turning?turns:exits;
+
+// Ортонормированный базис тела. Ось Y направлена к голове, Z к груди.
+// В мировой системе Y направлена вверх, стенка в Z=0, дорожка в Z<0.
+const controls={
+  pitch:{name:turning?'Переворот корпуса':'Наклон корпуса',min:turning?-15:-40,max:turning?210:45},
+  roll:{name:'Крен',min:turning?0:-55,max:turning?200:55},
+  hip:{name:'Тазобедренный сустав',min:40,max:210},
+  knee:{name:'Колено',min:35,max:180},
+  elbow:{name:'Локоть',min:35,max:180}
+};
+const angleKeys=Object.keys(controls);
+const crook=(axis,front,a)=>add(scale(axis,cos(a*deg)),scale(front,sin(a*deg)));
+function bodyFrame(pitch,roll){
+  const up=[0,sin(pitch*deg),-cos(pitch*deg)];
+  const front=[0,cos(pitch*deg),sin(pitch*deg)];
+  return basisAt([0,0,0],up,crook(front,X,roll));
+}
+function incline(frame,a){
+  return basisAt(frame.center,crook(frame.y,frame.z,a),crook(frame.z,frame.y,-a));
+}
+function sample(rows,n){
+  return rows[0].slice(1).map((_,i)=>interpolate(rows.map(r=>[r[0],r[i+1]]),n));
+}
+function armVector(sweep,spread){
+  return [sin(spread*deg),cos(sweep*deg)*cos(spread*deg),sin(sweep*deg)*cos(spread*deg)];
+}
+function elbowAngle([a,b,c,d]){
+  return 180-Math.acos(clamp(dot(armVector(a,b),armVector(c,d)),-1,1))/deg;
+}
+function exitState(source,t){
+  const [pitch,arch,thigh,bend,reach,depth]=sample(source.track,t);
+  const progress=clamp((t-source.pull)/(source.end-source.pull));
+  const forward=reach-pitch+arch;
+  const idle=[forward,-14,forward,-15];
+  const pulling=sample(firstStroke,progress);
+  pulling[0]+=forward*(1-progress);pulling[2]+=forward*(1-progress);
+  const [active,knee,opposite,otherKnee]=t>=source.kicks[0][0]?
+    sample(source.kicks,t):[thigh,bend,thigh,bend];
+  const split=(active-opposite)*.5;
+  return {t,source,pitch,arch,depth,split,progress,roll:interpolate(source.roll,t),
+    hip:180-(active+pitch+arch),knee:180-knee,offsetKnee:knee-otherKnee,
+    arm:pulling,other:idle,elbow:elbowAngle(pulling),neck:clamp(arch-pitch*.65,-14,16),
+    plantar:73-clamp(knee/65)*12,lock:0,travel:(t-source.start)*(source.lane===2?6.3:1.95)};
+}
+function turnState(source,t){
+  const n=interpolate(source.timing,t);
+  const [baseTilt,arch,nod,thigh,knee,travel,depth,plantar,lock,toeAngle]=sample(wallTrack,n);
+  const [tilt,neck,flex,bend]=source.profile?sample(source.profile,t):[baseTilt,nod,thigh,knee];
+  const roll=interpolate([[0,164],[39,194],[68,176],[90,148],[111,95],[133,39],[151,13],[181,4],[212,0]],n);
+  const arm=sample(n<225?recovery:overhead,n);
+  const other=n<225?sample(lastPull,n):arm;
+  const split=9*sin((n+5)*deg*13)*(1-soft((n-173)/49));
+  return {t,source,n,pitch:tilt-180,arch,neck,roll,hip:180-flex-split,knee:180-bend,
+    split,elbow:elbowAngle(arm),arm,other,travel,depth,plantar,lock,toeAngle};
+}
+for(const source of takes){
+  source.start=source.stops[0];
+  source.end=turning?source.timing.at(-1)[0]:source.track.at(-1)[0];
+  source.base=new Map();source.edits=new Map();
+  source.interpolation='angles';
+  source.rollLock=source.end+1;
+  for(let n=source.start;n<=source.end;n++){
+    source.base.set(n,turning?turnState(source,n):exitState(source,n));
+    if(turning&&source.base.get(n).n>=275)source.rollLock=min(n,source.rollLock);
+  }
+  // У каждой попытки собственные опорные кадры для сглаживания ручных изменений.
+  const knots=(source.profile||source.track||wallTrack).map(row=>row[0]);
+  source.keys=[...new Set([...knots,...source.stops,source.end])].sort((a,b)=>a-b);
+}
+let take=takes[0];
+function editAngle(source,t,key,value){
+  if(!canKey(source,t,key))return;
+  const range=controls[key];
+  setKey(source,t,{...source.edits.get(t),[key]:clamp(round(value),range.min,range.max)});
+}
+
+function legPose(a,frame,side){
+  const primary=side===a.source.side;
+  const flex=clamp(180-a.hip-(primary?0:2*a.split),-30,140);
+  const bend=clamp(180-a.knee+(primary?0:(a.offsetKnee||0)),0,145);
+  const thigh=incline(frame,-flex),calf=incline(frame,bend-flex);
+  const knee=scale(thigh.y,-42),ankle=plus(knee,calf.y,-39);
+  let toes=crook(calf.z,calf.y,-a.plantar),sole=cross(frame.x,toes);
+  // Ориентация стопы стремится к плоскости опоры до касания. В конце
+  // толчка точка опоры перемещается с пятки к пальцам.
+  if(a.lock>0){
+    const fixed=bodyFrame(a.toeAngle,0);
+    toes=unit(mix(toes,fixed.y,a.lock));
+    sole=unit(cross(X,toes));
+  }
+  return {thigh,calf,knee,ankle,toes,sole,side};
+}
+function footReach(p){
+  // Огибающая сечений пятки, плюсны и пальцев из start/scene.js.
+  const y=p.toes[2],z=p.sole[2];
+  return max(-2.4*y+7.25*z,.4*y+7.1*z,13*y+6.55*z,16.82*y+5.55*z,
+             18.81*y+5.35*z,19.65*y+4.4*z,4);
+}
+function armPose(a,frame,shoulder,side){
+  const primary=side===a.source.side;
+  const [sweep,fan,lower,spread]=primary?a.arm:a.other;
+  const dir=(angle,out)=>crook(crook(frame.y,frame.z,angle),frame.x,out*side);
+  const upper=dir(sweep,fan);
+  const normal=crook(frame.z,frame.y,-sweep);
+  let forearm=dir(lower,spread);
+  const elbow=plus(shoulder,upper,31);
+  const target=primary||(turning&&a.n>=225)?a.elbow:elbowAngle(a.other);
+  const perpendicular=plus(forearm,upper,-dot(upper,forearm));
+  const axis=dot(perpendicular,perpendicular)>1e-9?unit(perpendicular):normal;
+  forearm=crook(upper,axis,180-target);
+  // В скольжении одна ладонь ложится на другую.
+  const streamline=1-soft(abs(fan+14)/19);
+  const palm=crook(frame.z,frame.y,-lower);
+  const across=unit(plus(palm,forearm,-dot(palm,forearm)));
+  const hand=crook(forearm,across,side*streamline*9);
+  const wrist=plus(elbow,forearm,26),tips=plus(wrist,hand,17);
+  return {shoulder,upper,normal,elbow,forearm,wrist,hand,tips,palm:across};
+}
+function solvePose(a){
+  const tilt=a.pitch+(turning?180:0),body=bodyFrame(tilt,a.roll);
+  const pelvis=incline(body,a.arch),chest=incline(body,-a.arch);
+  const legs=[-1,1].map(side=>legPose(a,pelvis,side));
+  const H=[0,-a.depth,-a.travel];
+  if(turning){
+    const p=legs[0];
+    if(a.lock){
+      const height=-27+15*(1-p.toes[1])-4*p.sole[1];
+      H[1]=lerp(H[1],height-p.ankle[1],a.lock);
+      H[2]=lerp(H[2],-footReach(p)-p.ankle[2],a.lock);
+    }
+    // При правке длины звеньев остаются постоянными. Таз сдвигается
+    // относительно точки опоры даже на промежуточных кадрах.
+    for(const leg of legs)H[2]=min(H[2],-leg.ankle[2]-footReach(leg)-abs(leg.side*9*body.x[2]),
+                                   -leg.knee[2]-7-abs(9*body.x[2]));
+  }
+  body.center=H;
+  const S=plus(H,body.y,53);
+  const headRoll=turning?a.roll+(180-a.roll)*(1-soft((a.n-89)/48)):a.roll*.16;
+  const face=incline(bodyFrame(tilt,headRoll),a.neck-a.arch);
+  face.center=plus(plus(S,chest.y,5),face.y,5.8);
+  for(const p of legs){
+    p.hip=plus(H,body.x,9*p.side);
+    p.knee=add(p.hip,p.knee);p.ankle=add(p.hip,p.ankle);
+    p.thigh.center=p.hip;p.calf.center=p.knee;
+    p.toe=plus(plus(p.ankle,p.toes,19),p.sole,4);
+    Object.assign(p,armPose(a,chest,plus(S,body.x,18.5*p.side),p.side));
+  }
+  return {a,body,face,H,S,head:plus(face.center,face.y,11),sides:legs,
+          working:legs[a.source.side>0?1:0]};
+}
+
+// Наружные поверхности в локальных системах звеньев. Сетка каждой детали
+// строится один раз. Перемотка всегда начинает с исходных координат.
+Object.assign(pigment,{
+  body:[224,163,125], shadow:[173,103,81], suit:[36,66,103], seam:[45,184,195],
+  cap:[41,157,178], rubber:[25,46,72], glass:[97,226,236], glint:[225,248,246],
+  steel:[174,193,203], edge:[104,145,169], platform:[220,232,231], tread:[34,129,162],
+  tile:[93,139,163], mark:[43,90,122], sole:[179,216,216]
+});
+const style3D={layers:{skin:1,muscle:0},mode:'all'};
+function basisAt(center,y=Y,z=Z) {
+  const x=unit(cross(y,z));
+  return {center,x,y,z:cross(x,y)};
+}
+function atTilt(point,a) {return basisAt(point,scale(down(a),-1),frontAt(a))}
+function makeSwimmer(source=take) {
+  const rail=source.rail,second=source.lane===4;
+  Object.assign(pigment,{
+    cap:second?[190,44,50]:[36,47,88],
+    glass:second?[102,157,120]:[154,199,224],
+    suit:second?[24,32,54]:[54,31,58],
+    seam:second?[219,226,222]:[122,64,82],
+    tread:[49,66,134]
+  });
+  const groups=[],pool=[],human=[];
+  function group(fixed=false) {
+    const meshes=[];
+    const addMesh=(color,path,axis=X,n=20,steps=2)=>{
+      loft(meshes,v=>v,'',color,'skin',path,axis,n,steps);
+    };
+    function oval(color,x,y,z,w,h,d,n=16) {
+      addMesh(color,Array.from({length:13},(_,i)=>{
+        const a=Math.PI*i/12; return [x,y+h*cos(a),z,w*sin(a),d*sin(a)];
+      }),X,n,1);
+    }
+    function line(color,r,points,axis=X,n=10) {
+      addMesh(color,points.map(p=>[...p,r,r]),axis,n,3);
+    }
+    function box(color,c,half) {
+      const points=[],indices=[];
+      for(let i=0;i<3;i++)for(const sign of [-1,1]) {
+        const j=(i+1)%3,k=(i+2)%3,m=points.length/8;
+        for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]) {
+          const p=c.slice(),normal=[0,0,0];
+          normal[i]=sign;p[i]+=sign*half[i];p[j]+=a*half[j];p[k]+=b*half[k];
+          points.push(...p,...normal,0,0);
+        }
+        indices.push(m,m+1,m+2,m,m+2,m+3);
+      }
+      meshes.push(newMesh(color,'','skin',points,indices));
+    }
+    const result={meshes,shape:addMesh,oval,line,box,fixed};
+    groups.push(result);
+    return result;
+  }
+  const torso=group(),head=group(),deck=group(true);
+  torso.shape('body',[
+    [0,61,-.5,5.7,5.4],[0,56.8,-.7,11.2,7.5],[0,53,-.4,18.3,9.75],[0,49,0,20,11.2],
+    [0,44,0,19.8,12.2],[0,37,.1,17.7,11.9],[0,29,0,15.3,10.6],
+    [0,21,-.3,13.8,9.3],[0,14,-.3,14.3,9.8],[0,8,-.7,15.4,10.9],[0,4,-1,15.8,11.3]
+  ],X,36,3);
+  torso.shape('suit',[[0,9,-.5,15.7,11.3],[0,6,-1,16.2,11.7],[0,0,-1.7,16.8,12.6],
+    [0,-4,-2,16.5,11.8],[0,-8,-1,13.5,9.7],[0,-10,0,9,6],[0,-11,0,2,2]],X,32,3);
+  for(const s of [-1,1]){
+    torso.shape('seam',[[s*13.7,8,-.7,2.25,5],[s*13.54,4,-1.2,3.1,6.5],[s*12.9,-1,-2,4.2,7.35],[s*11.8,-4.5,-2,4.3,7],[s*9.2,-8,-2,2.2,4]],[1,0,.16*s],18);
+    if(second)for(let j=0;j<3;j++)torso.line('rubber',.25,[[s*16.75,2+j*.7,-2.3+j*2],[s*16.98,-1+j*.7,-1+j*2]],Z);
+  }
+  head.shape('body',[[0,5,0,5.8,5.3],[0,-1,-1,6.1,6.3],[0,-7,-1,5.7,5.6],[0,-9,-1,4,4]],X,24);
+  head.shape('body',[[0,19,0,5.6,6.3],[0,15,0,7.7,8.8],[0,11,0,8,9.3],
+    [0,8,.5,7.6,9],[0,6,1.6,7.1,8],[0,3,2.5,6.2,7.1],[0,.8,4,4.5,5.6],
+    [0,-.5,5.1,2.7,3.8],[0,-.75,6,.8,1.3]],X,32,3);
+  head.shape('body',[[0,11,8.9,.6,.6],[0,8.2,9.4,.93,1.36],[0,6.7,9.4,1.34,2.5],[0,6,9.4,1.55,1.25]],X,18,3);
+  head.line('shadow',.16,[[-1.95,3.55,9],[0,3.5,9.72],[1.95,3.55,9]],Y);
+  head.shape('cap',[[0,22.6,-1,.2,.2],[0,21.9,-.9,3.7,4.6],[0,19.6,-.5,6.6,7.6],
+    [0,16.4,-.4,8.1,9.4],[0,13.5,-.36,8.72,10.03],[0,10,-2.1,8.82,8.66],
+    [0,7.8,-3.5,7.95,6.1],[0,4.1,-4,5.1,4.65],[0,3,-4,2.9,2.1]],X,36,3);
+  head.line('rubber',.5,[[-2.3,10.6,9.4],[0,11,10.1],[2.3,10.6,9.4]],Y);
+  for(const s of [-1,1]) {
+    head.oval('body',s*7.43,7.1,-.54,1.55,2.55,1.36);
+    head.oval('shadow',s*8.49,7.35,-.46,.47,1.36,.72);
+    head.oval('rubber',s*3.63,10.5,8.63,3.24,2.35,2.19,22);
+    head.oval('glass',s*3.63,10.5,9.51,2.76,1.77,1.66,20);
+    head.oval('glint',s*4.25,11.19,10.83,.95,.25,.23,12);
+    head.line('rubber',.54,[[s*5.6,10.6,8.7],[s*7.7,10.7,5.2],[s*8.83,10.8,-1],[s*7.5,11,-6.6],[s*4.9,11.3,-9.45],[0,11.4,-10.7]],Y);
+    if(second)head.line('glint',.27,[[s*8.32,14.5,-3.7],[s*8.59,14.9,-1.4],[s*8.32,15.3,1]],Y);
+    if(second)head.line('glint',.21,[[s*8.29,15.6,-3.6],[s*8.32,16,-1.4],[s*8.01,16.4,.95]],Y);
+  }
+  // Затылок помещается под задней кромкой шапочки.
+  for(const m of head.meshes)if(m.key==='body'){
+    const p=m.points;
+    for(let j=0;j<p.length;j+=8)if(p[j+2]<0)p[j+2]*=1-.19*soft((p[j+1]-6)/4);
+  }
+  if(second)for(const s of [-1,1]){
+    head.line('glint',.31,[[s*8.66,12.5,1.6],[s*8.3,15,1.44],[s*7.29,17.9,1.32],[s*5.56,20.38,1]],Z);
+    for(let k=0;k<3;k++)head.oval('glint',s*8.13,13.5+k*1.48,-3.12,.49,.45,.64,8);
+  }
+  const limbs=[-1,1].map(s=>{
+    const thigh=group(),calf=group(),foot=group(),arm=group(),fore=group(),hand=group(),hold=group();
+    thigh.shape('body',[[0,7,-.95,.8,1],[0,4,-1,6.4,7.1],[0,0,-.93,7.9,9],
+      [0,-6,-.43,8.65,10.21],[0,-12,.2,9,10.1],[0,-18,.4,8.72,9.5],
+      [0,-23,.5,8.05,8.7],[0,-28,.48,7.28,7.85],[0,-34,.63,6.25,6.9],[0,-39,.61,5.49,5.64],
+      [0,-42,0,5.1,5.1],[0,-45,0,3.96,4.1],[0,-47,0,1,1]],X,28,3);
+    calf.shape('body',[[0,4.9,0,.5,.5],[0,3,0,4.61,4.62],[0,0,0,5.25,5.41],[0,-4,-.47,5.2,5.3],
+      [0,-10,-1.1,6.1,6.46],[0,-15,-1.64,6.11,6.5],[0,-22,-1.5,4.88,5.46],
+      [0,-31,-.85,3.56,3.91],[0,-37,0,3.22,3.64],[0,-40,0,3.13,3],[0,-42,0,1.43,1.53]],X,24,3);
+    // Локальная система стопы с началом в голеностопе. Y к пальцам, Z к подошве.
+    foot.shape('body',[[0,-6.2,3,.32,.36],[0,-5,3,2.62,3.32],[0,-2.4,2.8,3.39,4.53],[0,.4,2.1,3.7,4.87],
+      [0,5,2.68,3.57,3.44],[0,10,3.83,4.38,2.34],[0,13,4.2,4.7,2.23],[0,15,4.2,4.17,1.42]],X,22);
+    for(let i=0;i<5;i++) {
+      const x=s*(i-2)*1.81,r=i===0?1.21:.99,len=[5.52,5.32,4.84,4.02,3.32][i];
+      foot.shape('body',[[x,13.5,4.14,r,r],[x,14+len*.52,4.26,r,r*1.01],[x,14+len*.87,4.12,r*.87,r*.91],[x,14+len,4.06,.21,.24]],X,12);
+    }
+    arm.shape('body',[[0,6.53,0,.3,.3],[0,5.1,.1,4.41,4.38],[0,1.6,0,6.44,6.9],
+      [0,-3,.1,6.62,7.35],[0,-8,.26,5.92,6.79],[0,-15,.61,5.48,6.58],
+      [0,-21,.55,5.22,6.07],[0,-27,.2,4.45,4.77],[0,-31,0,4.02,4.17],[0,-34,0,2.64,2.61],[0,-35,.2,.42,.42]],X,24);
+    fore.shape('body',[[0,3.86,0,.75,.65],[0,2,0,3.67,3.61],[0,-.5,0,4.21,4.06],[0,-5,.25,4.87,4.82],
+      [0,-9,.52,4.66,4.52],[0,-15,.33,3.91,3.77],[0,-23,0,3.02,2.62],[0,-26,0,3,2.29]],X,22);
+    fore.oval('body',0,-24.8,0,3.03,3.75,2.6);
+    hand.shape('body',[[0,.7,0,2.9,2.4],[0,-3,0,3.92,1.87],[0,-7,0,4.16,1.51],[0,-9,0,3.71,1.3]],X,16);
+    hold.shape('body',[[0,.6,0,2.94,2.37],[0,-2,.55,3.83,2.03],[0,-5,1.29,4.18,1.48],[0,-8,2.11,3.94,1.18]],X,16);
+    for(let i=0;i<4;i++){
+      const x=s*(i-1.5)*1.92,len=[6.81,8.21,7.83,6.23][i];
+      fore.oval('body',0,-24.8,0,3.03,3.75,2.6);
+    hand.shape('body',[[x,-8.4,0,1,1.15],[x,-10,.19,1,.95],[x,-8.77-len*.8,.46,.88,.78],[x,-9-len,.58,.43,.45]],X,12);
+      hold.line('body',.95,[[x,-7.6,2.1],[x,-9.6,1.85],[x,-10.6,.27],[x,-10,-1.52],[x,-8.7,-2.08]]);
+    }
+    hand.line('body',1.21,[[-2.62*s,-2,-.25],[-4.15*s,-5.02,.4],[-4.58*s,-8.8,1]]);
+    hold.line('body',1.13,[[-2.66*s,-2,0],[-3.84*s,-5.2,-1.2],[-3.92*s,-7.7,-2.18]]);
+    return {thigh,calf,foot,arm,fore,hand,hold};
+  });
+  // Стенка, стартовая тумба и перекладина.
+  if(rail) {
+  deck.box('tile',[0,-55,2.25],[56,68,2.25]);
+  deck.box('mark',[0,-49,-.09],[7.2,59,.09]);
+  deck.box('mark',[0,-38,-.28],[29,5,.1]);
+  deck.box('platform',[0,13.4,22],[57,1.5,22]);
+  deck.box('edge',[0,14.9,3],[56,.55,2.7]);
+  // Белые боковины тумбы расширяются к настилу.
+  deck.box('platform',[0,39,30],[26,24,24]);
+  const wall=deck.meshes[deck.meshes.length-1].points;
+  for(let j=0;j<wall.length;j+=8) {
+    if(wall[j+1]>50)wall[j+2]+=wall[j+2]>30?6:-10;
+    else wall[j+2]+=wall[j+2]>30?-6:6;
+  }
+  deck.box('rubber',[0,64.5,29],[32,1.8,34]);
+  deck.box('tread',[0,66.6,29],[31.7,.58,33.6]);
+  deck.box('rubber',[0,74,43],[20,7,9]);
+  const wedge=deck.meshes[deck.meshes.length-1].points;
+  for(let j=0;j<wedge.length;j+=8) {
+    if(wedge[j+1]>74 && wedge[j+2]<43) wedge[j+1]=67.15;
+    if(wedge[j+4]>.9){wedge[j+4]=.789;wedge[j+5]=-.614}
+  }
+  deck.box('tread',[0,74.55,43],[19.7,.6,11.5]);
+  const ramp=deck.meshes[deck.meshes.length-1].points;
+  for(let j=0;j<ramp.length;j+=8){
+    const y=ramp[j+1]-74.55,z=ramp[j+2]-43;
+    ramp[j+1]=74.55+.789*y+.614*z;ramp[j+2]=43-.614*y+.789*z;
+    const ny=ramp[j+4],nz=ramp[j+5];
+    ramp[j+4]=.789*ny+.614*nz;ramp[j+5]=-.614*ny+.789*nz;
+  }
+  for(const s of [-1,1]){
+    const digit=pts=>deck.line('rubber',1.22,pts.map(([u,v])=>[s*26.13,34+v,36-s*u]),X,12);
+    if(second){
+      digit([[3,-8],[3,8],[-4,-2],[5,-2]]);
+    }else{
+      digit([[-4,4],[-3,7],[0,8],[3.5,6.8],[4,3],[1,-1.7],[-3.6,-7.6],[4.9,-7.7]]);
+    }
+    for(let j=0;j<3;j++)deck.line('edge',.32,[[26.11*s,40+j*2.3,23],[26.11*s,35+j*2.3,18]],X,8);
+  }
+  // Вертикальные рукоятки. Нижняя полка с лентами находится у воды.
+  deck.box('rubber',[0,-1.2,-11.6],[25,1.05,11.6]);
+  deck.box('edge',[0,-.33,-11.6],[24.8,.32,11.3]);
+  for(const s of [-1,1]){
+    const x=s*20,y=rail[1],z=rail[2];
+    deck.line('steel',1.45,[[x,61,18],[x,y+11,4],[x,y+9,z],[x,y,z],[x,y-10,z]],X,16);
+    deck.line('rubber',1.0,[[x,y-10,z],[s*21,y-13,z+.7],[s*22,3,-3],[s*22,0,-5]],X,10);
+    deck.box('edge',[x,60,18],[2.8,4.5,4.2]);
+  }
+  deck.line('steel',1.3,[lateral(plus(rail,Y,-10),-20),lateral(plus(rail,Y,-10),20)],Y,18);
+  }
+  for(const group of groups) {
+    group.initial=group.meshes.map(m=>m.points.slice());
+    (group.fixed?pool:human).push(...group.meshes);
+  }
+  // Плавный переход между наклонами таза и грудной клетки.
+  // Начало и конец центральной линии совпадают с центрами поясов.
+  function bendTorso(arch) {
+    const a=arch*deg, radius=26.5/sin(a||1);
+    torso.meshes.forEach((m,i)=>{
+      const src=torso.initial[i],p=m.points;
+      for(let j=0;j<src.length;j+=8) {
+        const y=src[j+1],z=src[j+2],yc=clamp(y,0,53);
+        const turn=a*(yc/26.5-1),sn=sin(turn),cs=cos(turn);
+        p[j]=src[j];
+        p[j+1]=a?26.5+radius*sn+z*sn+(y-yc)*cs:y;
+        p[j+2]=a?radius*(cs-cos(a))+z*cs-(y-yc)*sn:z;
+        p[j+3]=src[j+3];
+        p[j+4]=src[j+4]*cs+src[j+5]*sn;
+        p[j+5]=src[j+5]*cs-src[j+4]*sn;
+      }
+    });
+  }
+  function place(group,frame,show=true) {
+    const {x,y,z,center}=frame;
+    group.meshes.forEach((m,i)=>{
+      m.hidden=!show;
+      if(!show) return;
+      const p=m.points,src=group===torso?p.slice():group.initial[i];
+      for(let j=0;j<src.length;j+=8)for(let k=0;k<3;k++) {
+        p[j+k]=center[k]+x[k]*src[j]+y[k]*src[j+1]+z[k]*src[j+2];
+        p[j+k+3]=x[k]*src[j+3]+y[k]*src[j+4]+z[k]*src[j+5];
+      }
+    });
+  }
+  function update(f) {
+    const {a}=f;
+    bendTorso(a.arch);place(torso,f.body || atTilt(f.H,a.lean));
+    place(head,f.face || atTilt(f.head,a.headAngle));
+    f.sides.forEach((p,i)=>{
+      const g=limbs[i];
+      place(g.thigh,p.thigh || atTilt(p.hip,f.thighAngle));
+      place(g.calf,p.calf || atTilt(p.knee,f.tibiaAngle));
+      place(g.foot,basisAt(p.ankle,p.toes || f.toes,p.sole || f.sole));
+      place(g.arm,basisAt(p.shoulder,scale(p.upper,-1),p.normal));
+      place(g.fore,basisAt(p.elbow,scale(p.forearm,-1),p.palm));
+      const grip=rail && a.t<=source.release && railGap(f)<2.7;
+      const handFrame=basisAt(p.wrist,scale(p.hand,-1),p.palm);
+      place(g.hand,handFrame,!grip);
+      if(rail)place(g.hold,basisAt(plus(p.grip,Z,-8),scale(Z,-1),scale(X,p.sign)),grip);
+      else for(const mesh of g.hold.meshes)mesh.hidden=true;
+    });
+  }
+  return {update,list:(showPool=true)=>human.filter(m=>!m.hidden).concat(showPool?pool:[])};
+}
+
+
+const viewSign=()=>1;
+const waterLevelAt=f=>f.H[2];
+function sceneFor(f){
+  model.update(f);
+  return {list:model.list(false)};
+}
+function landmarks(f){
+  // Отсчёт от вертикали через таз. Смещение вдоль дорожки отделено от
+  // движения пловца вверх и вниз и от качания камеры.
+  const points=[f.head,f.H,f.S];
+  for(const p of f.sides)points.push(p.knee,p.ankle,p.toe,p.shoulder,p.elbow,p.wrist,p.tips);
+  return {z:f.H[2],points:points.map(p=>plus(p,Z,-f.H[2]))};
+}
+function fit(f,w,h){
+  const {up,right}=camera(1,1,view);
+  const source=f.a.source;
+  function bounds({points,z}){
+    const xs=points.map(p=>dot(p,right)),ys=points.map(p=>dot(p,up));
+    if(turning&&show.block&&z>-180){
+      const wall=plus([0,points[1][1],0],Z,min(4,1.6*(z+126))-z);
+      xs.push(dot(wall,right));ys.push(dot(wall,up));
+    }
+    return [min(...xs),max(...xs),min(...ys),max(...ys)];
+  }
+  // Симметричное окно даёт одинаковый ракурс при перемотке в обе стороны.
+  // Среднее положение следит за телом, запас по краям учитывает взмах ноги.
+  const radius=turning?14:9;
+  const id=[view.yaw,view.pitch,show.block].join('/');
+  if(source.framing?.id!==id){
+    source.bounds??=Array.from(source.base.values(),a=>landmarks(solvePose(a)));
+    const extents=source.bounds.map(bounds);
+    const positions=extents.map(([left,right,bottom,top],i)=>{
+      let x=0,y=0,total=0;
+      for(let d=-radius;d<=radius;d++){
+        const [l,r,b,u]=extents[clamp(i+d,0,extents.length-1)];
+        const weight=radius+1-abs(d);
+        x+=weight*(l+r)/2;y+=weight*(b+u)/2;total+=weight;
+      }
+      x/=total;y/=total;
+      return {x,y,width:max(turning?178:257,2*max(x-left,right-x)+30),
+                  height:max(turning?99:113,2*max(y-bottom,top-y)+30)};
+    });
+    // Ограничение изменения масштаба в обе стороны. Просмотр с конца и
+    // просмотр с начала дают одинаковый результат даже у быстрых ударов.
+    function expand(p,q){
+      p.width=max(p.width,q.width-1.4);
+      p.height=max(p.height,q.height-1.2);
+    }
+    for(let i=1;i<positions.length;i++)expand(positions[i],positions[i-1]);
+    for(let i=positions.length-2;i>=0;i--)expand(positions[i],positions[i+1]);
+    source.framing={id,positions};
+  }
+  let {x,y,width,height}=source.framing.positions[f.a.t-source.start];
+  if(source.edits.size){
+    const [l,r,b,u]=bounds(landmarks(f));
+    width=max(width,2*max(x-l,r-x)+30);height=max(height,2*max(y-b,u-y)+30);
+  }
+  view.center=add(plus(scale(right,x+pan[0]),up,y+pan[1]),scale(Z,f.H[2]));
+  view.span=[width*w/max(100,w-26),height*h/max(90,h-(w<550?96:130))];
+}
+function environment(f,c,w,h){
+  if(!show.block)return;
+  if(!turning){
+    // След выбранных суставов в неподвижных координатах бассейна.
+    const history=[];
+    for(let n=max(take.start,t-26);n<=t;n++)history.push(solvePose(atPhase(n)).working);
+    for(const [key,color] of [['wrist','#59e6ccba'],['ankle','#ffd187cb']]){
+      const tail=history.map(p=>c.project(p[key]));
+      path(tail,color,2,[5,4]);
+      const [x,y]=tail.at(-1);
+      ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,3,0,2*Math.PI);ctx.fill();
+    }
+    return;
+  }
+  const point=(x,y,z=0)=>c.project([x,y,z]);
+  function tile(left,top,right,bottom,tint){
+    ctx.beginPath();
+    for(const [i,p] of [point(left,top),point(right,top),point(right,bottom),point(left,bottom)].entries())
+      i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);
+    ctx.closePath();ctx.fillStyle=tint;ctx.fill();
+  }
+  tile(-70,10,70,-196,'#2e657bca');
+  for(let x=-70;x<=70;x+=20)path([point(x,10),point(x,-196)],'#bcebf332');
+  for(let y=0;y>=-196;y-=20)path([point(-70,y),point(70,y)],'#bcebf332');
+  tile(-7,0,7,-196,'#103143a8');tile(-30,-43,30,-56,'#103143a8');
+  path([point(-70,10),point(70,10)],'#9cd5dc',3);
+  for(const x of [-70,70])path([point(x,10),point(x,-196)],'#9cd5dc88',1.6);
+  if(abs(c.front[2])<.08)path([point(0,10),point(0,-196)],'#67dace',3);
+  if(show.water)path([point(-70,0),point(70,0)],'#87e8efbb',1.5);
+}
+
+function annotate(f,c,w,h){
+  markers.clear();
+  if(!show.markers)return;
+  const p=f.working,map=c.project;
+  const joints=[p.ankle,p.knee,p.hip,p.shoulder,p.elbow,p.wrist].map(map);
+  path(joints,'#071f34a3',3.3);path(joints,'#f4ffffdf',1.5);
+  const centers={pitch:mix(f.H,f.S,.46),roll:f.S,hip:p.hip,knee:p.knee,elbow:p.elbow};
+  const pairs={pitch:[f.H,f.S],roll:f.sides.map(arm=>arm.shoulder),
+    hip:[p.shoulder,p.hip,p.knee],knee:[p.hip,p.knee,p.ankle],elbow:[p.shoulder,p.elbow,p.wrist]};
+  if(active==='pitch'){
+    const parallel=scale(Z,turning?63:-63);
+    path([map(f.H),map(add(f.H,parallel))],'#d9f4ffd4',1.4,[5,3]);
+  }
+  const selection=pairs[active].map(map);
+  path(selection,'#062939cc',5);path(selection,'#6efae3',2.5);
+  for(const key of angleKeys){
+    const [x,y]=map(centers[key]);markers.set(key,[x,y]);
+    ctx.beginPath();ctx.arc(x,y,key===active?5.5:4,0,Math.PI*2);
+    ctx.fillStyle=key===active?'#6efae3':'#fff';ctx.fill();
+    ctx.strokeStyle='#143349';ctx.lineWidth=2;ctx.stroke();
+  }
+  const [x,y]=markers.get(active),value=round(f.a[active])+'°';
+  const bx=clamp(x+(x>w/2?42:-42),36,w-36);
+  const by=clamp(y+(y>h/2?-51:51),71,h-71);
+  path([[x,y],[bx,by]],'#88f1df',1.5);
+  ctx.fillStyle='#0a3446';ctx.strokeStyle='#88f1df';ctx.lineWidth=1.2;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(bx-27,by-13,54,26,8);else ctx.rect(bx-27,by-13,54,26);
+  ctx.fill();ctx.stroke();ctx.fillStyle='#b2ffed';ctx.font='bold 14px system-ui';
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(value,bx,by);
+}
+function afterDraw(f){
+  const warning=$('warning');
+  warning.hidden=true;
+  if(turning&&show.block&&edits.size&&model.list(false).some(m=>{
+    const p=m.points;
+    for(let j=2;j<p.length;j+=8)if(p[j]>.1)return true;
+    return false;
+  })){
+    warning.hidden=false;warning.textContent='Изменённая поза пересекает стенку';
+  }
+}
+function phaseLabel(i){
+  return turning&&take===turns[1]&&i===5?'До склейки':stops[i];
+}
+function updateNotes(i,state){
+  const close=turning&&take===turns[1];
+  const locked=turning&&state.n>=275;
+  const roll=inputs.roll;
+  roll.slider.disabled=roll.number.disabled=locked;
+  roll.panel.classList.toggle('inactive',locked);
+  roll.hint.textContent=locked?'Фиксация':turning?'Разворот':'0° — на спине';
+  stopsButtons[5].textContent=phaseLabel(5);
+  $('cue').textContent=close&&i===5?'Здесь камера переключается на другой план. Для продолжения выберите «Весь поворот».':
+    (turning?turnNotes:exitNotes)[i];
+  $('certainty').textContent=take.caption;
+}
+// Общие управление, перемотка по временным меткам файла и отрисовка трёх разделов.
+const $=id=>document.getElementById(id);
+const canvas=$('view'),ctx=canvas.getContext('2d');
+const off=document.createElement('canvas'),paint=off.getContext('2d');
+const footage=JSON.parse($('footage').textContent);
+$('footage').remove();
+for(const [i,clip] of footage.entries())takes[i].clip=clip;
+let model=makeSwimmer(),edits=take.edits,clip=take.clip;
+const raster=rasterizer();
+const angles={perspective:take.camera,side:[90,0],rear:[180,4],top:[90,89.98]};
+const view={center:[0,32,-40],span:[145,145],zoom:1,roll:0,yaw:109,pitch:8};
+const show={markers:true,water:true,block:true};
+const markers=new Map(),inputs={};
+let t=take.start,active=angleKeys[0],playing=false,playClock=0,lastTime=0,queued=false,buffer=null;
+let fastUntil=0,quietTimer,drag=null,pan=[0,0],scaleView=1;
+
+function path(points,color,width=1,dash=[]) {
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();
+  points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.stroke();ctx.setLineDash([]);
+}
+function background(c,w,h,waterZ) {
+  ctx.clearRect(0,0,w,h);
+  const spacing=clamp(c.k*20,23,135);
+  ctx.beginPath();
+  for(let x=c.origin[0]%spacing;x<w;x+=spacing){ctx.moveTo(x,0);ctx.lineTo(x,h)}
+  for(let y=c.origin[1]%spacing;y<h;y+=spacing){ctx.moveTo(0,y);ctx.lineTo(w,y)}
+  ctx.strokeStyle='#ccf0ff0a';ctx.lineWidth=1;ctx.stroke();
+  if(!show.water)return;
+  const y=c.project([0,0,waterZ])[1],tilt=abs(c.front[1]),depth=tilt*c.k*90;
+  const g=ctx.createLinearGradient(0,y-depth-2,0,y+max(depth,h*.45));
+  g.addColorStop(0,'#1cc9df00');g.addColorStop(.25,'#19bbd454');g.addColorStop(1,'#0e597a6b');
+  ctx.fillStyle=g;ctx.fillRect(0,y-depth-2,w,h+depth+2-y);
+  ctx.globalAlpha=1-soft((tilt-.16)/.55);
+  path([[0,y],[w,y]],'#8bf2efaa',1.3);
+  for(let j=0;j<16;j++) {
+    const start=(j*73.5+c.origin[0]*.2)%w;
+    const height=y+5+8*(j%4)+4*sin(j*4);
+    path([[start,height],[start+29+j%4*14,height]],'#8ae9fa30');
+  }
+  ctx.globalAlpha=1;
+}
+function immerse(pixels,frame,c,width){
+  const xStep=c.right[1]/c.k,yStep=-c.up[1]/c.k,zStep=c.front[1]/c.k;
+  const base=-dot(c.origin,[xStep,yStep,zStep]);
+  for(let i=0;i<frame.id.length;i++){
+    if(!frame.id[i])continue;
+    const y=base+i%width*xStep+floor(i/width)*yStep+frame.depth[i]*zStep;
+    if(y>.6)continue;
+    const b=4*i,blend=.18+.38*clamp(-y/49),rim=clamp(1-abs(y)*1.55)*76;
+    pixels[b]=lerp(pixels[b],13,blend)+rim;
+    pixels[b+1]=lerp(pixels[b+1],166,blend)+rim;
+    pixels[b+2]=lerp(pixels[b+2],205,blend)+rim;
+  }
+}
+
+function render(f,fast) {
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  const dpr=clamp(window.devicePixelRatio||1,1,2);
+  const W=round(w*dpr),H=round(h*dpr);
+  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  fit(f,w,h);
+  const c=camera(w,h,view);scaleView=c.k;
+  background(c,w,h,waterLevelAt(f));
+  environment(f,c,w,h);
+  const density=min(fast?1:dpr*1.14,sqrt((fast?330000:1570000)/(w*h)));
+  const ow=round(w*density),oh=round(h*density);
+  if(!buffer||off.width!==ow||off.height!==oh) {
+    off.width=ow;off.height=oh;buffer=paint.createImageData(ow,oh);
+  }
+  const scene=sceneFor(f);
+  const frame=raster(buffer.data,ow,oh,scene,view,style3D,fast);
+  if(show.water)immerse(buffer.data,frame,camera(ow,oh,view),ow);
+  paint.putImageData(buffer,0,0);ctx.drawImage(off,0,0,w,h);
+  annotate(f,c,w,h);
+  afterDraw(f);
+}
+
+function rangeFill(el) {
+  el.style.setProperty('--p',(el.value-el.min)/(el.max-el.min)*100+'%');
+}
+function setActive(key){
+  active=key;
+  for(const k of angleKeys)inputs[k].panel.classList.toggle('selected',k===active);
+  request();
+}
+// В каждой попытке свои ключи, история и файл проекта. Номера кадров в
+// интерфейсе и JSON отсчитываются от единицы, в модели — от нуля.
+const keyFormat='backstroke-keys-v1';
+const recording=s=>s.clip.id||'start-'+s.lane;
+const storageName=s=>keyFormat+'/'+recording(s);
+const orderedFrames=s=>[...s.edits.keys()].sort((a,b)=>a-b);
+const activeAngles=(s,n)=>angleKeys.filter(k=>canKey(s,n,k));
+function keyProjectData(source){
+  return {format:keyFormat,recording:recording(source),interpolation:source.interpolation,
+    keys:orderedFrames(source).map(n=>({frame:n+1,angles:source.edits.get(n)}))};
+}
+function readKeys(source,raw){
+  const data=JSON.parse(raw);
+  if(data?.format!==keyFormat)throw Error('Нужен JSON ключевых кадров этой модели.');
+  if(data.recording!==recording(source))throw Error('Этот файл относится к другой записи.');
+  const invalid=()=>{throw Error('Проверьте номера кадров, углы и режим перехода в файле.')};
+  if(!['angles','motion'].includes(data.interpolation)||!Array.isArray(data.keys)||
+     data.keys.length>source.base.size)invalid();
+  const keys=new Map();
+  for(const item of data.keys){
+    if(!Number.isInteger(item?.frame))invalid();
+    const n=item.frame-1,angles=item.angles;
+    if(!source.base.has(n)||keys.has(n)||!angles||typeof angles!=='object'||
+       Array.isArray(angles)||!Object.keys(angles).length)invalid();
+    const values={};
+    for(const [k,v] of Object.entries(angles)){
+      if(!angleKeys.includes(k)||!canKey(source,n,k)||!Number.isFinite(v)||
+         v<controls[k].min-1e-7||v>controls[k].max+1e-7)invalid();
+      values[k]=clamp(v,controls[k].min,controls[k].max);
+    }
+    keys.set(n,values);
+  }
+  return {keys,mode:data.interpolation};
+}
+function replaceKeys(source,state){
+  source.edits.clear();
+  for(const [n,values] of state.keys)source.edits.set(n,values);
+  source.interpolation=state.mode;
+  source.curvesCache=null;
+}
+for(const source of takes){
+  source.undo=[];source.redo=[];source.storage='Правки сохраняются в браузере';
+  let raw;
+  try{raw=localStorage.getItem(storageName(source))}
+  catch{source.storage='Автосохранение недоступно. Используйте JSON.'}
+  if(raw){
+    try{
+      replaceKeys(source,readKeys(source,raw));
+      source.storage='Правки восстановлены из браузера';
+    }catch{source.storage='Не удалось прочитать сохранённые ключи.'}
+  }
+}
+function saveLocal(){
+  try{
+    localStorage.setItem(storageName(take),JSON.stringify(keyProjectData(take)));
+    take.storage='Сохранено в этом браузере';
+  }catch{take.storage='Автосохранение недоступно. Сохраните JSON.'}
+}
+function keyNotice(message=''){
+  $('keyNotice').textContent=message;$('keyNotice').hidden=!message;
+}
+let keyFrames=[],draggedSlider=null,currentMarker=null;
+const keyMarkers=new Map();
+const snapshot=()=>({frame:t,keys:new Map(edits),mode:take.interpolation});
+function refreshKeys(){
+  const keys=$('keys'),list=$('keyList');
+  keys.replaceChildren();list.replaceChildren();keyMarkers.clear();currentMarker=null;
+  keyFrames=orderedFrames(take);
+  const prompt=document.createElement('option');
+  prompt.value='';prompt.disabled=true;list.append(prompt);
+  for(const pos of keyFrames){
+    const btn=document.createElement('button'),option=document.createElement('option');
+    const pinned=angleKeys.filter(k=>k in edits.get(pos));
+    const names=pinned.map(k=>controls[k].name).join(', ');
+    const label='Кадр '+(pos+1);
+    btn.type='button';btn.title=label+' · '+names;btn.setAttribute('aria-label',btn.title);
+    btn.style.left=(pos-take.start)/(take.end-take.start)*100+'%';
+    btn.onclick=()=>seek(pos);keys.append(btn);keyMarkers.set(pos,btn);
+    const total=activeAngles(take,pos).length;
+    option.value=pos;option.textContent=label+' · '+(pinned.length===total?
+      'вся поза':pinned.length+' из '+total);
+    list.append(option);
+  }
+  list.disabled=!edits.size;
+  $('editCount').textContent=edits.size;
+  $('keyStorage').textContent=take.storage;
+  $('interpolation').value=take.interpolation;
+  $('keyTarget').min=take.start+1;$('keyTarget').max=take.end+1;
+  $('keyTarget').placeholder=(take.start+1)+'–'+(take.end+1);
+}
+function keyHint(){
+  const motion=take.interpolation==='motion';
+  const nodes=keyFrames.filter(n=>active in edits.get(n));
+  if(nodes.length===1)return controls[active].name+' · ключ на кадре '+(nodes[0]+1)+
+    '. Измените этот угол ещё на одном кадре для плавного перехода.';
+  if(nodes.length>1&&t>=nodes[0]&&t<=nodes.at(-1)){
+    const i=max(1,nodes.findIndex(n=>n>=t)),a=nodes[i-1],b=nodes[i];
+    return controls[active].name+' · кадры '+(a+1)+'–'+(b+1)+'. '+
+      (motion?'Меняется поправка к движению записи.':'Плавный переход от '+round(edits.get(a)[active])+
+       '° до '+round(edits.get(b)[active])+'°.');
+  }
+  return motion?'Меняются поправки к исходным углам. Движение между позами сохраняется.':
+    'Измените один угол на двух кадрах. Ромб у ползунка ставит или снимает ключ.';
+}
+function updateKeys(){
+  const here=edits.get(t),full=here&&activeAngles(take,t).every(k=>k in here);
+  const selected=keyMarkers.get(t);
+  if(currentMarker!==selected){
+    currentMarker?.removeAttribute('aria-current');
+    currentMarker=selected;currentMarker?.setAttribute('aria-current','true');
+  }
+  const list=$('keyList');
+  list.children[0].textContent='Кадр '+(t+1)+(edits.size?' · к ключу…':' · без ключей');
+  list.value=here?String(t):'';
+  $('prevKey').disabled=!edits.size||t<=keyFrames[0];
+  $('nextKey').disabled=!edits.size||t>=keyFrames.at(-1);
+  $('addKey').disabled=!!full;
+  $('addKey').textContent=full?'Поза записана':'+ Вся поза';
+  $('remove').disabled=$('moveKey').disabled=$('copyKey').disabled=!here;
+  $('reset').disabled=!edits.size;
+  $('undo').disabled=!take.undo.length;$('redo').disabled=!take.redo.length;
+  $('keyHint').textContent=keyHint();
+  for(const k of angleKeys){
+    const pin=inputs[k].pin,on=!!here&&k in here;
+    pin.disabled=!canKey(take,t,k);
+    pin.setAttribute('aria-pressed',String(on));
+    pin.title=(on?'Снять ключ':'Поставить ключ')+' · '+controls[k].name;
+    pin.setAttribute('aria-label',pin.title);
+  }
+}
+function finishKeys(changedList=true){
+  saveLocal();
+  if(changedList)refreshKeys();
+  else $('keyStorage').textContent=take.storage;
+  updateUI(atPhase(t));request(true);
+}
+// На всё перетаскивание ползунка нужна одна операция отмены.
+// Объекты углов в снимках не меняются, setKey заменяет их целиком.
+function changeKeys(change,slider=null){
+  pause();keyNotice();
+  const continued=slider&&slider===draggedSlider;
+  if(!continued){
+    take.undo.push(snapshot());
+    if(take.undo.length>60)take.undo.shift();
+  }
+  draggedSlider=slider;
+  take.redo.length=0;
+  change();finishKeys(!continued);
+}
+function historyStep(redo){
+  const stack=redo?take.redo:take.undo;
+  if(!stack.length)return;
+  pause();draggedSlider=null;keyNotice();
+  (redo?take.undo:take.redo).push(snapshot());
+  const state=stack.pop();replaceKeys(take,state);t=state.frame;
+  finishKeys();
+}
+function edit(key,value,slider=null) {
+  if(!Number.isFinite(value)||!canKey(take,t,key))return;
+  setActive(key);
+  changeKeys(()=>editAngle(take,t,key,value,$('lockLegs')?.checked),slider);
+}
+function pinAngle(key){
+  if(!canKey(take,t,key))return;
+  setActive(key);
+  changeKeys(()=>{
+    const updated={...edits.get(t)};
+    if(key in updated)delete updated[key];
+    else updated[key]=atPhase(t)[key];
+    setKey(take,t,updated);
+  });
+}
+function transferKey(copy){
+  const n=$('keyTarget').valueAsNumber-1,values=edits.get(t);
+  if(!values)return;
+  if(!Number.isInteger(n)||!take.base.has(n))
+    return keyNotice('Введите номер кадра от '+(take.start+1)+' до '+(take.end+1)+'.');
+  if(edits.has(n))return keyNotice('На этом кадре уже есть ключ. Выберите свободный кадр.');
+  if(Object.keys(values).some(k=>!canKey(take,n,k)))
+    return keyNotice('На этом кадре крен зафиксирован. Снимите ключ крена или выберите другой кадр.');
+  changeKeys(()=>{
+    if(!copy)setKey(take,t,{});
+    setKey(take,n,{...values});t=n;
+  });
+  $('keyTarget').value='';
+}
+function applyKeyFile(raw){
+  // Сначала проверяем всё содержимое. Неудачная загрузка не затрагивает проект.
+  const state=readKeys(take,raw);
+  changeKeys(()=>{
+    replaceKeys(take,state);
+    t=orderedFrames(take)[0]??take.start;
+  });
+  keyNotice('Загружено ключевых кадров · '+edits.size);
+}
+$('addKey').onclick=()=>changeKeys(()=>setKey(take,t,frameAngles(take,t)));
+$('remove').onclick=()=>changeKeys(()=>setKey(take,t,{}));
+$('reset').onclick=()=>changeKeys(()=>{edits.clear();take.curvesCache=null});
+$('undo').onclick=()=>historyStep(false);
+$('redo').onclick=()=>historyStep(true);
+$('keyList').onfocus=$('keyList').onpointerdown=pause;
+$('keyList').onchange=()=>seek(Number($('keyList').value));
+$('prevKey').onclick=()=>seek(keyFrames.filter(n=>n<t).at(-1)??t);
+$('nextKey').onclick=()=>seek(keyFrames.find(n=>n>t)??t);
+$('interpolation').onchange=()=>changeKeys(()=>{take.interpolation=$('interpolation').value});
+$('keyTarget').onfocus=pause;
+$('moveKey').onclick=()=>transferKey(false);
+$('copyKey').onclick=()=>transferKey(true);
+$('saveKeys').onclick=()=>{
+  pause();
+  const a=document.createElement('a');
+  const data=new Blob([JSON.stringify(keyProjectData(take),null,2)],{type:'application/json'});
+  a.href=URL.createObjectURL(data);a.download='backstroke-'+recording(take)+'-keys.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+$('loadKeys').onclick=()=>{pause();$('keyFile').click()};
+$('keyFile').onchange=async e=>{
+  const file=e.target.files[0],source=take;
+  e.target.value='';
+  if(!file)return;
+  if(file.size>512*1024)return keyNotice('Файл слишком велик для проекта ключевых кадров.');
+  try{
+    const raw=await file.text();
+    if(source===take)applyKeyFile(raw);
+  }catch(err){keyNotice(err instanceof SyntaxError?'Не удалось прочитать JSON.':err.message)}
+};
+for(const key of angleKeys){
+  const {name,min:lo,max:hi}=controls[key],panel=document.createElement('div');
+  panel.className='joint';
+  panel.innerHTML='<div class="row"><button class="pinAngle" type="button" aria-label="Поставить ключ · '+name+'" aria-pressed="false"></button>'+
+    '<label for="'+key+'">'+name+'</label><div class="value"><input type="number" step="1" aria-label="'+name+', градусы"><span>°</span></div></div>'+
+    '<input type="range" id="'+key+'" step="1"><div class="row limits"><span>'+lo+'°</span><span></span><span>'+hi+'°</span></div>'+
+    (key==='lean'?'<label class="lock"><input type="checkbox" id="lockLegs" checked>При наклоне оставлять ноги на месте</label>':'');
+  $('sliders').append(panel);
+  const slider=$(key),number=panel.querySelector('input[type=number]');
+  const pin=panel.querySelector('.pinAngle');
+  inputs[key]={panel,slider,number,pin,hint:panel.querySelector('.limits span:nth-child(2)')};
+  pin.onclick=()=>pinAngle(key);
+  if(key==='lean'){
+    inputs[key].low=panel.querySelector('.limits span:first-child');
+    inputs[key].high=panel.querySelector('.limits span:last-child');
+    $('lockLegs').onchange=()=>{pause();setActive('lean');updateUI(atPhase(t))};
+  }
+  for(const field of [slider,number]){
+    field.min=lo;field.max=hi;
+    field.onfocus=()=>{pause();setActive(key)};
+  }
+  panel.onpointerdown=()=>{pause();setActive(key)};
+  slider.oninput=()=>edit(key,slider.valueAsNumber,slider);
+  slider.onchange=slider.onblur=slider.onpointercancel=()=>{draggedSlider=null};
+  number.onchange=()=>edit(key,number.valueAsNumber);
+  number.onblur=()=>{number.value=round(atPhase(t)[key])};
+  number.onkeydown=e=>{if(e.key==='Enter')number.blur()};
+}
+const stopsButtons=stops.map((name,i)=>{
+  const btn=document.createElement('button');btn.textContent=name;
+  btn.onclick=()=>seek(take.stops[i]);$('stops').append(btn);return btn;
+});
+function updateUI(state) {
+  const index=take.stops.reduce((last,pos,i)=>pos<=t?i:last,0);
+  const offset=t-take.start,seconds=clip.pts[offset];
+  $('time').value=t;rangeFill($('time'));
+  $('progress').value='Кадр '+(t+1)+' · '+seconds.toFixed(2).replace('.',',')+' с';
+  $('time').setAttribute('aria-valuetext',$('progress').value);
+  $('phase').textContent=phaseLabel(index);
+  $('prev').disabled=t===take.start;$('next').disabled=t===take.end;
+  if(!$('reference').hidden && $('photo').dataset.id!==clip.name+t){
+    const data=clip.frames[offset];
+    $('photo').src='data:image/webp;base64,'+(clip.decode?clip.decode(data):data);
+    $('photo').dataset.id=clip.name+t;
+    $('frameStamp').textContent='Кадр '+(t+1);
+  }
+  updateNotes(index,state);
+  stopsButtons.forEach((btn,i)=>btn.setAttribute('aria-current',i===index?'step':'false'));
+  for(const key of angleKeys) {
+    const {slider,number,hint}=inputs[key],value=round(state[key]);
+    if(key==='lean'){
+      const limit=leanLimits(state,$('lockLegs')?.checked);
+      slider.min=number.min=limit.min;slider.max=number.max=limit.max;
+      inputs.lean.low.textContent=limit.min+'°';
+      inputs.lean.high.textContent=limit.max+'°';
+      hint.textContent=value===0?'Вертикально':value===90?'Горизонтально':
+        value<0?'К стенке':value>90?'Плечи ниже таза':'От стенки';
+      slider.setAttribute('aria-valuetext',value+'°, '+hint.textContent);
+    }
+    slider.value=value;rangeFill(slider);
+    if(document.activeElement!==number)number.value=value;
+    if(key==='shoulder')hint.textContent=value<0?'Сгибание':value>0?'Разгибание':'Вдоль тела';
+  }
+  updateKeys();
+}
+function request(fast=false) {
+  if(fast && !playing) {
+    fastUntil=performance.now()+110;
+    clearTimeout(quietTimer);quietTimer=setTimeout(()=>request(),140);
+  }
+  if(!queued){queued=true;requestAnimationFrame(draw)}
+}
+function draw(now) {
+  queued=false;
+  if(playing) {
+    playClock+=max(0,now-lastTime)*Number($('speed').value)/1000;
+    lastTime=now;
+    while(t<take.end && clip.pts[t+1-take.start]<=playClock)t++;
+    if(t>=take.end)pause();
+  }
+  const state=atPhase(t);
+  updateUI(state);render(solvePose(state),playing||now<fastUntil);
+  if(playing)request();
+}
+function syncPlay(){
+  $('play').setAttribute('aria-label',playing?'Пауза':'Воспроизвести');
+  $('play').querySelector('use').setAttribute('href',playing?'#pause-icon':'#run-icon');
+}
+function pause() {
+  if(!playing)return;
+  playing=false;syncPlay();request();
+}
+function playOrPause() {
+  if(playing){pause();return}
+  if(t>=take.end)t=take.start;
+  playClock=clip.pts[t-take.start];
+  playing=true;lastTime=performance.now();syncPlay();request();
+}
+function seek(pos) {
+  pause();draggedSlider=null;keyNotice();
+  t=round(clamp(pos,take.start,take.end));request(true);
+}
+function switchTake(index) {
+  pause();draggedSlider=null;keyNotice();$('keyTarget').value='';
+  const previous=take, next=takes[index];
+  if(previous!==next) {
+    // Сопоставляем по двум ближайшим событиям, не по времени разных записей.
+    const event=previous.stops.reduce((last,n,i)=>t>=n?i:last,0);
+    const lower=previous.stops[event],upper=previous.stops[event+1]??previous.end;
+    const fraction=(t-lower)/max(1,upper-lower);
+    t=round(lerp(next.stops[event],next.stops[event+1]??next.end,fraction));
+    take=next;edits=take.edits;clip=take.clip;model=makeSwimmer();
+  }
+  $('time').min=take.start;$('time').max=take.end;
+  $('fileName').textContent=clip.name;
+  for(const btn of $('attempts').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.source)===index));
+  const sign=viewSign(index);
+  angles.perspective=take.camera;angles.side=[90*sign,0];angles.top=[90*sign,89.98];
+  const selected=$('cameras').querySelector('[aria-pressed=true]')?.dataset.camera;
+  if(selected)[view.yaw,view.pitch]=angles[selected];
+  refreshKeys();fitAgain();
+}
+$('prev').onclick=()=>seek(t-1);$('next').onclick=()=>seek(t+1);
+$('return').onclick=()=>seek(take.start);
+$('compare').onclick=()=>{
+  if(!clip.frames)return;
+  const on=$('reference').hidden;
+  $('reference').hidden=!on;$('screens').classList.toggle('split',on);
+  $('compare').setAttribute('aria-pressed',String(on));request();
+};
+for(const btn of $('attempts').querySelectorAll('button'))btn.onclick=()=>switchTake(Number(btn.dataset.source));
+$('play').onclick=playOrPause;
+$('time').onpointerdown=pause;
+$('time').oninput=()=>seek($('time').valueAsNumber);
+for(const key in show) {
+  $(key).onclick=()=>{show[key]=!show[key];$(key).setAttribute('aria-pressed',String(show[key]));request()};
+}
+function showCamera(key){
+  for(const btn of $('cameras').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.dataset.camera===key));
+}
+function fitAgain(){view.zoom=1;pan=[0,0];request()}
+for(const btn of $('cameras').querySelectorAll('button'))btn.onclick=()=>{
+  const key=btn.dataset.camera;
+  [view.yaw,view.pitch]=angles[key];showCamera(key);fitAgain();
+};
+function zoom(amount){view.zoom=clamp(view.zoom*amount,.65,3);request(true)}
+$('plus').onclick=()=>zoom(1.18);$('minus').onclick=()=>zoom(1/1.18);$('fit').onclick=fitAgain;
+function rotate(dx,dy){
+  view.yaw=(view.yaw+dx+360)%360;view.pitch=clamp(view.pitch+dy,-75,89.98);
+  showCamera('');request(true);
+}
+canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(-e.deltaY*.0016,-.4,.4)))};
+canvas.onpointerdown=e=>{
+  if(!e.isPrimary)return;
+  canvas.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,moved:0,pan:e.shiftKey||e.button===2};
+};
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.onpointermove=e=>{
+  if(!drag||!e.isPrimary)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  drag.x=e.clientX;drag.y=e.clientY;drag.moved+=Math.hypot(dx,dy);
+  if(drag.moved<4)return;
+  if(drag.pan){pan[0]-=dx/scaleView;pan[1]+=dy/scaleView;request(true)}
+  else rotate(-dx*.43,dy*.37);
+};
+canvas.onpointerup=e=>{
+  if(!drag||!e.isPrimary)return;
+  if(drag.moved<4) {
+    const rect=canvas.getBoundingClientRect();
+    let best=21,chosen=null;
+    for(const [k,[x,y]] of markers) {
+      const dist=Math.hypot(e.clientX-rect.left-x,e.clientY-rect.top-y);
+      if(dist<best){best=dist;chosen=k}
+    }
+    if(chosen){pause();setActive(chosen)}
+  }
+  drag=null;
+};
+canvas.onpointercancel=()=>{drag=null};
+canvas.ondblclick=fitAgain;
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.target.matches('input[type=number]')&&
+     (e.code==='KeyZ'||e.code==='KeyY')){
+    e.preventDefault();historyStep(e.code==='KeyY'||e.shiftKey);return;
+  }
+  if(e.target.matches('input,select,summary')||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.target.matches('button')&&e.code==='Space')return;
+  if(e.code==='Space'){e.preventDefault();playOrPause();return}
+  if(e.key.startsWith('Arrow')){
+    e.preventDefault();
+    if(e.target===canvas)rotate(({ArrowLeft:-5,ArrowRight:5})[e.key]||0,({ArrowUp:5,ArrowDown:-5})[e.key]||0);
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight')seek(t+(e.key==='ArrowLeft'?-1:1));
+  }
+});
+window.addEventListener('resize',()=>request());
+if(window.ResizeObserver)new ResizeObserver(()=>request()).observe($('stage'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+switchTake(0);setActive(angleKeys[0]);
+
+$('cue').hidden=false;
+$('axis').textContent=turning?
+  'Переворот отсчитывается от линии к стенке. При 90° голова внизу, при 180° корпус направлен от стенки.':
+  'Наклон отсчитывается от горизонтали. При положительном угле плечи выше таза.';
+$('guideText').textContent=turning?
+  'У двух поворотов своя разметка времени и наклонов. Путь рук и положение стоп в пене заданы по общей схеме. Во время группировки и толчка крен фиксируется. Угол локтя при толчке меняется у обеих рук.':
+  'Углы относятся к стороне первого гребка. В режиме «След» бирюзовая линия показывает путь запястья, золотистая — голеностопа. Расстояния условные.';
+$('framesNote').textContent=clip.frames?
+  'Нажмите «Кадр рядом» для сравнения с записью. Правки меняют только модель.':
+  'Эта версия содержит 3D-модели и разметку. Кадры для сравнения доступны в личной сборке.';
+</script>
+</body>
+</html>
